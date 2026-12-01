@@ -8,28 +8,76 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-// Replace these starter tokens with your bespoke palette from docs/DESIGN_IDENTITY.md
-private val LightColors =
+private val OhmBenchLightColors =
     lightColorScheme(
-        primary = Color(0xFF1F5E5B),
-        onPrimary = Color(0xFFFFFFFF),
-        surface = Color(0xFFFBF9F5),
-        onSurface = Color(0xFF191C1B),
+        primary = EnigAmberLight,
+        onPrimary = OnEnigAmberLight,
+        primaryContainer = EnigAmberContainerLight,
+        onPrimaryContainer = OnEnigAmberContainerLight,
+        secondary = LabTraceEmeraldLight,
+        onSecondary = OnLabTraceEmeraldLight,
+        secondaryContainer = LabTraceContainerLight,
+        onSecondaryContainer = OnLabTraceContainerLight,
+        tertiary = BlueprintProbeLight,
+        onTertiary = OnBlueprintProbeLight,
+        tertiaryContainer = BlueprintProbeContainerLight,
+        onTertiaryContainer = OnBlueprintProbeContainerLight,
+        error = OverloadCrimsonLight,
+        onError = OnOverloadCrimsonLight,
+        errorContainer = OverloadContainerLight,
+        onErrorContainer = OnOverloadContainerLight,
+        background = VellumBg,
+        onBackground = TechPenInkLight,
+        surface = VellumBg,
+        onSurface = TechPenInkLight,
+        surfaceVariant = BlueprintCardSurface,
+        onSurfaceVariant = DimensionInkLight,
+        surfaceContainerLowest = SpecSheetLowest,
+        surfaceContainerLow = DraftingTableLow,
+        surfaceContainer = BlueprintCardSurface,
+        surfaceContainerHigh = ControlWellHigh,
+        surfaceContainerHighest = KeycapHighest,
+        outline = BlueprintOutlineLight,
+        outlineVariant = BlueprintHairlineLight,
     )
 
-private val DarkColors =
+private val OhmBenchDarkColors =
     darkColorScheme(
-        primary = Color(0xFF7FD5CE),
-        onPrimary = Color(0xFF003734),
-        surface = Color(0xFF111413),
-        onSurface = Color(0xFFE1E3E1),
+        primary = EnigGoldDark,
+        onPrimary = OnEnigGoldDark,
+        primaryContainer = EnigGoldContainerDark,
+        onPrimaryContainer = OnEnigGoldContainerDark,
+        secondary = PhosphorTraceDark,
+        onSecondary = OnPhosphorTraceDark,
+        secondaryContainer = PhosphorContainerDark,
+        onSecondaryContainer = OnPhosphorContainerDark,
+        tertiary = LogicProbeCyanDark,
+        onTertiary = OnLogicProbeCyanDark,
+        tertiaryContainer = LogicProbeContainerDark,
+        onTertiaryContainer = OnLogicProbeContainerDark,
+        error = ThermalOverloadDark,
+        onError = OnThermalOverloadDark,
+        errorContainer = ThermalContainerDark,
+        onErrorContainer = OnThermalContainerDark,
+        background = SolderMaskBg,
+        onBackground = SilkscreenInkDark,
+        surface = SolderMaskBg,
+        onSurface = SilkscreenInkDark,
+        surfaceVariant = PcbCardSurface,
+        onSurfaceVariant = SilkscreenLegendDark,
+        surfaceContainerLowest = OscilloscopeGraticuleBg,
+        surfaceContainerLow = PcbSubstrateLow,
+        surfaceContainer = PcbCardSurface,
+        surfaceContainerHigh = PcbControlDeckHigh,
+        surfaceContainerHighest = PcbActiveRailHighest,
+        outline = SilkscreenOutlineDark,
+        outlineVariant = SilkscreenHairlineDark,
     )
 
 @Composable
-fun AppFactoryTheme(
+fun OhmBenchTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
@@ -40,12 +88,23 @@ fun AppFactoryTheme(
                 val context = LocalContext.current
                 if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
             }
-            darkTheme -> DarkColors
-            else -> LightColors
+            darkTheme -> OhmBenchDarkColors
+            else -> OhmBenchLightColors
         }
 
     MaterialTheme(
         colorScheme = colorScheme,
+        typography = OhmBenchTypography,
+        shapes = OhmBenchShapes,
         content = content,
     )
+}
+
+@Composable
+fun AppFactoryTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    OhmBenchTheme(darkTheme = darkTheme, dynamicColor = dynamicColor, content = content)
 }

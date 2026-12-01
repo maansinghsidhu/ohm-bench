@@ -1,20 +1,60 @@
 package io.appfactory.ohmbench
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.ohmbench.data.local.ThemeMode
+import io.appfactory.ohmbench.data.local.UserPrefs
 import io.appfactory.ohmbench.ui.AppRoot
-import io.appfactory.ohmbench.ui.theme.AppFactoryTheme
+import io.appfactory.ohmbench.ui.theme.OhmBenchTheme
 
 class MainActivity : ComponentActivity() {
+    private val container: AppContainer by lazy { AppContainer(applicationContext) }
+    private val activeRoute = mutableStateOf(ROUTE_RESISTOR)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        activeRoute.value = extractRoute(intent)
+
         setContent {
-            AppFactoryTheme {
-                AppRoot()
+            val prefs by container.userPrefsRepository.prefs.collectAsStateWithLifecycle(initialValue = UserPrefs())
+            val darkTheme =
+                when (prefs.themeMode) {
+                    ThemeMode.DARK -> true
+                    ThemeMode.LIGHT -> false
+                    ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                }
+            OhmBenchTheme(darkTheme = darkTheme, dynamicColor = prefs.dynamicColor) {
+                AppRoot(
+                    container = container,
+                    initialRoute = activeRoute.value,
+                )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        activeRoute.value = extractRoute(intent)
+    }
+
+    private fun extractRoute(intent: Intent?): String =
+        intent?.getStringExtra(EXTRA_ROUTE) ?: ROUTE_RESISTOR
+
+    companion object {
+        const val EXTRA_ROUTE = "io.appfactory.ohmbench.EXTRA_ROUTE"
+        const val ROUTE_RESISTOR = "resistor"
+        const val ROUTE_SMD = "smd"
+        const val ROUTE_CALC = "calc"
+        const val ROUTE_LED = "led"
+        const val ROUTE_LAB = "lab"
+        const val ROUTE_BENCH = "bench"
     }
 }

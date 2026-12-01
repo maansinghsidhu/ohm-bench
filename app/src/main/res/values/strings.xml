@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">OhmBench</string>
+    <string name="qs_tile_resistor">Resistor Decoder</string>
+    <string name="widget_description">Quick Resistor &amp; Ohm\'s Law Reference</string>
+    <string name="shortcut_resistor_short">Resistor Bands</string>
+    <string name="shortcut_resistor_long">Decode 4/5/6-Band Resistor</string>
+    <string name="shortcut_smd_short">SMD Decoder</string>
+    <string name="shortcut_smd_long">Decode SMD &amp; EIA-96 Resistor</string>
+    <string name="shortcut_led_short">LED Resistor</string>
+    <string name="shortcut_led_long">LED Current-Limiting Calculator</string>
 </resources>
