@@ -1,0 +1,24 @@
+appId: io.appfactory.ohmbench
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    text: "OhmBench"
+- assertVisible:
+    text: "10 kΩ ±5%"
+- takeScreenshot: "01-resistor-4band-launch"
+- tapOn:
+    id: "band_count_5"
+- assertVisible:
+    text: "B5:.*"
+- tapOn:
+    id: "band_slot_0"
+- tapOn:
+    id: "color_swatch_red"
+- assertVisible:
+    text: "20 kΩ ±1%"
+- tapOn:
+    id: "resistor_save_button"
+- assertVisible:
+    text: "Saved 20 kΩ to Bench"
+- takeScreenshot: "02-resistor-5band-decoded"

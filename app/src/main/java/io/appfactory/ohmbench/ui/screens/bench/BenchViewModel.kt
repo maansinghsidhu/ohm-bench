@@ -1,5 +1,6 @@
 package io.appfactory.ohmbench.ui.screens.bench
 
+import android.app.Activity
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -162,12 +163,12 @@ class BenchViewModel(
         }
     }
 
-    fun toggleSignIn() {
+    fun toggleSignIn(activity: Activity? = null) {
         viewModelScope.launch {
             if (uiState.value.accountState is AccountState.SignedIn) {
                 accountAuthRepository.signOut()
             } else {
-                accountAuthRepository.signIn(null)
+                accountAuthRepository.signIn(activity)
             }
         }
     }

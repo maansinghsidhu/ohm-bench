@@ -28,15 +28,22 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.ohmbench.AppContainer
 import io.appfactory.ohmbench.MainActivity
+import io.appfactory.ohmbench.OhmBenchApplication
 import io.appfactory.ohmbench.platform.AppTier
 import io.appfactory.ohmbench.ui.components.ProBadgeChip
 import io.appfactory.ohmbench.ui.screens.bench.BenchScreen
@@ -61,20 +68,34 @@ private enum class OhmBenchDestination(val route: String, val label: String, val
     BENCH(MainActivity.ROUTE_BENCH, "Bench", Icons.Outlined.BookmarkBorder),
 }
 
-private class RootViewModels(container: AppContainer) {
-    val resistor = ResistorViewModel(container.benchRepository, container.userPrefsRepository)
-    val smd = SmdViewModel(container.benchRepository)
-    val calc = CalcViewModel(container.benchRepository)
-    val lab = LabViewModel(container.aiAdvisorRepository, container.benchRepository)
-    val bench =
-        BenchViewModel(
-            benchRepository = container.benchRepository,
-            userPrefsRepository = container.userPrefsRepository,
-            entitlementRepository = container.entitlementRepository,
-            accountAuthRepository = container.accountAuthRepository,
-        )
+private class RootViewModels(
+    val resistor: ResistorViewModel,
+    val smd: SmdViewModel,
+    val calc: CalcViewModel,
+    val lab: LabViewModel,
+    val bench: BenchViewModel,
+)
+
+private class OhmBenchViewModelFactory(private val container: AppContainer) : ViewModelProvider.Factory {
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T = when (modelClass) {
+        ResistorViewModel::class.java ->
+            ResistorViewModel(container.benchRepository, container.userPrefsRepository) as T
+        SmdViewModel::class.java -> SmdViewModel(container.benchRepository) as T
+        CalcViewModel::class.java -> CalcViewModel(container.benchRepository) as T
+        LabViewModel::class.java -> LabViewModel(container.aiAdvisorRepository, container.benchRepository) as T
+        BenchViewModel::class.java ->
+            BenchViewModel(
+                benchRepository = container.benchRepository,
+                userPrefsRepository = container.userPrefsRepository,
+                entitlementRepository = container.entitlementRepository,
+                accountAuthRepository = container.accountAuthRepository,
+            ) as T
+        else -> error("Unknown ViewModel class: ${modelClass.name}")
+    }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun AppRoot(
     modifier: Modifier = Modifier,
@@ -82,8 +103,19 @@ fun AppRoot(
     initialRoute: String = MainActivity.ROUTE_RESISTOR,
 ) {
     val context = LocalContext.current
-    val resolved = remember(context, container) { container ?: AppContainer(context) }
-    val vms = remember(resolved) { RootViewModels(resolved) }
+    val resolved =
+        remember(context, container) {
+            container ?: (context.applicationContext as? OhmBenchApplication)?.container ?: AppContainer(context)
+        }
+    val factory = remember(resolved) { OhmBenchViewModelFactory(resolved) }
+    val vms =
+        RootViewModels(
+            resistor = viewModel(factory = factory),
+            smd = viewModel(factory = factory),
+            calc = viewModel(factory = factory),
+            lab = viewModel(factory = factory),
+            bench = viewModel(factory = factory),
+        )
     val scope = rememberCoroutineScope()
 
     var currentRoute by rememberSaveable {
@@ -103,7 +135,7 @@ fun AppRoot(
     val isProUnlocked = benchState.tier == AppTier.PRO
 
     Scaffold(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
         topBar = { OhmBenchTopBar(isProUnlocked = isProUnlocked) },
         bottomBar = { OhmBenchBottomBar(currentRoute = currentRoute, onSelectRoute = { currentRoute = it }) },
     ) { innerPadding ->

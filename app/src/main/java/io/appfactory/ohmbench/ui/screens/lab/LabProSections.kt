@@ -56,7 +56,10 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                 ProBadgeChip(isProUnlocked = true)
                 Text("555 Timer Oscilloscope", style = MaterialTheme.typography.titleMedium)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Timer555Mode.entries.forEach { mode ->
                     FilterChip(
                         selected = uiState.timerMode == mode,

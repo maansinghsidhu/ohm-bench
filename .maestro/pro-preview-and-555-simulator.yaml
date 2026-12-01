@@ -1,0 +1,33 @@
+appId: io.appfactory.ohmbench
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_lab"
+- tapOn:
+    id: "lab_tab_simulator"
+- assertVisible:
+    id: "pro_gate_card"
+- tapOn:
+    id: "pro_gate_unlock_button"
+- assertVisible:
+    id: "timer_555_oscilloscope_canvas"
+- assertVisible:
+    text: "555 Timer Oscilloscope"
+- takeScreenshot: "05-pro-555-oscilloscope"
+- tapOn:
+    id: "lab_tab_ai_advisor"
+- assertVisible:
+    id: "ai_advisor_run_button"
+- tapOn:
+    id: "ai_advisor_run_button"
+- assertVisible:
+    id: "ai_advisor_response"
+- takeScreenshot: "06-pro-ai-advisor"
+- tapOn:
+    id: "nav_bench"
+- assertVisible:
+    id: "pro_preview_switch"
+- assertVisible:
+    id: "pro_bom_card"
+- takeScreenshot: "07-bench-pro-bom-and-settings"

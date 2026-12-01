@@ -337,7 +337,10 @@ private fun LedResistorSection(uiState: CalcUiState, viewModel: CalcViewModel) {
 
 @Composable
 private fun LedPresetChipsRow(uiState: CalcUiState, viewModel: CalcViewModel) {
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
         listOf("Red 2.0V" to "2.0", "Green 2.2V" to "2.2", "White 3.2V" to "3.2").forEach { (lbl, vf) ->
             AssistChip(
                 onClick = {
@@ -348,7 +351,7 @@ private fun LedPresetChipsRow(uiState: CalcUiState, viewModel: CalcViewModel) {
                         uiState.ledCountInput,
                     )
                 },
-                label = { Text(lbl, maxLines = 1) },
+                label = { Text(lbl, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
     }
