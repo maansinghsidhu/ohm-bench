@@ -1,5 +1,6 @@
 package io.appfactory.ohmbench.platform
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
@@ -34,8 +35,14 @@ class ResistorDecoderTileService : TileService() {
                 )
             startActivityAndCollapse(pendingIntent)
         } else {
-            @Suppress("DEPRECATION")
-            startActivityAndCollapse(intent)
+            launchLegacy(intent)
         }
+    }
+
+    // API 26-33 fallback; API 34+ uses the PendingIntent overload above.
+    @Suppress("DEPRECATION")
+    @SuppressLint("StartActivityAndCollapseDeprecated")
+    private fun launchLegacy(intent: Intent) {
+        startActivityAndCollapse(intent)
     }
 }
