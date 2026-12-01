@@ -119,44 +119,7 @@ private fun SmdChipHeaderCard(
             )
 
             if (decoded != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = EngineeringFormat.formatResistance(decoded.ohms),
-                            style = MonoReadoutStyle,
-                            color = MaterialTheme.colorScheme.secondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.testTag("smd_result_readout"),
-                        )
-                        Text(
-                            text = decoded.explanation,
-                            style = MonoCaptionStyle,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    IconButton(
-                        onClick = onSaveToBench,
-                        modifier = Modifier.testTag("smd_save_button"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.BookmarkAdd,
-                            contentDescription = "Save SMD reading to bench",
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    MetricPill(label = "Format", value = decoded.format.label, modifier = Modifier.weight(1f))
-                    MetricPill(label = "Tolerance", value = decoded.toleranceHint, modifier = Modifier.weight(1f))
-                }
+                SmdDecodedSummaryBlock(decoded = decoded, onSaveToBench = onSaveToBench)
             } else {
                 Text(
                     text = "Enter a valid 3-digit (472), 4-digit (1002), R-notation (4R7), or EIA-96 (01C) code.",
@@ -173,6 +136,51 @@ private fun SmdChipHeaderCard(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun SmdDecodedSummaryBlock(
+    decoded: io.appfactory.ohmbench.domain.model.SmdDecodeResult,
+    onSaveToBench: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = EngineeringFormat.formatResistance(decoded.ohms),
+                style = MonoReadoutStyle,
+                color = MaterialTheme.colorScheme.secondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("smd_result_readout"),
+            )
+            Text(
+                text = decoded.explanation,
+                style = MonoCaptionStyle,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        IconButton(
+            onClick = onSaveToBench,
+            modifier = Modifier.testTag("smd_save_button"),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.BookmarkAdd,
+                contentDescription = "Save SMD reading to bench",
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        MetricPill(label = "Format", value = decoded.format.label, modifier = Modifier.weight(1f))
+        MetricPill(label = "Tolerance", value = decoded.toleranceHint, modifier = Modifier.weight(1f))
     }
 }
 

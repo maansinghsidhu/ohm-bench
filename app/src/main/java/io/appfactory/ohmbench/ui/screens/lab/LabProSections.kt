@@ -111,26 +111,34 @@ private fun Timer555SimulatorCard(
                 )
             }
             uiState.timerResult?.let { res ->
-                Timer555OscilloscopeCanvas(samples = res.samples)
-                Text(
-                    text = "Green: Pin 3 OUT  |  Cyan: Pin 2/6 Vcap  |  Gold: 1/3 & 2/3 Vcc",
-                    style = MonoCaptionStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricPill("Freq", EngineeringFormat.formatFrequency(res.frequencyHz), Modifier.weight(1f))
-                    MetricPill("Duty", EngineeringFormat.formatPercent(res.dutyCyclePercent), Modifier.weight(1f))
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricPill("T-High", EngineeringFormat.formatTime(res.highTimeSec), Modifier.weight(1f))
-                    MetricPill("T-Low", EngineeringFormat.formatTime(res.lowTimeSec), Modifier.weight(1f))
-                }
-                Button(onClick = viewModel::saveTimerToBench) {
-                    Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
-                    Text("Save 555 Timing", modifier = Modifier.padding(start = 6.dp))
-                }
+                Timer555MetricsBlock(res = res, onSave = viewModel::saveTimerToBench)
             }
         }
+    }
+}
+
+@Composable
+private fun Timer555MetricsBlock(
+    res: io.appfactory.ohmbench.domain.model.Timer555Result,
+    onSave: () -> Unit,
+) {
+    Timer555OscilloscopeCanvas(samples = res.samples)
+    Text(
+        text = "Green: Pin 3 OUT  |  Cyan: Pin 2/6 Vcap  |  Gold: 1/3 & 2/3 Vcc",
+        style = MonoCaptionStyle,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MetricPill("Freq", EngineeringFormat.formatFrequency(res.frequencyHz), Modifier.weight(1f))
+        MetricPill("Duty", EngineeringFormat.formatPercent(res.dutyCyclePercent), Modifier.weight(1f))
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MetricPill("T-High", EngineeringFormat.formatTime(res.highTimeSec), Modifier.weight(1f))
+        MetricPill("T-Low", EngineeringFormat.formatTime(res.lowTimeSec), Modifier.weight(1f))
+    }
+    Button(onClick = onSave) {
+        Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
+        Text("Save 555 Timing", modifier = Modifier.padding(start = 6.dp))
     }
 }
 
@@ -164,50 +172,7 @@ private fun FilterBodeSimulatorCard(
                     )
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = uiState.filterRInput,
-                    onValueChange = { r ->
-                        viewModel.updateFilter(
-                            uiState.filterTopology,
-                            r,
-                            uiState.filterCapNfInput,
-                            uiState.filterIndMhInput,
-                        )
-                    },
-                    label = { Text("R (Ω/k)", maxLines = 1) },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = uiState.filterCapNfInput,
-                    onValueChange = { c ->
-                        viewModel.updateFilter(
-                            uiState.filterTopology,
-                            uiState.filterRInput,
-                            c,
-                            uiState.filterIndMhInput,
-                        )
-                    },
-                    label = { Text("C (nF)", maxLines = 1) },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = uiState.filterIndMhInput,
-                    onValueChange = { l ->
-                        viewModel.updateFilter(
-                            uiState.filterTopology,
-                            uiState.filterRInput,
-                            uiState.filterCapNfInput,
-                            l,
-                        )
-                    },
-                    label = { Text("L (mH)", maxLines = 1) },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            FilterInputsRow(uiState = uiState, viewModel = viewModel)
             uiState.filterResult?.let { res ->
                 BodePlotCanvas(points = res.bodePoints)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -216,6 +181,57 @@ private fun FilterBodeSimulatorCard(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun FilterInputsRow(
+    uiState: LabUiState,
+    viewModel: LabViewModel,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = uiState.filterRInput,
+            onValueChange = { r ->
+                viewModel.updateFilter(
+                    uiState.filterTopology,
+                    r,
+                    uiState.filterCapNfInput,
+                    uiState.filterIndMhInput,
+                )
+            },
+            label = { Text("R (Ω/k)", maxLines = 1) },
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+        OutlinedTextField(
+            value = uiState.filterCapNfInput,
+            onValueChange = { c ->
+                viewModel.updateFilter(
+                    uiState.filterTopology,
+                    uiState.filterRInput,
+                    c,
+                    uiState.filterIndMhInput,
+                )
+            },
+            label = { Text("C (nF)", maxLines = 1) },
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+        OutlinedTextField(
+            value = uiState.filterIndMhInput,
+            onValueChange = { l ->
+                viewModel.updateFilter(
+                    uiState.filterTopology,
+                    uiState.filterRInput,
+                    uiState.filterCapNfInput,
+                    l,
+                )
+            },
+            label = { Text("L (mH)", maxLines = 1) },
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 

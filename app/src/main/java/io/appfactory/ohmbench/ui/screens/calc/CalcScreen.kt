@@ -285,21 +285,7 @@ private fun LedResistorSection(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("LED Current-Limiting Resistor", style = MaterialTheme.typography.titleMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("Red 2.0V" to "2.0", "Green 2.2V" to "2.2", "White 3.2V" to "3.2").forEach { (lbl, vf) ->
-                    AssistChip(
-                        onClick = {
-                            viewModel.updateLedInputs(
-                                uiState.ledSupplyInput,
-                                vf,
-                                uiState.ledCurrentMaInput,
-                                uiState.ledCountInput,
-                            )
-                        },
-                        label = { Text(lbl, maxLines = 1) },
-                    )
-                }
-            }
+            LedPresetChipsRow(uiState = uiState, viewModel = viewModel)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = uiState.ledSupplyInput,
@@ -361,6 +347,28 @@ private fun LedResistorSection(
                 )
             }
             LedResultBlock(result = uiState.ledResult, onSave = viewModel::saveActiveCalculation)
+        }
+    }
+}
+
+@Composable
+private fun LedPresetChipsRow(
+    uiState: CalcUiState,
+    viewModel: CalcViewModel,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf("Red 2.0V" to "2.0", "Green 2.2V" to "2.2", "White 3.2V" to "3.2").forEach { (lbl, vf) ->
+            AssistChip(
+                onClick = {
+                    viewModel.updateLedInputs(
+                        uiState.ledSupplyInput,
+                        vf,
+                        uiState.ledCurrentMaInput,
+                        uiState.ledCountInput,
+                    )
+                },
+                label = { Text(lbl, maxLines = 1) },
+            )
         }
     }
 }

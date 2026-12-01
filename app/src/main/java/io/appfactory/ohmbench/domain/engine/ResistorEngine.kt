@@ -210,26 +210,6 @@ object ResistorEngine {
         return scaled.coerceAtLeast(minSig) to multExp
     }
 
-    private fun digitToColor(digit: Int): ResistorColor =
-        ResistorColor.entries.firstOrNull { it.digit == digit } ?: ResistorColor.BLACK
-
-    private fun multiplierColorForExponent(exp: Int): ResistorColor? =
-        when (exp) {
-            -2 -> ResistorColor.SILVER
-            -1 -> ResistorColor.GOLD
-            0 -> ResistorColor.BLACK
-            1 -> ResistorColor.BROWN
-            2 -> ResistorColor.RED
-            3 -> ResistorColor.ORANGE
-            4 -> ResistorColor.YELLOW
-            5 -> ResistorColor.GREEN
-            6 -> ResistorColor.BLUE
-            7 -> ResistorColor.VIOLET
-            8 -> ResistorColor.GREY
-            9 -> ResistorColor.WHITE
-            else -> null
-        }
-
     private data class DecodedParts(
         val sigValue: Int,
         val multiplier: Double,
@@ -237,3 +217,23 @@ object ResistorEngine {
         val tempCo: Int?,
     )
 }
+
+private fun digitToColor(digit: Int): ResistorColor =
+    ResistorColor.entries.firstOrNull { it.digit == digit } ?: ResistorColor.BLACK
+
+private fun multiplierColorForExponent(exp: Int): ResistorColor? =
+    when (exp) {
+        -2 -> ResistorColor.SILVER
+        -1 -> ResistorColor.GOLD
+        0 -> ResistorColor.BLACK
+        1 -> ResistorColor.BROWN
+        2 -> ResistorColor.RED
+        3 -> ResistorColor.ORANGE
+        4 -> ResistorColor.YELLOW
+        5 -> ResistorColor.GREEN
+        6 -> ResistorColor.BLUE
+        7 -> ResistorColor.VIOLET
+        8 -> ResistorColor.GREY
+        9 -> ResistorColor.WHITE
+        else -> null
+    }
