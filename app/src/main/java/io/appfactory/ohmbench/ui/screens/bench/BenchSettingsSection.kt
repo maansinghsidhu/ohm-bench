@@ -41,97 +41,123 @@ fun BenchSettingsCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text("Pro Preview Mode", style = MaterialTheme.typography.titleMedium)
-                        ProBadgeChip(isProUnlocked = isPro)
-                    }
-                    Text(
-                        text = "Switch Free <-> Pro Preview to test Divider, 555/Filter Sim, PCB, BOM & AI Advisor.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Switch(
-                    checked = isPro,
-                    onCheckedChange = onToggleProPreview,
-                    modifier = Modifier.testTag("pro_preview_switch"),
-                )
-            }
-
+            ProPreviewToggleRow(isPro = isPro, onToggleProPreview = onToggleProPreview)
             HorizontalDivider()
+            AppearanceSettingsBlock(
+                themeMode = uiState.userPrefs.themeMode,
+                dynamicColor = uiState.userPrefs.dynamicColor,
+                onSelectTheme = onSelectTheme,
+                onToggleDynamicColor = onToggleDynamicColor,
+            )
+            HorizontalDivider()
+            AccountDistributionRow(accountState = uiState.accountState, onToggleSignIn = onToggleSignIn)
+        }
+    }
+}
 
-            Text("Appearance", style = MaterialTheme.typography.titleSmall)
+@Composable
+private fun ProPreviewToggleRow(
+    isPro: Boolean,
+    onToggleProPreview: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
             Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                ThemeMode.entries.forEach { mode ->
-                    FilterChip(
-                        selected = uiState.userPrefs.themeMode == mode,
-                        onClick = { onSelectTheme(mode) },
-                        modifier = Modifier.testTag("theme_mode_${mode.name.lowercase()}"),
-                        label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    )
-                }
+                Text("Pro Preview Mode", style = MaterialTheme.typography.titleMedium)
+                ProBadgeChip(isProUnlocked = isPro)
             }
+            Text(
+                text = "Switch Free <-> Pro Preview to test Divider, 555/Filter Sim, PCB, BOM & AI Advisor.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(
+            checked = isPro,
+            onCheckedChange = onToggleProPreview,
+            modifier = Modifier.testTag("pro_preview_switch"),
+        )
+    }
+}
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Material You Dynamic Color", style = MaterialTheme.typography.bodyMedium)
-                    Text(
-                        text = "Optional Android 12+ wallpaper palette (off by default for PCB Solder-Mask identity)",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Switch(
-                    checked = uiState.userPrefs.dynamicColor,
-                    onCheckedChange = onToggleDynamicColor,
-                    modifier = Modifier.testTag("dynamic_color_switch"),
-                )
-            }
+@Composable
+private fun AppearanceSettingsBlock(
+    themeMode: ThemeMode,
+    dynamicColor: Boolean,
+    onSelectTheme: (ThemeMode) -> Unit,
+    onToggleDynamicColor: (Boolean) -> Unit,
+) {
+    Text("Appearance", style = MaterialTheme.typography.titleSmall)
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        ThemeMode.entries.forEach { mode ->
+            FilterChip(
+                selected = themeMode == mode,
+                onClick = { onSelectTheme(mode) },
+                modifier = Modifier.testTag("theme_mode_${mode.name.lowercase()}"),
+                label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            )
+        }
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text("Material You Dynamic Color", style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = "Optional Android 12+ wallpaper palette (off by default for PCB Solder-Mask identity)",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(
+            checked = dynamicColor,
+            onCheckedChange = onToggleDynamicColor,
+            modifier = Modifier.testTag("dynamic_color_switch"),
+        )
+    }
+}
 
-            HorizontalDivider()
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Channel: ${DistributionInfo.CHANNEL}", style = MonoCaptionStyle)
-                    val accountLabel =
-                        when (val acc = uiState.accountState) {
-                            is AccountState.SignedIn -> "${acc.displayName} (${acc.provider})"
-                            AccountState.SignedOut -> "Offline local mode (no account needed)"
-                        }
-                    Text(
-                        text = accountLabel,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+@Composable
+private fun AccountDistributionRow(
+    accountState: AccountState,
+    onToggleSignIn: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text("Channel: ${DistributionInfo.CHANNEL}", style = MonoCaptionStyle)
+            val accountLabel =
+                when (accountState) {
+                    is AccountState.SignedIn -> "${accountState.displayName} (${accountState.provider})"
+                    AccountState.SignedOut -> "Offline local mode (no account needed)"
                 }
-                OutlinedButton(
-                    onClick = onToggleSignIn,
-                    modifier = Modifier.testTag("account_toggle_button"),
-                ) {
-                    val btnText = if (uiState.accountState is AccountState.SignedIn) "Sign Out" else "Profile"
-                    Text(btnText, maxLines = 1)
-                }
-            }
+            Text(
+                text = accountLabel,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        OutlinedButton(
+            onClick = onToggleSignIn,
+            modifier = Modifier.testTag("account_toggle_button"),
+        ) {
+            val btnText = if (accountState is AccountState.SignedIn) "Sign Out" else "Profile"
+            Text(btnText, maxLines = 1)
         }
     }
 }

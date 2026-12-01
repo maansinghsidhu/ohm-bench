@@ -162,7 +162,6 @@ private fun BandCountSelector(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ResistorReadoutCard(
     uiState: ResistorUiState,
@@ -225,35 +224,11 @@ private fun ResistorReadoutCard(
                 onSelectBand = onSelectBandIndex,
             )
 
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                uiState.bands.forEachIndexed { idx, color ->
-                    FilterChip(
-                        selected = idx == uiState.selectedBandIndex,
-                        onClick = { onSelectBandIndex(idx) },
-                        modifier = Modifier.testTag("band_slot_$idx"),
-                        leadingIcon = {
-                            Box(
-                                modifier =
-                                    Modifier
-                                        .size(12.dp)
-                                        .clip(CircleShape)
-                                        .background(Color(color.argbHex))
-                                        .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
-                            )
-                        },
-                        label = {
-                            Text(
-                                text = "B${idx + 1}: ${color.displayName}",
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                    )
-                }
-            }
+            ResistorBandChipsRow(
+                bands = uiState.bands,
+                selectedBandIndex = uiState.selectedBandIndex,
+                onSelectBandIndex = onSelectBandIndex,
+            )
 
             uiState.savedBannerMessage?.let { msg ->
                 Text(
@@ -264,6 +239,44 @@ private fun ResistorReadoutCard(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ResistorBandChipsRow(
+    bands: List<ResistorColor>,
+    selectedBandIndex: Int,
+    onSelectBandIndex: (Int) -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        bands.forEachIndexed { idx, color ->
+            FilterChip(
+                selected = idx == selectedBandIndex,
+                onClick = { onSelectBandIndex(idx) },
+                modifier = Modifier.testTag("band_slot_$idx"),
+                leadingIcon = {
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(12.dp)
+                                .clip(CircleShape)
+                                .background(Color(color.argbHex))
+                                .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
+                    )
+                },
+                label = {
+                    Text(
+                        text = "B${idx + 1}: ${color.displayName}",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+            )
         }
     }
 }

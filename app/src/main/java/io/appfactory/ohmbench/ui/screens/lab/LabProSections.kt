@@ -67,7 +67,12 @@ private fun Timer555SimulatorCard(
                     FilterChip(
                         selected = uiState.timerMode == mode,
                         onClick = {
-                            viewModel.updateTimer(mode, uiState.timerR1Input, uiState.timerR2Input, uiState.timerCapUfInput)
+                            viewModel.updateTimer(
+                                mode,
+                                uiState.timerR1Input,
+                                uiState.timerR2Input,
+                                uiState.timerCapUfInput,
+                            )
                         },
                         modifier = Modifier.testTag("timer_mode_${mode.name.lowercase()}"),
                         label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
@@ -162,8 +167,13 @@ private fun FilterBodeSimulatorCard(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = uiState.filterRInput,
-                    onValueChange = {
-                        viewModel.updateFilter(uiState.filterTopology, it, uiState.filterCapNfInput, uiState.filterIndMhInput)
+                    onValueChange = { r ->
+                        viewModel.updateFilter(
+                            uiState.filterTopology,
+                            r,
+                            uiState.filterCapNfInput,
+                            uiState.filterIndMhInput,
+                        )
                     },
                     label = { Text("R (Ω/k)", maxLines = 1) },
                     singleLine = true,
@@ -171,8 +181,13 @@ private fun FilterBodeSimulatorCard(
                 )
                 OutlinedTextField(
                     value = uiState.filterCapNfInput,
-                    onValueChange = {
-                        viewModel.updateFilter(uiState.filterTopology, uiState.filterRInput, it, uiState.filterIndMhInput)
+                    onValueChange = { c ->
+                        viewModel.updateFilter(
+                            uiState.filterTopology,
+                            uiState.filterRInput,
+                            c,
+                            uiState.filterIndMhInput,
+                        )
                     },
                     label = { Text("C (nF)", maxLines = 1) },
                     singleLine = true,
@@ -180,8 +195,13 @@ private fun FilterBodeSimulatorCard(
                 )
                 OutlinedTextField(
                     value = uiState.filterIndMhInput,
-                    onValueChange = {
-                        viewModel.updateFilter(uiState.filterTopology, uiState.filterRInput, uiState.filterCapNfInput, it)
+                    onValueChange = { l ->
+                        viewModel.updateFilter(
+                            uiState.filterTopology,
+                            uiState.filterRInput,
+                            uiState.filterCapNfInput,
+                            l,
+                        )
                     },
                     label = { Text("L (mH)", maxLines = 1) },
                     singleLine = true,
@@ -227,32 +247,13 @@ fun AiAdvisorProSection(
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                AdvisorTopic.entries.forEach { topic ->
-                    FilterChip(
-                        selected = uiState.advisorTopic == topic,
-                        onClick = {
-                            viewModel.updateAdvisorInputs(
-                                topic,
-                                uiState.advisorTargetValue,
-                                uiState.advisorContext,
-                                uiState.advisorSupplyV,
-                                uiState.advisorCurrentMa,
-                            )
-                        },
-                        label = { Text(topic.label, maxLines = 1) },
-                    )
-                }
-            }
+            AdvisorTopicChipsRow(uiState = uiState, viewModel = viewModel)
             OutlinedTextField(
                 value = uiState.advisorTargetValue,
-                onValueChange = {
+                onValueChange = { v ->
                     viewModel.updateAdvisorInputs(
                         uiState.advisorTopic,
-                        it,
+                        v,
                         uiState.advisorContext,
                         uiState.advisorSupplyV,
                         uiState.advisorCurrentMa,
@@ -264,11 +265,11 @@ fun AiAdvisorProSection(
             )
             OutlinedTextField(
                 value = uiState.advisorContext,
-                onValueChange = {
+                onValueChange = { ctx ->
                     viewModel.updateAdvisorInputs(
                         uiState.advisorTopic,
                         uiState.advisorTargetValue,
-                        it,
+                        ctx,
                         uiState.advisorSupplyV,
                         uiState.advisorCurrentMa,
                     )
@@ -291,28 +292,56 @@ fun AiAdvisorProSection(
             }
 
             uiState.advisorResponse?.let { resp ->
-                Column(
-                    modifier = Modifier.fillMaxWidth().testTag("ai_advisor_response"),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(
-                        text = "${resp.title} [${resp.source.badge}]",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
-                    Text(resp.summary, style = MaterialTheme.typography.bodySmall)
-                    resp.recommendations.forEach { rec ->
-                        Text("• $rec", style = MaterialTheme.typography.bodySmall)
-                    }
-                    resp.cautions.forEach { warn ->
-                        Text(
-                            "! $warn",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
+                AdvisorResponseBlock(resp)
             }
+        }
+    }
+}
+
+@Composable
+private fun AdvisorTopicChipsRow(
+    uiState: LabUiState,
+    viewModel: LabViewModel,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        AdvisorTopic.entries.forEach { topic ->
+            FilterChip(
+                selected = uiState.advisorTopic == topic,
+                onClick = {
+                    viewModel.updateAdvisorInputs(
+                        topic,
+                        uiState.advisorTargetValue,
+                        uiState.advisorContext,
+                        uiState.advisorSupplyV,
+                        uiState.advisorCurrentMa,
+                    )
+                },
+                label = { Text(topic.label, maxLines = 1) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun AdvisorResponseBlock(resp: io.appfactory.ohmbench.domain.model.AdvisorResponse) {
+    Column(
+        modifier = Modifier.fillMaxWidth().testTag("ai_advisor_response"),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(
+            text = "${resp.title} [${resp.source.badge}]",
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.secondary,
+        )
+        Text(resp.summary, style = MaterialTheme.typography.bodySmall)
+        resp.recommendations.forEach { rec ->
+            Text("• $rec", style = MaterialTheme.typography.bodySmall)
+        }
+        resp.cautions.forEach { warn ->
+            Text("! $warn", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
         }
     }
 }

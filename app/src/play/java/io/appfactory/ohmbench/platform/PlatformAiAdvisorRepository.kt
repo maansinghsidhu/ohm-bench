@@ -56,7 +56,9 @@ class PlatformAiAdvisorRepository(
             appendLine("Circuit context: ${request.circuitContext}")
             request.supplyVoltageV?.let { appendLine("Supply voltage: $it V") }
             request.currentMa?.let { appendLine("Current: $it mA") }
-            appendLine("Return 3 concise actionable bullet points starting with '- ' and 1 safety caution starting with '! '.")
+            appendLine(
+                "Return 3 concise actionable bullet points starting with '- ' and 1 caution starting with '! '.",
+            )
         }
 
     private fun parseGeminiResponse(

@@ -11,6 +11,15 @@ import kotlin.math.log10
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
+private enum class BandRole(val label: String) {
+    FIRST_DIGIT("1st Digit"),
+    SECOND_DIGIT("2nd Digit"),
+    THIRD_DIGIT("3rd Digit"),
+    MULTIPLIER("Multiplier"),
+    TOLERANCE("Tolerance"),
+    TEMP_CO("Temp Coeff"),
+}
+
 object ResistorEngine {
     val e12Values: List<Double> =
         listOf(1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2)
@@ -33,30 +42,36 @@ object ResistorEngine {
             7.50, 7.68, 7.87, 8.06, 8.25, 8.45, 8.66, 8.87, 9.09, 9.31, 9.53, 9.76,
         )
 
+    private val rolesByBandCount: Map<BandCount, List<BandRole>> =
+        mapOf(
+            BandCount.FOUR to
+                listOf(BandRole.FIRST_DIGIT, BandRole.SECOND_DIGIT, BandRole.MULTIPLIER, BandRole.TOLERANCE),
+            BandCount.FIVE to
+                listOf(
+                    BandRole.FIRST_DIGIT,
+                    BandRole.SECOND_DIGIT,
+                    BandRole.THIRD_DIGIT,
+                    BandRole.MULTIPLIER,
+                    BandRole.TOLERANCE,
+                ),
+            BandCount.SIX to
+                listOf(
+                    BandRole.FIRST_DIGIT,
+                    BandRole.SECOND_DIGIT,
+                    BandRole.THIRD_DIGIT,
+                    BandRole.MULTIPLIER,
+                    BandRole.TOLERANCE,
+                    BandRole.TEMP_CO,
+                ),
+        )
+
     fun validColorsForBand(bandCount: BandCount, bandIndex: Int): List<ResistorColor> =
-        when (bandCount) {
-            BandCount.FOUR ->
-                when (bandIndex) {
-                    0 -> ResistorColor.entries.filter { it.digit != null && it.digit > 0 }
-                    1 -> ResistorColor.entries.filter { it.digit != null }
-                    2 -> ResistorColor.entries.filter { it.multiplier != null }
-                    else -> ResistorColor.entries.filter { it.tolerancePercent != null }
-                }
-            BandCount.FIVE ->
-                when (bandIndex) {
-                    0 -> ResistorColor.entries.filter { it.digit != null && it.digit > 0 }
-                    1, 2 -> ResistorColor.entries.filter { it.digit != null }
-                    3 -> ResistorColor.entries.filter { it.multiplier != null }
-                    else -> ResistorColor.entries.filter { it.tolerancePercent != null }
-                }
-            BandCount.SIX ->
-                when (bandIndex) {
-                    0 -> ResistorColor.entries.filter { it.digit != null && it.digit > 0 }
-                    1, 2 -> ResistorColor.entries.filter { it.digit != null }
-                    3 -> ResistorColor.entries.filter { it.multiplier != null }
-                    4 -> ResistorColor.entries.filter { it.tolerancePercent != null }
-                    else -> ResistorColor.entries.filter { it.tempCoPpm != null }
-                }
+        when (resolveRole(bandCount, bandIndex)) {
+            BandRole.FIRST_DIGIT -> ResistorColor.entries.filter { (it.digit ?: 0) > 0 }
+            BandRole.SECOND_DIGIT, BandRole.THIRD_DIGIT -> ResistorColor.entries.filter { it.digit != null }
+            BandRole.MULTIPLIER -> ResistorColor.entries.filter { it.multiplier != null }
+            BandRole.TOLERANCE -> ResistorColor.entries.filter { it.tolerancePercent != null }
+            BandRole.TEMP_CO -> ResistorColor.entries.filter { it.tempCoPpm != null }
         }
 
     fun defaultBands(bandCount: BandCount): List<ResistorColor> =
@@ -86,41 +101,15 @@ object ResistorEngine {
         require(bands.size == bandCount.count) {
             "Expected ${bandCount.count} bands for $bandCount, got ${bands.size}"
         }
-        val (sigValue, multiplier, tolerance, tempCo) =
-            when (bandCount) {
-                BandCount.FOUR -> {
-                    val d1 = bands[0].digit ?: 1
-                    val d2 = bands[1].digit ?: 0
-                    val mult = bands[2].multiplier ?: 1.0
-                    val tol = bands[3].tolerancePercent ?: 5.0
-                    Quad(d1 * 10 + d2, mult, tol, null)
-                }
-                BandCount.FIVE -> {
-                    val d1 = bands[0].digit ?: 1
-                    val d2 = bands[1].digit ?: 0
-                    val d3 = bands[2].digit ?: 0
-                    val mult = bands[3].multiplier ?: 1.0
-                    val tol = bands[4].tolerancePercent ?: 1.0
-                    Quad(d1 * 100 + d2 * 10 + d3, mult, tol, null)
-                }
-                BandCount.SIX -> {
-                    val d1 = bands[0].digit ?: 1
-                    val d2 = bands[1].digit ?: 0
-                    val d3 = bands[2].digit ?: 0
-                    val mult = bands[3].multiplier ?: 1.0
-                    val tol = bands[4].tolerancePercent ?: 1.0
-                    val ppm = bands[5].tempCoPpm ?: 100
-                    Quad(d1 * 100 + d2 * 10 + d3, mult, tol, ppm)
-                }
-            }
-        val ohms = sigValue * multiplier
-        val delta = ohms * (tolerance / 100.0)
+        val parts = extractParts(bandCount, bands)
+        val ohms = parts.sigValue * parts.multiplier
+        val delta = ohms * (parts.tolerance / 100.0)
         return ResistorDecodeResult(
             ohms = ohms,
-            tolerancePercent = tolerance,
+            tolerancePercent = parts.tolerance,
             minOhms = (ohms - delta).coerceAtLeast(0.0),
             maxOhms = ohms + delta,
-            tempCoPpm = tempCo,
+            tempCoPpm = parts.tempCo,
             bands = bands,
             nearestE12 = findNearestStandard(ohms, ESeries.E12),
             nearestE24 = findNearestStandard(ohms, ESeries.E24),
@@ -134,31 +123,19 @@ object ResistorEngine {
         toleranceColor: ResistorColor = if (bandCount == BandCount.FOUR) ResistorColor.GOLD else ResistorColor.BROWN,
         tempCoColor: ResistorColor = ResistorColor.BROWN,
     ): List<ResistorColor>? {
-        if (!targetOhms.isFinite() || targetOhms < 0.1 || targetOhms > 999_000_000_000.0) return null
-        val sigDigits = if (bandCount == BandCount.FOUR) 2 else 3
-        val minSig = if (sigDigits == 2) 10 else 100
-        val maxSig = if (sigDigits == 2) 99 else 999
-        val exp = floor(log10(targetOhms)).toInt() - (sigDigits - 1)
-        var scaled = (targetOhms / 10.0.pow(exp)).roundToInt()
-        var multExp = exp
-        if (scaled > maxSig) {
-            scaled /= 10
-            multExp += 1
-        }
-        if (scaled < minSig) {
-            scaled = minSig
-        }
-        val multColor = multiplierColorForExponent(multExp) ?: return null
-        val digitColors =
-            scaled.toString().map { ch ->
-                digitToColor(ch.digitToInt())
+        val inRange = targetOhms.isFinite() && targetOhms >= 0.1 && targetOhms <= 999_000_000_000.0
+        if (!inRange) return null
+        val (scaled, multExp) = normalizeToSignificantDigits(targetOhms, bandCount)
+        val multColor = multiplierColorForExponent(multExp)
+        return multColor?.let { mult ->
+            val digits = scaled.toString().map { digitToColor(it.digitToInt()) }
+            val safeTol = toleranceColor.takeIf { it.tolerancePercent != null } ?: ResistorColor.GOLD
+            val safeTemp = tempCoColor.takeIf { it.tempCoPpm != null } ?: ResistorColor.BROWN
+            when (bandCount) {
+                BandCount.FOUR -> listOf(digits[0], digits[1], mult, safeTol)
+                BandCount.FIVE -> listOf(digits[0], digits[1], digits[2], mult, safeTol)
+                BandCount.SIX -> listOf(digits[0], digits[1], digits[2], mult, safeTol, safeTemp)
             }
-        val safeTol = if (toleranceColor.tolerancePercent != null) toleranceColor else ResistorColor.GOLD
-        val safeTemp = if (tempCoColor.tempCoPpm != null) tempCoColor else ResistorColor.BROWN
-        return when (bandCount) {
-            BandCount.FOUR -> listOf(digitColors[0], digitColors[1], multColor, safeTol)
-            BandCount.FIVE -> listOf(digitColors[0], digitColors[1], digitColors[2], multColor, safeTol)
-            BandCount.SIX -> listOf(digitColors[0], digitColors[1], digitColors[2], multColor, safeTol, safeTemp)
         }
     }
 
@@ -181,11 +158,7 @@ object ResistorEngine {
                 }
             }
         }
-        return StandardValueMatch(
-            series = series,
-            standardOhms = bestValue,
-            errorPercent = bestError,
-        )
+        return StandardValueMatch(series = series, standardOhms = bestValue, errorPercent = bestError)
     }
 
     fun seriesTable(series: ESeries): List<Double> =
@@ -195,33 +168,47 @@ object ResistorEngine {
             ESeries.E96 -> e96Values
         }
 
-    fun bandRoleLabel(bandCount: BandCount, index: Int): String =
-        when (bandCount) {
-            BandCount.FOUR ->
-                when (index) {
-                    0 -> "1st Digit"
-                    1 -> "2nd Digit"
-                    2 -> "Multiplier"
-                    else -> "Tolerance"
-                }
-            BandCount.FIVE ->
-                when (index) {
-                    0 -> "1st Digit"
-                    1 -> "2nd Digit"
-                    2 -> "3rd Digit"
-                    3 -> "Multiplier"
-                    else -> "Tolerance"
-                }
-            BandCount.SIX ->
-                when (index) {
-                    0 -> "1st Digit"
-                    1 -> "2nd Digit"
-                    2 -> "3rd Digit"
-                    3 -> "Multiplier"
-                    4 -> "Tolerance"
-                    else -> "Temp Coeff"
-                }
+    fun bandRoleLabel(bandCount: BandCount, index: Int): String = resolveRole(bandCount, index).label
+
+    private fun resolveRole(bandCount: BandCount, index: Int): BandRole {
+        val roles = rolesByBandCount.getValue(bandCount)
+        return roles[index.coerceIn(0, roles.lastIndex)]
+    }
+
+    private fun extractParts(bandCount: BandCount, bands: List<ResistorColor>): DecodedParts {
+        val d1 = bands[0].digit ?: 1
+        val d2 = bands[1].digit ?: 0
+        return if (bandCount == BandCount.FOUR) {
+            DecodedParts(
+                sigValue = d1 * 10 + d2,
+                multiplier = bands[2].multiplier ?: 1.0,
+                tolerance = bands[3].tolerancePercent ?: 5.0,
+                tempCo = null,
+            )
+        } else {
+            val d3 = bands[2].digit ?: 0
+            DecodedParts(
+                sigValue = d1 * 100 + d2 * 10 + d3,
+                multiplier = bands[3].multiplier ?: 1.0,
+                tolerance = bands[4].tolerancePercent ?: 1.0,
+                tempCo = if (bandCount == BandCount.SIX) (bands[5].tempCoPpm ?: 100) else null,
+            )
         }
+    }
+
+    private fun normalizeToSignificantDigits(targetOhms: Double, bandCount: BandCount): Pair<Int, Int> {
+        val sigDigits = if (bandCount == BandCount.FOUR) 2 else 3
+        val minSig = if (sigDigits == 2) 10 else 100
+        val maxSig = if (sigDigits == 2) 99 else 999
+        val exp = floor(log10(targetOhms)).toInt() - (sigDigits - 1)
+        var scaled = (targetOhms / 10.0.pow(exp)).roundToInt()
+        var multExp = exp
+        if (scaled > maxSig) {
+            scaled /= 10
+            multExp += 1
+        }
+        return scaled.coerceAtLeast(minSig) to multExp
+    }
 
     private fun digitToColor(digit: Int): ResistorColor =
         ResistorColor.entries.firstOrNull { it.digit == digit } ?: ResistorColor.BLACK
@@ -243,7 +230,7 @@ object ResistorEngine {
             else -> null
         }
 
-    private data class Quad(
+    private data class DecodedParts(
         val sigValue: Int,
         val multiplier: Double,
         val tolerance: Double,

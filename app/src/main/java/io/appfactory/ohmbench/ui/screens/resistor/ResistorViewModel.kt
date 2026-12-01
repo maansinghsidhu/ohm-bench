@@ -19,7 +19,8 @@ data class ResistorUiState(
     val bandCount: BandCount = BandCount.FOUR,
     val bands: List<ResistorColor> = ResistorEngine.defaultBands(BandCount.FOUR),
     val selectedBandIndex: Int = 0,
-    val result: ResistorDecodeResult = ResistorEngine.decode(BandCount.FOUR, ResistorEngine.defaultBands(BandCount.FOUR)),
+    val result: ResistorDecodeResult =
+        ResistorEngine.decode(BandCount.FOUR, ResistorEngine.defaultBands(BandCount.FOUR)),
     val reverseInput: String = "",
     val reverseError: String? = null,
     val savedBannerMessage: String? = null,
@@ -114,8 +115,9 @@ class ResistorViewModel(
     }
 
     private fun persistLatestForWidget(decoded: ResistorDecodeResult) {
-        val reading =
-            "${EngineeringFormat.formatResistance(decoded.ohms)} ±${EngineeringFormat.trimNumber(decoded.tolerancePercent)}%"
+        val ohmsText = EngineeringFormat.formatResistance(decoded.ohms)
+        val tolText = EngineeringFormat.trimNumber(decoded.tolerancePercent)
+        val reading = "$ohmsText ±$tolText%"
         val bandsLabel = decoded.bands.joinToString(" • ") { it.displayName }
         viewModelScope.launch {
             userPrefsRepository.saveLastDecodedResistor(reading, bandsLabel)

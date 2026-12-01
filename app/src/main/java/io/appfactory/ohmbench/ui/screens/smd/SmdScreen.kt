@@ -107,7 +107,13 @@ private fun SmdChipHeaderCard(
             OutlinedTextField(
                 value = uiState.codeInput,
                 onValueChange = onCodeChange,
-                label = { Text("SMD Marking (e.g. 472, 4R7, 01C, 1002)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = {
+                    Text(
+                        text = "SMD Marking (e.g. 472, 4R7, 01C, 1002)",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("smd_code_input"),
             )

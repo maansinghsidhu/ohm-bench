@@ -142,21 +142,27 @@ private fun PcbTraceCard(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = uiState.pcbCurrentInput,
-                    onValueChange = { viewModel.updatePcbInputs(it, uiState.pcbTempRiseInput, uiState.pcbCopperOzInput) },
+                    onValueChange = { cur ->
+                        viewModel.updatePcbInputs(cur, uiState.pcbTempRiseInput, uiState.pcbCopperOzInput)
+                    },
                     label = { Text("Current (A)", maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
                 OutlinedTextField(
                     value = uiState.pcbTempRiseInput,
-                    onValueChange = { viewModel.updatePcbInputs(uiState.pcbCurrentInput, it, uiState.pcbCopperOzInput) },
+                    onValueChange = { rise ->
+                        viewModel.updatePcbInputs(uiState.pcbCurrentInput, rise, uiState.pcbCopperOzInput)
+                    },
                     label = { Text("Rise (°C)", maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
                 OutlinedTextField(
                     value = uiState.pcbCopperOzInput,
-                    onValueChange = { viewModel.updatePcbInputs(uiState.pcbCurrentInput, uiState.pcbTempRiseInput, it) },
+                    onValueChange = { oz ->
+                        viewModel.updatePcbInputs(uiState.pcbCurrentInput, uiState.pcbTempRiseInput, oz)
+                    },
                     label = { Text("Cu (oz)", maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
@@ -201,8 +207,13 @@ private fun BatteryRuntimeCard(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = uiState.battCapInput,
-                    onValueChange = {
-                        viewModel.updateBatteryInputs(it, uiState.battActiveMaInput, uiState.battSleepMaInput, uiState.battDutyInput)
+                    onValueChange = { cap ->
+                        viewModel.updateBatteryInputs(
+                            cap,
+                            uiState.battActiveMaInput,
+                            uiState.battSleepMaInput,
+                            uiState.battDutyInput,
+                        )
                     },
                     label = { Text("Cap (mAh)", maxLines = 1) },
                     singleLine = true,
@@ -210,8 +221,13 @@ private fun BatteryRuntimeCard(
                 )
                 OutlinedTextField(
                     value = uiState.battActiveMaInput,
-                    onValueChange = {
-                        viewModel.updateBatteryInputs(uiState.battCapInput, it, uiState.battSleepMaInput, uiState.battDutyInput)
+                    onValueChange = { act ->
+                        viewModel.updateBatteryInputs(
+                            uiState.battCapInput,
+                            act,
+                            uiState.battSleepMaInput,
+                            uiState.battDutyInput,
+                        )
                     },
                     label = { Text("Active (mA)", maxLines = 1) },
                     singleLine = true,
@@ -221,8 +237,13 @@ private fun BatteryRuntimeCard(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = uiState.battSleepMaInput,
-                    onValueChange = {
-                        viewModel.updateBatteryInputs(uiState.battCapInput, uiState.battActiveMaInput, it, uiState.battDutyInput)
+                    onValueChange = { slp ->
+                        viewModel.updateBatteryInputs(
+                            uiState.battCapInput,
+                            uiState.battActiveMaInput,
+                            slp,
+                            uiState.battDutyInput,
+                        )
                     },
                     label = { Text("Sleep (mA)", maxLines = 1) },
                     singleLine = true,
@@ -230,8 +251,13 @@ private fun BatteryRuntimeCard(
                 )
                 OutlinedTextField(
                     value = uiState.battDutyInput,
-                    onValueChange = {
-                        viewModel.updateBatteryInputs(uiState.battCapInput, uiState.battActiveMaInput, uiState.battSleepMaInput, it)
+                    onValueChange = { duty ->
+                        viewModel.updateBatteryInputs(
+                            uiState.battCapInput,
+                            uiState.battActiveMaInput,
+                            uiState.battSleepMaInput,
+                            duty,
+                        )
                     },
                     label = { Text("Duty (%)", maxLines = 1) },
                     singleLine = true,
@@ -239,9 +265,11 @@ private fun BatteryRuntimeCard(
                 )
             }
             uiState.battResult?.let { res ->
+                val hours = "${EngineeringFormat.trimNumber(res.estimatedHours)} h"
+                val days = "${EngineeringFormat.trimNumber(res.estimatedDays)} d"
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricPill("Runtime (Hours)", "${EngineeringFormat.trimNumber(res.estimatedHours)} h", Modifier.weight(1f))
-                    MetricPill("Runtime (Days)", "${EngineeringFormat.trimNumber(res.estimatedDays)} d", Modifier.weight(1f))
+                    MetricPill("Runtime (Hours)", hours, Modifier.weight(1f))
+                    MetricPill("Runtime (Days)", days, Modifier.weight(1f))
                 }
             }
         }

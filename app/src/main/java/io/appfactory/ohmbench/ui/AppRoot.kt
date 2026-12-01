@@ -53,7 +53,7 @@ import io.appfactory.ohmbench.ui.screens.smd.SmdScreen
 import io.appfactory.ohmbench.ui.screens.smd.SmdViewModel
 import kotlinx.coroutines.launch
 
-enum class OhmBenchDestination(
+private enum class OhmBenchDestination(
     val route: String,
     val label: String,
     val icon: ImageVector,

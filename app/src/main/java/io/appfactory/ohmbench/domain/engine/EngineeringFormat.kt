@@ -1,8 +1,6 @@
 package io.appfactory.ohmbench.domain.engine
 
 import kotlin.math.abs
-import kotlin.math.log10
-import kotlin.math.pow
 
 object EngineeringFormat {
     fun formatResistance(ohms: Double): String {
@@ -94,25 +92,22 @@ object EngineeringFormat {
 
     fun parseResistanceInput(raw: String): Double? {
         val cleaned = raw.trim().replace(" ", "").replace("Ω", "").replace("ohm", "", ignoreCase = true)
-        if (cleaned.isEmpty()) return null
-        val suffix = cleaned.last()
-        val (numPart, multiplier) =
-            when (suffix) {
-                'k', 'K' -> cleaned.dropLast(1) to 1_000.0
-                'm' -> cleaned.dropLast(1) to 1e-3
-                'M' -> cleaned.dropLast(1) to 1_000_000.0
-                'g', 'G' -> cleaned.dropLast(1) to 1_000_000_000.0
-                'r', 'R' -> cleaned.dropLast(1) to 1.0
-                else -> cleaned to 1.0
+        val suffix = cleaned.lastOrNull()
+        val parsed =
+            if (suffix == null) {
+                null
+            } else {
+                val (numPart, multiplier) =
+                    when (suffix) {
+                        'k', 'K' -> cleaned.dropLast(1) to 1_000.0
+                        'm' -> cleaned.dropLast(1) to 1e-3
+                        'M' -> cleaned.dropLast(1) to 1_000_000.0
+                        'g', 'G' -> cleaned.dropLast(1) to 1_000_000_000.0
+                        'r', 'R' -> cleaned.dropLast(1) to 1.0
+                        else -> cleaned to 1.0
+                    }
+                numPart.toDoubleOrNull()?.takeIf { it >= 0.0 && it.isFinite() }?.times(multiplier)
             }
-        val base = numPart.toDoubleOrNull() ?: return null
-        if (base < 0.0 || !base.isFinite()) return null
-        return base * multiplier
-    }
-
-    fun decadeAndMantissa(value: Double): Pair<Int, Double> {
-        val exp = kotlin.math.floor(log10(value)).toInt()
-        val mantissa = value / 10.0.pow(exp)
-        return exp to mantissa
+        return parsed
     }
 }

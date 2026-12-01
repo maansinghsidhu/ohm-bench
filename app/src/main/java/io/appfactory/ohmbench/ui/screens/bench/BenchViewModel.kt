@@ -122,11 +122,15 @@ class BenchViewModel(
         if (d.value.isBlank()) return
         viewModelScope.launch {
             benchRepository.addBomItem(
-                projectName = d.projectName,
-                referenceDesignator = d.refDes,
-                componentValue = d.value,
-                packageType = d.packageType,
-                quantity = d.quantity.toIntOrNull() ?: 1,
+                BomItemEntity(
+                    projectName = d.projectName,
+                    referenceDesignator = d.refDes,
+                    componentValue = d.value,
+                    packageType = d.packageType,
+                    quantity = d.quantity.toIntOrNull() ?: 1,
+                    notes = "",
+                    createdAtEpochMs = System.currentTimeMillis(),
+                ),
             )
             bomDraft.update { it.copy(refDes = incrementRefDes(it.refDes)) }
             exportMessage.value = "Added ${d.refDes} (${d.value}) to BOM"
@@ -168,12 +172,6 @@ class BenchViewModel(
         }
     }
 
-    private fun incrementRefDes(current: String): String {
-        val prefix = current.takeWhile { it.isLetter() }.ifEmpty { "R" }
-        val num = current.drop(prefix.length).toIntOrNull() ?: 1
-        return "$prefix${num + 1}"
-    }
-
     private data class CoreBenchData(
         val calculations: List<SavedCalculationEntity>,
         val bomItems: List<BomItemEntity>,
@@ -181,4 +179,10 @@ class BenchViewModel(
         val source: EntitlementSource,
         val prefs: UserPrefs,
     )
+}
+
+private fun incrementRefDes(current: String): String {
+    val prefix = current.takeWhile { it.isLetter() }.ifEmpty { "R" }
+    val num = current.drop(prefix.length).toIntOrNull() ?: 1
+    return "$prefix${num + 1}"
 }

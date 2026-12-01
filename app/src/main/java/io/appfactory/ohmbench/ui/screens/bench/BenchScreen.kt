@@ -135,65 +135,79 @@ private fun BomNotebookProCard(
                     modifier = Modifier.weight(0.6f),
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = viewModel::addBomItem,
-                    modifier = Modifier.testTag("bom_add_button"),
-                ) {
-                    Icon(Icons.Outlined.Add, contentDescription = null)
-                    Text("Add Part", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
-                }
-                OutlinedButton(
-                    onClick = { viewModel.exportCsv(context) },
-                    modifier = Modifier.testTag("bom_export_csv_button"),
-                ) {
-                    Icon(Icons.Outlined.Description, contentDescription = null)
-                    Text("CSV", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
-                }
-                OutlinedButton(
-                    onClick = { viewModel.exportPdf(context) },
-                    modifier = Modifier.testTag("bom_export_pdf_button"),
-                ) {
-                    Icon(Icons.Outlined.PictureAsPdf, contentDescription = null)
-                    Text("PDF", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
-                }
-            }
+            BomActionButtonsRow(
+                onAdd = viewModel::addBomItem,
+                onExportCsv = { viewModel.exportCsv(context) },
+                onExportPdf = { viewModel.exportPdf(context) },
+            )
             uiState.exportMessage?.let { msg ->
                 Text(msg, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
             }
-            if (uiState.bomItems.isEmpty()) {
+            BomItemsListSection(items = uiState.bomItems, onDelete = viewModel::deleteBomItem)
+        }
+    }
+}
+
+@Composable
+private fun BomActionButtonsRow(
+    onAdd: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = onAdd, modifier = Modifier.testTag("bom_add_button")) {
+            Icon(Icons.Outlined.Add, contentDescription = null)
+            Text("Add Part", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
+        }
+        OutlinedButton(onClick = onExportCsv, modifier = Modifier.testTag("bom_export_csv_button")) {
+            Icon(Icons.Outlined.Description, contentDescription = null)
+            Text("CSV", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
+        }
+        OutlinedButton(onClick = onExportPdf, modifier = Modifier.testTag("bom_export_pdf_button")) {
+            Icon(Icons.Outlined.PictureAsPdf, contentDescription = null)
+            Text("PDF", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
+        }
+    }
+}
+
+@Composable
+private fun BomItemsListSection(
+    items: List<io.appfactory.ohmbench.data.local.db.BomItemEntity>,
+    onDelete: (Long) -> Unit,
+) {
+    if (items.isEmpty()) {
+        Text(
+            text = "No BOM parts yet. Tap Add Part to log components for CSV/PDF export.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        return
+    }
+    HorizontalDivider()
+    items.forEach { item ->
+        val summaryLine =
+            "${item.referenceDesignator} • ${item.componentValue} (${item.packageType}) ×${item.quantity}"
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "No BOM parts yet. Tap Add Part to log components for CSV/PDF export.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    text = summaryLine,
+                    style = MonoMetricStyle,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
-            } else {
-                HorizontalDivider()
-                uiState.bomItems.forEach { item ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "${item.referenceDesignator} • ${item.componentValue} (${item.packageType}) ×${item.quantity}",
-                                style = MonoMetricStyle,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = item.projectName,
-                                style = MonoCaptionStyle,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                            )
-                        }
-                        IconButton(onClick = { viewModel.deleteBomItem(item.id) }) {
-                            Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete BOM item")
-                        }
-                    }
-                }
+                Text(
+                    text = item.projectName,
+                    style = MonoCaptionStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                )
+            }
+            IconButton(onClick = { onDelete(item.id) }) {
+                Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete BOM item")
             }
         }
     }
@@ -215,7 +229,9 @@ private fun SavedCalculationsCard(
             )
             if (uiState.calculations.isEmpty()) {
                 Text(
-                    text = "Bookmark any Resistor, SMD, Ohm's Law, LED, or 555 calculation to build your offline bench log.",
+                    text =
+                        "Bookmark any Resistor, SMD, Ohm's Law, LED, or 555 calculation to build your offline " +
+                            "bench log.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

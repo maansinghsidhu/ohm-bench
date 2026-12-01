@@ -123,7 +123,13 @@ private fun PinoutsSection(
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
-        label = { Text("Filter pinouts (555, LM317, 7805, MOSFET, ESP32)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        label = {
+            Text(
+                text = "Filter pinouts (555, LM317, 7805, MOSFET, ESP32)",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
         leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth().testTag("pinout_search_input"),

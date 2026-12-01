@@ -19,20 +19,23 @@ enum class ResistorColor(
     val tolerancePercent: Double?,
     val tempCoPpm: Int?,
     val argbHex: Long,
-    val isDarkSwatch: Boolean,
 ) {
-    BLACK("Black", 0, 1.0, null, 250, 0xFF1A1A1A, true),
-    BROWN("Brown", 1, 10.0, 1.0, 100, 0xFF7B3F00, true),
-    RED("Red", 2, 100.0, 2.0, 50, 0xFFDC2626, true),
-    ORANGE("Orange", 3, 1_000.0, null, 15, 0xFFEA580C, true),
-    YELLOW("Yellow", 4, 10_000.0, null, 25, 0xFFEAB308, false),
-    GREEN("Green", 5, 100_000.0, 0.5, 20, 0xFF16A34A, true),
-    BLUE("Blue", 6, 1_000_000.0, 0.25, 10, 0xFF2563EB, true),
-    VIOLET("Violet", 7, 10_000_000.0, 0.1, 5, 0xFF7C3AED, true),
-    GREY("Grey", 8, 100_000_000.0, 0.05, 1, 0xFF6B7280, true),
-    WHITE("White", 9, 1_000_000_000.0, null, null, 0xFFF3F4F6, false),
-    GOLD("Gold", null, 0.1, 5.0, null, 0xFFD99B26, false),
-    SILVER("Silver", null, 0.01, 10.0, null, 0xFFB8C0CC, false),
+    BLACK("Black", 0, 1.0, null, 250, 0xFF1A1A1A),
+    BROWN("Brown", 1, 10.0, 1.0, 100, 0xFF7B3F00),
+    RED("Red", 2, 100.0, 2.0, 50, 0xFFDC2626),
+    ORANGE("Orange", 3, 1_000.0, null, 15, 0xFFEA580C),
+    YELLOW("Yellow", 4, 10_000.0, null, 25, 0xFFEAB308),
+    GREEN("Green", 5, 100_000.0, 0.5, 20, 0xFF16A34A),
+    BLUE("Blue", 6, 1_000_000.0, 0.25, 10, 0xFF2563EB),
+    VIOLET("Violet", 7, 10_000_000.0, 0.1, 5, 0xFF7C3AED),
+    GREY("Grey", 8, 100_000_000.0, 0.05, 1, 0xFF6B7280),
+    WHITE("White", 9, 1_000_000_000.0, null, null, 0xFFF3F4F6),
+    GOLD("Gold", null, 0.1, 5.0, null, 0xFFD99B26),
+    SILVER("Silver", null, 0.01, 10.0, null, 0xFFB8C0CC),
+    ;
+
+    val isDarkSwatch: Boolean
+        get() = this != YELLOW && this != WHITE && this != GOLD && this != SILVER
 }
 
 data class ResistorDecodeResult(

@@ -38,24 +38,15 @@ class BenchRepository(
         savedCalculationDao.clearAll()
     }
 
-    suspend fun addBomItem(
-        projectName: String,
-        referenceDesignator: String,
-        componentValue: String,
-        packageType: String,
-        quantity: Int,
-        notes: String = "",
-        timestampMs: Long = System.currentTimeMillis(),
-    ): Long =
+    suspend fun addBomItem(item: BomItemEntity): Long =
         bomItemDao.insert(
-            BomItemEntity(
-                projectName = projectName.trim().ifBlank { "Bench Project" },
-                referenceDesignator = referenceDesignator.trim().ifBlank { "R1" },
-                componentValue = componentValue.trim(),
-                packageType = packageType.trim().ifBlank { "0805" },
-                quantity = quantity.coerceAtLeast(1),
-                notes = notes.trim(),
-                createdAtEpochMs = timestampMs,
+            item.copy(
+                projectName = item.projectName.trim().ifBlank { "Bench Project" },
+                referenceDesignator = item.referenceDesignator.trim().ifBlank { "R1" },
+                componentValue = item.componentValue.trim(),
+                packageType = item.packageType.trim().ifBlank { "0805" },
+                quantity = item.quantity.coerceAtLeast(1),
+                notes = item.notes.trim(),
             ),
         )
 

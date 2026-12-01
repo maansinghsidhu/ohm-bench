@@ -53,8 +53,8 @@ fun AxialResistorCanvas(
                 .height(128.dp)
                 .testTag("resistor_body_canvas")
                 .semantics {
-                    contentDescription =
-                        "Interactive ${bandCount.label} axial resistor with bands ${bands.joinToString { it.displayName }}"
+                    val names = bands.joinToString { it.displayName }
+                    contentDescription = "Interactive ${bandCount.label} axial resistor with bands $names"
                 }.pointerInput(Unit) {
                     detectTapGestures { tapOffset ->
                         val positions = bandPositions(currentBandCount, size.width.toFloat())

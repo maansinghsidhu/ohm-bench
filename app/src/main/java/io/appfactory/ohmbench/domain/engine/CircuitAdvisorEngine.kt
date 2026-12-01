@@ -117,10 +117,10 @@ object CircuitAdvisorEngine {
             summary = "Practical component-selection guidelines for $contextNote (target: ${request.targetValue}).",
             recommendations =
                 listOf(
-                    "Keep 555 R1 ≥ 1 kΩ to prevent excessive discharge-pin (Pin 7) current when output goes low.",
-                    "Keep R1 + R2 ≤ 1 MΩ so capacitor leakage current does not skew frequency or prevent oscillation.",
-                    "For < 50% duty cycle on an NE555, place a fast Schottky diode (1N5819) across R2 (cathode to Pin 6).",
-                    "Use C0G/NP0 ceramic or film capacitors for timing and filters; avoid Y5V/Z5U due to DC bias drift.",
+                    "Keep 555 R1 >= 1 kΩ to prevent excessive Pin 7 discharge current on low output.",
+                    "Keep R1 + R2 <= 1 MΩ so capacitor leakage does not skew frequency or stall oscillation.",
+                    "For < 50% duty on NE555, add a Schottky diode (1N5819) across R2 (cathode to Pin 6).",
+                    "Use C0G/NP0 ceramic or film capacitors for timing and filters instead of Y5V/Z5U.",
                 ),
             cautions =
                 listOf(
@@ -145,7 +145,8 @@ object CircuitAdvisorEngine {
                 "(${EngineeringFormat.trimNumber(extMm)} mm) external trace width.",
             recommendations =
                 listOf(
-                    "External 1 oz trace: ${EngineeringFormat.trimNumber(extMil)} mil (${EngineeringFormat.trimNumber(extMm)} mm).",
+                    "External 1 oz trace: ${EngineeringFormat.trimNumber(extMil)} mil " +
+                        "(${EngineeringFormat.trimNumber(extMm)} mm).",
                     "Internal 1 oz layer needs ~2× width due to lower convective cooling.",
                     "Stitch multiple 0.3 mm vias in parallel whenever transitioning > 1 A between layers.",
                 ),

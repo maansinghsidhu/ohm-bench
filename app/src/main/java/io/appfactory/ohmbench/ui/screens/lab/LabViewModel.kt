@@ -37,7 +37,8 @@ data class LabUiState(
     val filterRInput: String = "10k",
     val filterCapNfInput: String = "100",
     val filterIndMhInput: String = "10",
-    val filterResult: FilterResult? = FilterTimerEngine.solveFilter(FilterTopology.RC_LOW_PASS, 10_000.0, 100e-9, 10e-3),
+    val filterResult: FilterResult? =
+        FilterTimerEngine.solveFilter(FilterTopology.RC_LOW_PASS, 10_000.0, 100e-9, 10e-3),
     val advisorTopic: AdvisorTopic = AdvisorTopic.RESISTOR_SUBSTITUTION,
     val advisorTargetValue: String = "3.75k",
     val advisorContext: String = "Feedback divider on 5V rail",

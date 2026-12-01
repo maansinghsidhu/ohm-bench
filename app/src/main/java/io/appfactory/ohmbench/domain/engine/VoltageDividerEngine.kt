@@ -17,9 +17,7 @@ object VoltageDividerEngine {
         maxErrorPercent: Double = 2.0,
         limit: Int = 6,
     ): List<VoltageDividerMatch> {
-        if (!vin.isFinite() || !targetVout.isFinite() || vin <= 0.0 || targetVout <= 0.0 || targetVout >= vin) {
-            return emptyList()
-        }
+        if (!isValidDividerRange(vin, targetVout)) return emptyList()
         val candidates = buildCandidates(series)
         val matches = ArrayList<VoltageDividerMatch>()
         for (r1 in candidates) {
@@ -43,10 +41,16 @@ object VoltageDividerEngine {
             }
         }
         return matches
-            .distinctBy { "${EngineeringFormat.formatResistance(it.r1Ohms)}:${EngineeringFormat.formatResistance(it.r2Ohms)}" }
-            .sortedWith(compareBy<VoltageDividerMatch> { it.errorPercent }.thenBy { it.totalPowerW })
+            .distinctBy { match ->
+                val r1Str = EngineeringFormat.formatResistance(match.r1Ohms)
+                val r2Str = EngineeringFormat.formatResistance(match.r2Ohms)
+                "$r1Str:$r2Str"
+            }.sortedWith(compareBy<VoltageDividerMatch> { it.errorPercent }.thenBy { it.totalPowerW })
             .take(limit)
     }
+
+    private fun isValidDividerRange(vin: Double, targetVout: Double): Boolean =
+        vin.isFinite() && targetVout.isFinite() && vin > 0.0 && targetVout > 0.0 && targetVout < vin
 
     private fun buildCandidates(series: ESeries): List<Double> {
         val base = ResistorEngine.seriesTable(series)

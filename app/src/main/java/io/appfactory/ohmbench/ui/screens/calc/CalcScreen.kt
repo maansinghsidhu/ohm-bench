@@ -28,8 +28,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ohmbench.domain.engine.EngineeringFormat
+import io.appfactory.ohmbench.domain.model.LedResistorResult
+import io.appfactory.ohmbench.domain.model.OhmsLawResult
 import io.appfactory.ohmbench.ui.components.MetricPill
-import io.appfactory.ohmbench.ui.components.ProBadgeChip
 import io.appfactory.ohmbench.ui.components.ProUpgradeGateCard
 import io.appfactory.ohmbench.ui.components.SilkscreenCard
 
@@ -65,8 +66,9 @@ fun CalcScreen(
                 } else {
                     ProUpgradeGateCard(
                         featureTitle = "Voltage Divider E-Series Optimizer",
-                        description = "Finds exact 2-resistor E12/E24/E96 combinations ranked by lowest % error and " +
-                            "quiescent current.",
+                        description =
+                            "Finds exact 2-resistor E12/E24/E96 combinations ranked by lowest % error and " +
+                                "quiescent current.",
                         onEnableProPreview = onEnableProPreview,
                     )
                 }
@@ -76,19 +78,16 @@ fun CalcScreen(
                 } else {
                     ProUpgradeGateCard(
                         featureTitle = "IPC-2221 PCB Trace & Battery Runtime",
-                        description = "Computes external/internal PCB copper trace widths, via current capacity, " +
-                            "and duty-cycled battery runtime.",
+                        description =
+                            "Computes external/internal PCB copper trace widths, via current capacity, " +
+                                "and duty-cycled battery runtime.",
                         onEnableProPreview = onEnableProPreview,
                     )
                 }
         }
 
         uiState.savedBanner?.let { msg ->
-            Text(
-                text = msg,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            Text(text = msg, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         }
         Spacer(modifier = Modifier.height(12.dp))
     }
@@ -111,11 +110,7 @@ private fun CalcToolSelectorRow(
                 modifier = Modifier.testTag("calc_tool_${tool.name.lowercase()}"),
                 label = {
                     val suffix = if (tool.isPro && !isProUnlocked) " • PRO" else ""
-                    Text(
-                        text = "${tool.label}$suffix",
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    Text(text = "${tool.label}$suffix", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 },
             )
         }
@@ -141,8 +136,13 @@ private fun OhmsLawSection(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = uiState.voltageInput,
-                    onValueChange = {
-                        viewModel.updateOhmsInputs(it, uiState.currentMaInput, uiState.resistanceInput, uiState.powerInput)
+                    onValueChange = { v ->
+                        viewModel.updateOhmsInputs(
+                            v,
+                            uiState.currentMaInput,
+                            uiState.resistanceInput,
+                            uiState.powerInput,
+                        )
                     },
                     label = { Text("Voltage (V)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
@@ -150,8 +150,8 @@ private fun OhmsLawSection(
                 )
                 OutlinedTextField(
                     value = uiState.currentMaInput,
-                    onValueChange = {
-                        viewModel.updateOhmsInputs(uiState.voltageInput, it, uiState.resistanceInput, uiState.powerInput)
+                    onValueChange = { i ->
+                        viewModel.updateOhmsInputs(uiState.voltageInput, i, uiState.resistanceInput, uiState.powerInput)
                     },
                     label = { Text("Current (mA)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
@@ -161,8 +161,8 @@ private fun OhmsLawSection(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = uiState.resistanceInput,
-                    onValueChange = {
-                        viewModel.updateOhmsInputs(uiState.voltageInput, uiState.currentMaInput, it, uiState.powerInput)
+                    onValueChange = { r ->
+                        viewModel.updateOhmsInputs(uiState.voltageInput, uiState.currentMaInput, r, uiState.powerInput)
                     },
                     label = { Text("Resistance (Ω/k)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
@@ -170,42 +170,53 @@ private fun OhmsLawSection(
                 )
                 OutlinedTextField(
                     value = uiState.powerInput,
-                    onValueChange = {
-                        viewModel.updateOhmsInputs(uiState.voltageInput, uiState.currentMaInput, uiState.resistanceInput, it)
+                    onValueChange = { p ->
+                        viewModel.updateOhmsInputs(
+                            uiState.voltageInput,
+                            uiState.currentMaInput,
+                            uiState.resistanceInput,
+                            p,
+                        )
                     },
                     label = { Text("Power (W)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     modifier = Modifier.weight(1f).testTag("ohms_power_input"),
                 )
             }
-
-            uiState.ohmsResult?.let { res ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricPill("Voltage", EngineeringFormat.formatVoltage(res.voltageV), Modifier.weight(1f))
-                    MetricPill("Current", EngineeringFormat.formatCurrent(res.currentA), Modifier.weight(1f))
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricPill(
-                        "Resistance",
-                        EngineeringFormat.formatResistance(res.resistanceOhms),
-                        Modifier.weight(1f).testTag("ohms_solved_resistance"),
-                    )
-                    MetricPill("Power", EngineeringFormat.formatPower(res.powerW), Modifier.weight(1f))
-                }
-                MetricPill("Recommended Rating (2× Margin)", res.recommendedWattageRating, Modifier.fillMaxWidth())
-                Button(
-                    onClick = viewModel::saveActiveCalculation,
-                    modifier = Modifier.testTag("ohms_save_button"),
-                ) {
-                    Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
-                    Text("Save to Bench", modifier = Modifier.padding(start = 6.dp))
-                }
-            } ?: Text(
-                text = "Enter any two positive values to solve V, I, R, and P.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            OhmsResultBlock(result = uiState.ohmsResult, onSave = viewModel::saveActiveCalculation)
         }
+    }
+}
+
+@Composable
+private fun OhmsResultBlock(
+    result: OhmsLawResult?,
+    onSave: () -> Unit,
+) {
+    if (result == null) {
+        Text(
+            text = "Enter any two positive values to solve V, I, R, and P.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        return
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MetricPill("Voltage", EngineeringFormat.formatVoltage(result.voltageV), Modifier.weight(1f))
+        MetricPill("Current", EngineeringFormat.formatCurrent(result.currentA), Modifier.weight(1f))
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MetricPill(
+            "Resistance",
+            EngineeringFormat.formatResistance(result.resistanceOhms),
+            Modifier.weight(1f).testTag("ohms_solved_resistance"),
+        )
+        MetricPill("Power", EngineeringFormat.formatPower(result.powerW), Modifier.weight(1f))
+    }
+    MetricPill("Recommended Rating (2× Margin)", result.recommendedWattageRating, Modifier.fillMaxWidth())
+    Button(onClick = onSave, modifier = Modifier.testTag("ohms_save_button")) {
+        Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
+        Text("Save to Bench", modifier = Modifier.padding(start = 6.dp))
     }
 }
 
@@ -243,7 +254,7 @@ private fun SeriesParallelSection(
             OutlinedTextField(
                 value = uiState.spValuesInput,
                 onValueChange = { viewModel.updateSeriesParallel(it, uiState.spCapacitorMode) },
-                label = { Text("Comma-separated values (e.g. 1000, 2200, 4700)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text("Values (e.g. 1000, 2200, 4700)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("sp_values_input"),
             )
@@ -292,8 +303,13 @@ private fun LedResistorSection(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = uiState.ledSupplyInput,
-                    onValueChange = {
-                        viewModel.updateLedInputs(it, uiState.ledForwardInput, uiState.ledCurrentMaInput, uiState.ledCountInput)
+                    onValueChange = { vs ->
+                        viewModel.updateLedInputs(
+                            vs,
+                            uiState.ledForwardInput,
+                            uiState.ledCurrentMaInput,
+                            uiState.ledCountInput,
+                        )
                     },
                     label = { Text("Vs (V)", maxLines = 1) },
                     singleLine = true,
@@ -301,8 +317,13 @@ private fun LedResistorSection(
                 )
                 OutlinedTextField(
                     value = uiState.ledForwardInput,
-                    onValueChange = {
-                        viewModel.updateLedInputs(uiState.ledSupplyInput, it, uiState.ledCurrentMaInput, uiState.ledCountInput)
+                    onValueChange = { vf ->
+                        viewModel.updateLedInputs(
+                            uiState.ledSupplyInput,
+                            vf,
+                            uiState.ledCurrentMaInput,
+                            uiState.ledCountInput,
+                        )
                     },
                     label = { Text("Vf (V)", maxLines = 1) },
                     singleLine = true,
@@ -312,8 +333,13 @@ private fun LedResistorSection(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = uiState.ledCurrentMaInput,
-                    onValueChange = {
-                        viewModel.updateLedInputs(uiState.ledSupplyInput, uiState.ledForwardInput, it, uiState.ledCountInput)
+                    onValueChange = { cur ->
+                        viewModel.updateLedInputs(
+                            uiState.ledSupplyInput,
+                            uiState.ledForwardInput,
+                            cur,
+                            uiState.ledCountInput,
+                        )
                     },
                     label = { Text("If (mA)", maxLines = 1) },
                     singleLine = true,
@@ -321,31 +347,43 @@ private fun LedResistorSection(
                 )
                 OutlinedTextField(
                     value = uiState.ledCountInput,
-                    onValueChange = {
-                        viewModel.updateLedInputs(uiState.ledSupplyInput, uiState.ledForwardInput, uiState.ledCurrentMaInput, it)
+                    onValueChange = { cnt ->
+                        viewModel.updateLedInputs(
+                            uiState.ledSupplyInput,
+                            uiState.ledForwardInput,
+                            uiState.ledCurrentMaInput,
+                            cnt,
+                        )
                     },
                     label = { Text("LEDs in Series", maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
             }
-            uiState.ledResult?.let { res ->
-                res.warning?.let { warn ->
-                    Text(warn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricPill("Nearest E24", EngineeringFormat.formatResistance(res.nearestE24Ohms), Modifier.weight(1f))
-                    MetricPill("Exact R", EngineeringFormat.formatResistance(res.exactOhms), Modifier.weight(1f))
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricPill("Actual I", "${EngineeringFormat.trimNumber(res.actualCurrentMa)} mA", Modifier.weight(1f))
-                    MetricPill("Wattage", res.recommendedWattage, Modifier.weight(1f))
-                }
-                Button(onClick = viewModel::saveActiveCalculation) {
-                    Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
-                    Text("Save LED Spec", modifier = Modifier.padding(start = 6.dp))
-                }
-            }
+            LedResultBlock(result = uiState.ledResult, onSave = viewModel::saveActiveCalculation)
         }
+    }
+}
+
+@Composable
+private fun LedResultBlock(
+    result: LedResistorResult?,
+    onSave: () -> Unit,
+) {
+    if (result == null) return
+    result.warning?.let { warn ->
+        Text(warn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MetricPill("Nearest E24", EngineeringFormat.formatResistance(result.nearestE24Ohms), Modifier.weight(1f))
+        MetricPill("Exact R", EngineeringFormat.formatResistance(result.exactOhms), Modifier.weight(1f))
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MetricPill("Actual I", "${EngineeringFormat.trimNumber(result.actualCurrentMa)} mA", Modifier.weight(1f))
+        MetricPill("Wattage", result.recommendedWattage, Modifier.weight(1f))
+    }
+    Button(onClick = onSave) {
+        Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
+        Text("Save LED Spec", modifier = Modifier.padding(start = 6.dp))
     }
 }
