@@ -20,10 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class CalcTool(
-    val label: String,
-    val isPro: Boolean,
-) {
+enum class CalcTool(val label: String, val isPro: Boolean) {
     OHMS_LAW("Ohm's Law", false),
     SERIES_PARALLEL("Series/Parallel", false),
     LED_RESISTOR("LED", false),
@@ -62,9 +59,7 @@ data class CalcUiState(
     val savedBanner: String? = null,
 )
 
-class CalcViewModel(
-    private val benchRepository: BenchRepository,
-) : ViewModel() {
+class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() {
     private val _uiState = MutableStateFlow(CalcUiState())
     val uiState: StateFlow<CalcUiState> = _uiState.asStateFlow()
 
@@ -72,12 +67,7 @@ class CalcViewModel(
         _uiState.update { it.copy(activeTool = tool, savedBanner = null) }
     }
 
-    fun updateOhmsInputs(
-        v: String,
-        iMa: String,
-        r: String,
-        p: String,
-    ) {
+    fun updateOhmsInputs(v: String, iMa: String, r: String, p: String) {
         val solved =
             OhmsLawLedEngine.solveOhmsLaw(
                 voltageV = v.toDoubleOrNull(),
@@ -97,10 +87,7 @@ class CalcViewModel(
         }
     }
 
-    fun updateSeriesParallel(
-        rawValues: String,
-        capacitorMode: Boolean,
-    ) {
+    fun updateSeriesParallel(rawValues: String, capacitorMode: Boolean) {
         val parsed =
             rawValues
                 .split(",", " ", ";")
@@ -117,12 +104,7 @@ class CalcViewModel(
         }
     }
 
-    fun updateLedInputs(
-        supply: String,
-        forward: String,
-        currentMa: String,
-        count: String,
-    ) {
+    fun updateLedInputs(supply: String, forward: String, currentMa: String, count: String) {
         val res =
             OhmsLawLedEngine.solveLedResistor(
                 supplyVoltageV = supply.toDoubleOrNull() ?: 0.0,
@@ -142,11 +124,7 @@ class CalcViewModel(
         }
     }
 
-    fun updateDividerInputs(
-        vin: String,
-        vout: String,
-        series: ESeries,
-    ) {
+    fun updateDividerInputs(vin: String, vout: String, series: ESeries) {
         val matches =
             VoltageDividerEngine.findOptimalPairs(
                 vin = vin.toDoubleOrNull() ?: 0.0,
@@ -164,11 +142,7 @@ class CalcViewModel(
         }
     }
 
-    fun updatePcbInputs(
-        currentA: String,
-        tempRiseC: String,
-        copperOz: String,
-    ) {
+    fun updatePcbInputs(currentA: String, tempRiseC: String, copperOz: String) {
         val res =
             PcbBatteryEngine.solvePcbTrace(
                 currentAmps = currentA.toDoubleOrNull() ?: 0.0,
@@ -186,12 +160,7 @@ class CalcViewModel(
         }
     }
 
-    fun updateBatteryInputs(
-        capMah: String,
-        activeMa: String,
-        sleepMa: String,
-        dutyPct: String,
-    ) {
+    fun updateBatteryInputs(capMah: String, activeMa: String, sleepMa: String, dutyPct: String) {
         val res =
             PcbBatteryEngine.solveBatteryLife(
                 capacityMah = capMah.toDoubleOrNull() ?: 0.0,

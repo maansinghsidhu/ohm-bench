@@ -58,10 +58,7 @@ object FilterTimerEngine {
         }
     }
 
-    private fun generateBodePoints(
-        topology: FilterTopology,
-        cutoffHz: Double,
-    ): List<BodePoint> {
+    private fun generateBodePoints(topology: FilterTopology, cutoffHz: Double): List<BodePoint> {
         val count = 41
         val startLog = log10(cutoffHz) - 2.0
         val endLog = log10(cutoffHz) + 2.0
@@ -92,12 +89,7 @@ object FilterTimerEngine {
         }
     }
 
-    fun solve555Timer(
-        mode: Timer555Mode,
-        r1Ohms: Double,
-        r2Ohms: Double,
-        capacitanceFarads: Double,
-    ): Timer555Result? {
+    fun solve555Timer(mode: Timer555Mode, r1Ohms: Double, r2Ohms: Double, capacitanceFarads: Double): Timer555Result? {
         val validBase = isPositive(r1Ohms) && isPositive(capacitanceFarads)
         return when {
             !validBase -> null
@@ -107,11 +99,7 @@ object FilterTimerEngine {
         }
     }
 
-    private fun buildAstableResult(
-        r1Ohms: Double,
-        r2Ohms: Double,
-        capacitanceFarads: Double,
-    ): Timer555Result {
+    private fun buildAstableResult(r1Ohms: Double, r2Ohms: Double, capacitanceFarads: Double): Timer555Result {
         val tHigh = ln2 * (r1Ohms + r2Ohms) * capacitanceFarads
         val tLow = ln2 * r2Ohms * capacitanceFarads
         val period = tHigh + tLow
@@ -127,10 +115,7 @@ object FilterTimerEngine {
         )
     }
 
-    private fun buildMonostableResult(
-        r1Ohms: Double,
-        capacitanceFarads: Double,
-    ): Timer555Result {
+    private fun buildMonostableResult(r1Ohms: Double, capacitanceFarads: Double): Timer555Result {
         val pulseWidth = 1.1 * r1Ohms * capacitanceFarads
         return Timer555Result(
             mode = Timer555Mode.MONOSTABLE,

@@ -18,9 +18,7 @@ data class SmdUiState(
     val savedBanner: String? = null,
 )
 
-class SmdViewModel(
-    private val benchRepository: BenchRepository,
-) : ViewModel() {
+class SmdViewModel(private val benchRepository: BenchRepository) : ViewModel() {
     private val _uiState = MutableStateFlow(SmdUiState())
     val uiState: StateFlow<SmdUiState> = _uiState.asStateFlow()
 

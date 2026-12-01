@@ -30,10 +30,7 @@ import io.appfactory.ohmbench.ui.theme.MonoCaptionStyle
 import io.appfactory.ohmbench.ui.theme.MonoMetricStyle
 
 @Composable
-fun SilkscreenCard(
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
+fun SilkscreenCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -44,11 +41,7 @@ fun SilkscreenCard(
 }
 
 @Composable
-fun MetricPill(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier,
-) {
+fun MetricPill(label: String, value: String, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = MaterialTheme.shapes.small,
@@ -76,19 +69,16 @@ fun MetricPill(
 }
 
 @Composable
-fun ProBadgeChip(
-    isProUnlocked: Boolean,
-    modifier: Modifier = Modifier,
-) {
+fun ProBadgeChip(isProUnlocked: Boolean, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = MaterialTheme.shapes.extraSmall,
         color =
-            if (isProUnlocked) {
-                MaterialTheme.colorScheme.secondaryContainer
-            } else {
-                MaterialTheme.colorScheme.primaryContainer
-            },
+        if (isProUnlocked) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.primaryContainer
+        },
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -100,21 +90,21 @@ fun ProBadgeChip(
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),
                 tint =
-                    if (isProUnlocked) {
-                        MaterialTheme.colorScheme.onSecondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onPrimaryContainer
-                    },
+                if (isProUnlocked) {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                },
             )
             Text(
                 text = if (isProUnlocked) "PRO" else "PRO LOCKED",
                 style = MaterialTheme.typography.labelSmall,
                 color =
-                    if (isProUnlocked) {
-                        MaterialTheme.colorScheme.onSecondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onPrimaryContainer
-                    },
+                if (isProUnlocked) {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

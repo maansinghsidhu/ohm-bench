@@ -53,11 +53,7 @@ import io.appfactory.ohmbench.ui.screens.smd.SmdScreen
 import io.appfactory.ohmbench.ui.screens.smd.SmdViewModel
 import kotlinx.coroutines.launch
 
-private enum class OhmBenchDestination(
-    val route: String,
-    val label: String,
-    val icon: ImageVector,
-) {
+private enum class OhmBenchDestination(val route: String, val label: String, val icon: ImageVector) {
     RESISTOR(MainActivity.ROUTE_RESISTOR, "Resistor", Icons.Outlined.Tune),
     SMD(MainActivity.ROUTE_SMD, "SMD", Icons.Outlined.Memory),
     CALC(MainActivity.ROUTE_CALC, "Calc", Icons.Outlined.Calculate),
@@ -65,9 +61,7 @@ private enum class OhmBenchDestination(
     BENCH(MainActivity.ROUTE_BENCH, "Bench", Icons.Outlined.BookmarkBorder),
 }
 
-private class RootViewModels(
-    container: AppContainer,
-) {
+private class RootViewModels(container: AppContainer) {
     val resistor = ResistorViewModel(container.benchRepository, container.userPrefsRepository)
     val smd = SmdViewModel(container.benchRepository)
     val calc = CalcViewModel(container.benchRepository)
@@ -149,10 +143,7 @@ private fun OhmBenchTopBar(isProUnlocked: Boolean) {
 }
 
 @Composable
-private fun OhmBenchBottomBar(
-    currentRoute: String,
-    onSelectRoute: (String) -> Unit,
-) {
+private fun OhmBenchBottomBar(currentRoute: String, onSelectRoute: (String) -> Unit) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
         OhmBenchDestination.entries.forEach { dest ->
             NavigationBarItem(

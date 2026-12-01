@@ -143,10 +143,7 @@ object SmdResistorEngine {
         }
     }
 
-    private fun decodeEia96(
-        rawInput: String,
-        code: String,
-    ): SmdDecodeResult? {
+    private fun decodeEia96(rawInput: String, code: String): SmdDecodeResult? {
         val validShape = code.length == 3 && code[0].isDigit() && code[1].isDigit() && code[2].isLetter()
         val index = if (validShape) code.substring(0, 2).toIntOrNull() else null
         val mult = if (index != null && index in 1..96) eia96Multipliers[code[2]] else null
@@ -159,17 +156,14 @@ object SmdResistorEngine {
                 format = SmdCodeFormat.EIA_96,
                 toleranceHint = "±1% (E96 Precision)",
                 explanation =
-                    "EIA-96 code ${code.substring(0, 2)} = $baseValue × ${EngineeringFormat.trimNumber(mult)}",
+                "EIA-96 code ${code.substring(0, 2)} = $baseValue × ${EngineeringFormat.trimNumber(mult)}",
             )
         } else {
             null
         }
     }
 
-    private fun decodeRNotation(
-        rawInput: String,
-        code: String,
-    ): SmdDecodeResult? {
+    private fun decodeRNotation(rawInput: String, code: String): SmdDecodeResult? {
         val markerIndex = code.indexOfFirst { it == 'R' || it == 'K' || it == 'M' }
         val rest = if (markerIndex >= 0) code.removeRange(markerIndex, markerIndex + 1) else ""
         val base =
@@ -204,43 +198,39 @@ object SmdResistorEngine {
         }
     }
 
-    private fun decodeDigitCode(
-        rawInput: String,
-        code: String,
-    ): SmdDecodeResult? =
-        if (!code.all { it.isDigit() }) {
-            null
-        } else {
-            when (code.length) {
-                3 -> {
-                    val sig = code.substring(0, 2).toInt()
-                    val exp = code[2].digitToInt()
-                    val ohms = sig * 10.0.pow(exp)
-                    SmdDecodeResult(
-                        rawCode = rawInput,
-                        normalizedCode = code,
-                        ohms = ohms,
-                        format = SmdCodeFormat.THREE_DIGIT,
-                        toleranceHint = "±5% (Standard)",
-                        explanation = "$sig × 10^$exp = ${EngineeringFormat.formatResistance(ohms)}",
-                    )
-                }
-                4 -> {
-                    val sig = code.substring(0, 3).toInt()
-                    val exp = code[3].digitToInt()
-                    val ohms = sig * 10.0.pow(exp)
-                    SmdDecodeResult(
-                        rawCode = rawInput,
-                        normalizedCode = code,
-                        ohms = ohms,
-                        format = SmdCodeFormat.FOUR_DIGIT,
-                        toleranceHint = "±1% (Precision)",
-                        explanation = "$sig × 10^$exp = ${EngineeringFormat.formatResistance(ohms)}",
-                    )
-                }
-                else -> null
+    private fun decodeDigitCode(rawInput: String, code: String): SmdDecodeResult? = if (!code.all { it.isDigit() }) {
+        null
+    } else {
+        when (code.length) {
+            3 -> {
+                val sig = code.substring(0, 2).toInt()
+                val exp = code[2].digitToInt()
+                val ohms = sig * 10.0.pow(exp)
+                SmdDecodeResult(
+                    rawCode = rawInput,
+                    normalizedCode = code,
+                    ohms = ohms,
+                    format = SmdCodeFormat.THREE_DIGIT,
+                    toleranceHint = "±5% (Standard)",
+                    explanation = "$sig × 10^$exp = ${EngineeringFormat.formatResistance(ohms)}",
+                )
             }
+            4 -> {
+                val sig = code.substring(0, 3).toInt()
+                val exp = code[3].digitToInt()
+                val ohms = sig * 10.0.pow(exp)
+                SmdDecodeResult(
+                    rawCode = rawInput,
+                    normalizedCode = code,
+                    ohms = ohms,
+                    format = SmdCodeFormat.FOUR_DIGIT,
+                    toleranceHint = "±1% (Precision)",
+                    explanation = "$sig × 10^$exp = ${EngineeringFormat.formatResistance(ohms)}",
+                )
+            }
+            else -> null
         }
+    }
 
     val quickSampleCodes: List<String> = listOf("472", "103", "4R7", "01C", "1002", "68B", "000")
 }

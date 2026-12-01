@@ -26,10 +26,7 @@ object BomExporter {
         return sb.toString()
     }
 
-    fun writeCsvFile(
-        context: Context,
-        items: List<BomItemEntity>,
-    ): File {
+    fun writeCsvFile(context: Context, items: List<BomItemEntity>): File {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
         val file = File(dir, "ohmbench-bom.csv")
         file.writeText(toCsv(items))
@@ -55,11 +52,7 @@ object BomExporter {
         return file
     }
 
-    private fun drawSpecSheet(
-        canvas: Canvas,
-        items: List<BomItemEntity>,
-        calculations: List<SavedCalculationEntity>,
-    ) {
+    private fun drawSpecSheet(canvas: Canvas, items: List<BomItemEntity>, calculations: List<SavedCalculationEntity>) {
         val titlePaint =
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.rgb(12, 26, 22)

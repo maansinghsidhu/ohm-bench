@@ -42,10 +42,10 @@ fun LabScreen(
 ) {
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(
@@ -74,8 +74,8 @@ fun LabScreen(
                     ProUpgradeGateCard(
                         featureTitle = "555 Timer & RC/RLC Oscilloscope Simulator",
                         description =
-                            "Live astable/monostable waveform trace (output + capacitor curve) and " +
-                                "RC/RL/LC Bode-plot magnitude visualizer.",
+                        "Live astable/monostable waveform trace (output + capacitor curve) and " +
+                            "RC/RL/LC Bode-plot magnitude visualizer.",
                         onEnableProPreview = onEnableProPreview,
                     )
                 }
@@ -90,8 +90,8 @@ fun LabScreen(
                     ProUpgradeGateCard(
                         featureTitle = "AI Circuit & Component Advisor",
                         description =
-                            "Recommends E-series resistor substitutions, thermal power derating, and " +
-                                "555/RC filter bench tuning (Gemini in Play, offline heuristic in FOSS).",
+                        "Recommends E-series resistor substitutions, thermal power derating, and " +
+                            "555/RC filter bench tuning (Gemini in Play, offline heuristic in FOSS).",
                         onEnableProPreview = onEnableProPreview,
                     )
                 }
@@ -105,10 +105,7 @@ fun LabScreen(
 }
 
 @Composable
-private fun PinoutsSection(
-    query: String,
-    onQueryChange: (String) -> Unit,
-) {
+private fun PinoutsSection(query: String, onQueryChange: (String) -> Unit) {
     val q = query.trim().lowercase()
     val filtered =
         if (q.isEmpty()) {

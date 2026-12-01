@@ -10,9 +10,7 @@ import io.appfactory.ohmbench.domain.model.AdvisorSource
  * 100% offline FOSS Circuit & Component Advisor.
  * Uses pure-Kotlin electronics heuristics with zero Firebase, GMS, or network calls.
  */
-class PlatformAiAdvisorRepository(
-    @Suppress("UNUSED_PARAMETER") context: Context,
-) : AiAdvisorRepository {
+class PlatformAiAdvisorRepository(@Suppress("UNUSED_PARAMETER") context: Context) : AiAdvisorRepository {
     override val isCloudAiConfigured: Boolean = false
 
     override suspend fun getAdvice(request: AdvisorRequest): AdvisorResponse =

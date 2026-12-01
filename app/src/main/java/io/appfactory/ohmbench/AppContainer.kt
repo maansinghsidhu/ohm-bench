@@ -11,9 +11,7 @@ import io.appfactory.ohmbench.platform.LocalPreviewEntitlementRepository
 import io.appfactory.ohmbench.platform.PlatformAccountAuthRepository
 import io.appfactory.ohmbench.platform.PlatformAiAdvisorRepository
 
-class AppContainer(
-    context: Context,
-) {
+class AppContainer(context: Context) {
     private val appContext = context.applicationContext
 
     val database: OhmBenchDatabase by lazy { OhmBenchDatabase.build(appContext) }

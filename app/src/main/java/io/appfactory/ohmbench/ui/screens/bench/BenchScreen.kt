@@ -38,18 +38,14 @@ import io.appfactory.ohmbench.ui.theme.MonoCaptionStyle
 import io.appfactory.ohmbench.ui.theme.MonoMetricStyle
 
 @Composable
-fun BenchScreen(
-    uiState: BenchUiState,
-    viewModel: BenchViewModel,
-    modifier: Modifier = Modifier,
-) {
+fun BenchScreen(uiState: BenchUiState, viewModel: BenchViewModel, modifier: Modifier = Modifier) {
     val isPro = uiState.tier == AppTier.PRO
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         BenchSettingsCard(
@@ -66,8 +62,8 @@ fun BenchScreen(
             ProUpgradeGateCard(
                 featureTitle = "Project BOM Notebook & CSV/PDF Export",
                 description =
-                    "Track project component lists (RefDes, value, package, qty) and export CSV or " +
-                        "printable Schematic Spec PDFs offline.",
+                "Track project component lists (RefDes, value, package, qty) and export CSV or " +
+                    "printable Schematic Spec PDFs offline.",
                 onEnableProPreview = { viewModel.setProPreview(true) },
             )
         }
@@ -78,10 +74,7 @@ fun BenchScreen(
 }
 
 @Composable
-private fun BomNotebookProCard(
-    uiState: BenchUiState,
-    viewModel: BenchViewModel,
-) {
+private fun BomNotebookProCard(uiState: BenchUiState, viewModel: BenchViewModel) {
     val context = LocalContext.current
     val draft = uiState.bomDraft
 
@@ -150,11 +143,7 @@ private fun BomNotebookProCard(
 }
 
 @Composable
-private fun BomActionButtonsRow(
-    onAdd: () -> Unit,
-    onExportCsv: () -> Unit,
-    onExportPdf: () -> Unit,
-) {
+private fun BomActionButtonsRow(onAdd: () -> Unit, onExportCsv: () -> Unit, onExportPdf: () -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Button(onClick = onAdd, modifier = Modifier.testTag("bom_add_button")) {
             Icon(Icons.Outlined.Add, contentDescription = null)
@@ -215,10 +204,7 @@ private fun BomItemsListSection(
 }
 
 @Composable
-private fun SavedCalculationsCard(
-    uiState: BenchUiState,
-    onDelete: (Long) -> Unit,
-) {
+private fun SavedCalculationsCard(uiState: BenchUiState, onDelete: (Long) -> Unit) {
     SilkscreenCard(modifier = Modifier.testTag("saved_calculations_card")) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -231,8 +217,8 @@ private fun SavedCalculationsCard(
             if (uiState.calculations.isEmpty()) {
                 Text(
                     text =
-                        "Bookmark any Resistor, SMD, Ohm's Law, LED, or 555 calculation to build your offline " +
-                            "bench log.",
+                    "Bookmark any Resistor, SMD, Ohm's Law, LED, or 555 calculation to build your offline " +
+                        "bench log.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

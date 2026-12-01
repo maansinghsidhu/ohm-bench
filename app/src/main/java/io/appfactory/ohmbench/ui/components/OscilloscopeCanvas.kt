@@ -29,20 +29,17 @@ import io.appfactory.ohmbench.ui.theme.PhosphorTraceDark
 import io.appfactory.ohmbench.ui.theme.SilkscreenOutlineDark
 
 @Composable
-fun Timer555OscilloscopeCanvas(
-    samples: List<WaveformSample>,
-    modifier: Modifier = Modifier,
-) {
+fun Timer555OscilloscopeCanvas(samples: List<WaveformSample>, modifier: Modifier = Modifier) {
     Canvas(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .height(176.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(OscilloscopeGraticuleBg)
-                .border(1.dp, SilkscreenOutlineDark, RoundedCornerShape(14.dp))
-                .testTag("timer_555_oscilloscope_canvas")
-                .semantics { contentDescription = "555 Timer output square wave and capacitor voltage oscilloscope" },
+        modifier
+            .fillMaxWidth()
+            .height(176.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(OscilloscopeGraticuleBg)
+            .border(1.dp, SilkscreenOutlineDark, RoundedCornerShape(14.dp))
+            .testTag("timer_555_oscilloscope_canvas")
+            .semantics { contentDescription = "555 Timer output square wave and capacitor voltage oscilloscope" },
     ) {
         drawGraticule()
         if (samples.size < 2) return@Canvas
@@ -96,20 +93,17 @@ fun Timer555OscilloscopeCanvas(
 }
 
 @Composable
-fun BodePlotCanvas(
-    points: List<BodePoint>,
-    modifier: Modifier = Modifier,
-) {
+fun BodePlotCanvas(points: List<BodePoint>, modifier: Modifier = Modifier) {
     Canvas(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .height(164.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(OscilloscopeGraticuleBg)
-                .border(1.dp, SilkscreenOutlineDark, RoundedCornerShape(14.dp))
-                .testTag("filter_bode_canvas")
-                .semantics { contentDescription = "Filter Bode magnitude response plot" },
+        modifier
+            .fillMaxWidth()
+            .height(164.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(OscilloscopeGraticuleBg)
+            .border(1.dp, SilkscreenOutlineDark, RoundedCornerShape(14.dp))
+            .testTag("filter_bode_canvas")
+            .semantics { contentDescription = "Filter Bode magnitude response plot" },
     ) {
         drawGraticule()
         if (points.size < 2) return@Canvas

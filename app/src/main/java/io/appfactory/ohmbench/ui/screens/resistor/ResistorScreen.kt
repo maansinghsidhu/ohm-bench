@@ -71,10 +71,10 @@ fun ResistorScreen(
 ) {
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (showOnboardingTip) {
@@ -140,10 +140,7 @@ private fun OnboardingBenchBanner(onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun BandCountSelector(
-    selected: BandCount,
-    onSelect: (BandCount) -> Unit,
-) {
+private fun BandCountSelector(selected: BandCount, onSelect: (BandCount) -> Unit) {
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
         BandCount.entries.forEachIndexed { idx, count ->
             SegmentedButton(
@@ -262,11 +259,11 @@ private fun ResistorBandChipsRow(
                 leadingIcon = {
                     Box(
                         modifier =
-                            Modifier
-                                .size(12.dp)
-                                .clip(CircleShape)
-                                .background(Color(color.argbHex))
-                                .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
+                        Modifier
+                            .size(12.dp)
+                            .clip(CircleShape)
+                            .background(Color(color.argbHex))
+                            .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
                     )
                 },
                 label = {
@@ -313,21 +310,21 @@ private fun BandColorPaletteCard(
                     val textColor = if (color.isDarkSwatch) Color.White else Color(0xFF111827)
                     Surface(
                         modifier =
-                            Modifier
-                                .testTag("color_swatch_${color.name.lowercase()}")
-                                .clip(MaterialTheme.shapes.small)
-                                .clickable {
-                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    onSelectColor(color)
-                                },
+                        Modifier
+                            .testTag("color_swatch_${color.name.lowercase()}")
+                            .clip(MaterialTheme.shapes.small)
+                            .clickable {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onSelectColor(color)
+                            },
                         shape = MaterialTheme.shapes.small,
                         color = Color(color.argbHex),
                         border =
-                            if (isSelected) {
-                                BorderStroke(2.5.dp, MaterialTheme.colorScheme.primary)
-                            } else {
-                                BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
-                            },
+                        if (isSelected) {
+                            BorderStroke(2.5.dp, MaterialTheme.colorScheme.primary)
+                        } else {
+                            BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                        },
                     ) {
                         Text(
                             text = color.displayName,
@@ -345,12 +342,7 @@ private fun BandColorPaletteCard(
 }
 
 @Composable
-private fun ReverseLookupCard(
-    input: String,
-    error: String?,
-    onInputChange: (String) -> Unit,
-    onApply: () -> Unit,
-) {
+private fun ReverseLookupCard(input: String, error: String?, onInputChange: (String) -> Unit, onApply: () -> Unit) {
     SilkscreenCard {
         Column(
             modifier = Modifier.padding(14.dp),

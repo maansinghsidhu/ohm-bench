@@ -11,9 +11,7 @@ import kotlin.math.log10
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-private enum class BandRole(
-    val label: String,
-) {
+private enum class BandRole(val label: String) {
     FIRST_DIGIT("1st Digit"),
     SECOND_DIGIT("2nd Digit"),
     THIRD_DIGIT("3rd Digit"),
@@ -177,10 +175,7 @@ object ResistorEngine {
                 ),
         )
 
-    fun validColorsForBand(
-        bandCount: BandCount,
-        bandIndex: Int,
-    ): List<ResistorColor> =
+    fun validColorsForBand(bandCount: BandCount, bandIndex: Int): List<ResistorColor> =
         when (resolveRole(bandCount, bandIndex)) {
             BandRole.FIRST_DIGIT -> ResistorColor.entries.filter { (it.digit ?: 0) > 0 }
             BandRole.SECOND_DIGIT, BandRole.THIRD_DIGIT -> ResistorColor.entries.filter { it.digit != null }
@@ -189,33 +184,29 @@ object ResistorEngine {
             BandRole.TEMP_CO -> ResistorColor.entries.filter { it.tempCoPpm != null }
         }
 
-    fun defaultBands(bandCount: BandCount): List<ResistorColor> =
-        when (bandCount) {
-            BandCount.FOUR ->
-                listOf(ResistorColor.BROWN, ResistorColor.BLACK, ResistorColor.ORANGE, ResistorColor.GOLD)
-            BandCount.FIVE ->
-                listOf(
-                    ResistorColor.BROWN,
-                    ResistorColor.BLACK,
-                    ResistorColor.BLACK,
-                    ResistorColor.RED,
-                    ResistorColor.BROWN,
-                )
-            BandCount.SIX ->
-                listOf(
-                    ResistorColor.BROWN,
-                    ResistorColor.BLACK,
-                    ResistorColor.BLACK,
-                    ResistorColor.RED,
-                    ResistorColor.BROWN,
-                    ResistorColor.BROWN,
-                )
-        }
+    fun defaultBands(bandCount: BandCount): List<ResistorColor> = when (bandCount) {
+        BandCount.FOUR ->
+            listOf(ResistorColor.BROWN, ResistorColor.BLACK, ResistorColor.ORANGE, ResistorColor.GOLD)
+        BandCount.FIVE ->
+            listOf(
+                ResistorColor.BROWN,
+                ResistorColor.BLACK,
+                ResistorColor.BLACK,
+                ResistorColor.RED,
+                ResistorColor.BROWN,
+            )
+        BandCount.SIX ->
+            listOf(
+                ResistorColor.BROWN,
+                ResistorColor.BLACK,
+                ResistorColor.BLACK,
+                ResistorColor.RED,
+                ResistorColor.BROWN,
+                ResistorColor.BROWN,
+            )
+    }
 
-    fun decode(
-        bandCount: BandCount,
-        bands: List<ResistorColor>,
-    ): ResistorDecodeResult {
+    fun decode(bandCount: BandCount, bands: List<ResistorColor>): ResistorDecodeResult {
         require(bands.size == bandCount.count) {
             "Expected ${bandCount.count} bands for $bandCount, got ${bands.size}"
         }
@@ -257,10 +248,7 @@ object ResistorEngine {
         }
     }
 
-    fun findNearestStandard(
-        ohms: Double,
-        series: ESeries,
-    ): StandardValueMatch {
+    fun findNearestStandard(ohms: Double, series: ESeries): StandardValueMatch {
         if (!ohms.isFinite() || ohms <= 0.0) {
             return StandardValueMatch(series = series, standardOhms = 0.0, errorPercent = 0.0)
         }
@@ -282,30 +270,20 @@ object ResistorEngine {
         return StandardValueMatch(series = series, standardOhms = bestValue, errorPercent = bestError)
     }
 
-    fun seriesTable(series: ESeries): List<Double> =
-        when (series) {
-            ESeries.E12 -> e12Values
-            ESeries.E24 -> e24Values
-            ESeries.E96 -> e96Values
-        }
+    fun seriesTable(series: ESeries): List<Double> = when (series) {
+        ESeries.E12 -> e12Values
+        ESeries.E24 -> e24Values
+        ESeries.E96 -> e96Values
+    }
 
-    fun bandRoleLabel(
-        bandCount: BandCount,
-        index: Int,
-    ): String = resolveRole(bandCount, index).label
+    fun bandRoleLabel(bandCount: BandCount, index: Int): String = resolveRole(bandCount, index).label
 
-    private fun resolveRole(
-        bandCount: BandCount,
-        index: Int,
-    ): BandRole {
+    private fun resolveRole(bandCount: BandCount, index: Int): BandRole {
         val roles = rolesByBandCount.getValue(bandCount)
         return roles[index.coerceIn(0, roles.lastIndex)]
     }
 
-    private fun extractParts(
-        bandCount: BandCount,
-        bands: List<ResistorColor>,
-    ): DecodedParts {
+    private fun extractParts(bandCount: BandCount, bands: List<ResistorColor>): DecodedParts {
         val d1 = bands[0].digit ?: 1
         val d2 = bands[1].digit ?: 0
         return if (bandCount == BandCount.FOUR) {
@@ -326,10 +304,7 @@ object ResistorEngine {
         }
     }
 
-    private fun normalizeToSignificantDigits(
-        targetOhms: Double,
-        bandCount: BandCount,
-    ): Pair<Int, Int> {
+    private fun normalizeToSignificantDigits(targetOhms: Double, bandCount: BandCount): Pair<Int, Int> {
         val sigDigits = if (bandCount == BandCount.FOUR) 2 else 3
         val minSig = if (sigDigits == 2) 10 else 100
         val maxSig = if (sigDigits == 2) 99 else 999
@@ -343,30 +318,24 @@ object ResistorEngine {
         return scaled.coerceAtLeast(minSig) to multExp
     }
 
-    private data class DecodedParts(
-        val sigValue: Int,
-        val multiplier: Double,
-        val tolerance: Double,
-        val tempCo: Int?,
-    )
+    private data class DecodedParts(val sigValue: Int, val multiplier: Double, val tolerance: Double, val tempCo: Int?)
 }
 
 private fun digitToColor(digit: Int): ResistorColor =
     ResistorColor.entries.firstOrNull { it.digit == digit } ?: ResistorColor.BLACK
 
-private fun multiplierColorForExponent(exp: Int): ResistorColor? =
-    when (exp) {
-        -2 -> ResistorColor.SILVER
-        -1 -> ResistorColor.GOLD
-        0 -> ResistorColor.BLACK
-        1 -> ResistorColor.BROWN
-        2 -> ResistorColor.RED
-        3 -> ResistorColor.ORANGE
-        4 -> ResistorColor.YELLOW
-        5 -> ResistorColor.GREEN
-        6 -> ResistorColor.BLUE
-        7 -> ResistorColor.VIOLET
-        8 -> ResistorColor.GREY
-        9 -> ResistorColor.WHITE
-        else -> null
-    }
+private fun multiplierColorForExponent(exp: Int): ResistorColor? = when (exp) {
+    -2 -> ResistorColor.SILVER
+    -1 -> ResistorColor.GOLD
+    0 -> ResistorColor.BLACK
+    1 -> ResistorColor.BROWN
+    2 -> ResistorColor.RED
+    3 -> ResistorColor.ORANGE
+    4 -> ResistorColor.YELLOW
+    5 -> ResistorColor.GREEN
+    6 -> ResistorColor.BLUE
+    7 -> ResistorColor.VIOLET
+    8 -> ResistorColor.GREY
+    9 -> ResistorColor.WHITE
+    else -> null
+}

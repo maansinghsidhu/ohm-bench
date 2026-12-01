@@ -29,10 +29,7 @@ object OhmsLawLedEngine {
         }
     }
 
-    fun solveSeriesParallel(
-        values: List<Double>,
-        isCapacitorMode: Boolean,
-    ): SeriesParallelResult? {
+    fun solveSeriesParallel(values: List<Double>, isCapacitorMode: Boolean): SeriesParallelResult? {
         val positive = values.filter { it.isFinite() && it > 0.0 }
         return if (positive.isEmpty()) {
             null
@@ -88,35 +85,21 @@ object OhmsLawLedEngine {
 
     private fun positiveOrNull(value: Double?): Double? = value?.takeIf { it.isFinite() && it > 0.0 }
 
-    private fun solveVoltageBased(
-        v: Double?,
-        i: Double?,
-        r: Double?,
-        p: Double?,
-    ): Quad? =
-        when {
-            v != null && i != null -> Quad(v, i, v / i, v * i)
-            v != null && r != null -> Quad(v, v / r, r, (v * v) / r)
-            v != null && p != null -> Quad(v, p / v, (v * v) / p, p)
-            else -> null
-        }
+    private fun solveVoltageBased(v: Double?, i: Double?, r: Double?, p: Double?): Quad? = when {
+        v != null && i != null -> Quad(v, i, v / i, v * i)
+        v != null && r != null -> Quad(v, v / r, r, (v * v) / r)
+        v != null && p != null -> Quad(v, p / v, (v * v) / p, p)
+        else -> null
+    }
 
-    private fun solveNonVoltageBased(
-        i: Double?,
-        r: Double?,
-        p: Double?,
-    ): Quad? =
-        when {
-            i != null && r != null -> Quad(i * r, i, r, i * i * r)
-            i != null && p != null -> Quad(p / i, i, p / (i * i), p)
-            r != null && p != null -> Quad(sqrt(p * r), sqrt(p / r), r, p)
-            else -> null
-        }
+    private fun solveNonVoltageBased(i: Double?, r: Double?, p: Double?): Quad? = when {
+        i != null && r != null -> Quad(i * r, i, r, i * i * r)
+        i != null && p != null -> Quad(p / i, i, p / (i * i), p)
+        r != null && p != null -> Quad(sqrt(p * r), sqrt(p / r), r, p)
+        else -> null
+    }
 
-    private fun buildUnderVoltageLedResult(
-        supplyVoltageV: Double,
-        totalDrop: Double,
-    ): LedResistorResult =
+    private fun buildUnderVoltageLedResult(supplyVoltageV: Double, totalDrop: Double): LedResistorResult =
         LedResistorResult(
             exactOhms = 0.0,
             nearestE24Ohms = 0.0,
@@ -125,8 +108,8 @@ object OhmsLawLedEngine {
             recommendedWattage = "N/A",
             totalDropV = totalDrop,
             warning =
-                "Supply voltage (${EngineeringFormat.formatVoltage(supplyVoltageV)}) must exceed total LED " +
-                    "forward drop (${EngineeringFormat.formatVoltage(totalDrop)}).",
+            "Supply voltage (${EngineeringFormat.formatVoltage(supplyVoltageV)}) must exceed total LED " +
+                "forward drop (${EngineeringFormat.formatVoltage(totalDrop)}).",
         )
 
     private fun buildNormalLedResult(
@@ -157,10 +140,5 @@ object OhmsLawLedEngine {
         )
     }
 
-    private data class Quad(
-        val v: Double,
-        val i: Double,
-        val r: Double,
-        val p: Double,
-    )
+    private data class Quad(val v: Double, val i: Double, val r: Double, val p: Double)
 }

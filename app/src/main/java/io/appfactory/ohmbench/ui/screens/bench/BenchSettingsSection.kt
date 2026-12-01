@@ -56,10 +56,7 @@ fun BenchSettingsCard(
 }
 
 @Composable
-private fun ProPreviewToggleRow(
-    isPro: Boolean,
-    onToggleProPreview: (Boolean) -> Unit,
-) {
+private fun ProPreviewToggleRow(isPro: Boolean, onToggleProPreview: (Boolean) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -130,10 +127,7 @@ private fun AppearanceSettingsBlock(
 }
 
 @Composable
-private fun AccountDistributionRow(
-    accountState: AccountState,
-    onToggleSignIn: () -> Unit,
-) {
+private fun AccountDistributionRow(accountState: AccountState, onToggleSignIn: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,

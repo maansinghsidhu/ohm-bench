@@ -44,10 +44,10 @@ fun CalcScreen(
 ) {
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         CalcToolSelectorRow(
@@ -67,8 +67,8 @@ fun CalcScreen(
                     ProUpgradeGateCard(
                         featureTitle = "Voltage Divider E-Series Optimizer",
                         description =
-                            "Finds exact 2-resistor E12/E24/E96 combinations ranked by lowest % error and " +
-                                "quiescent current.",
+                        "Finds exact 2-resistor E12/E24/E96 combinations ranked by lowest % error and " +
+                            "quiescent current.",
                         onEnableProPreview = onEnableProPreview,
                     )
                 }
@@ -79,8 +79,8 @@ fun CalcScreen(
                     ProUpgradeGateCard(
                         featureTitle = "IPC-2221 PCB Trace & Battery Runtime",
                         description =
-                            "Computes external/internal PCB copper trace widths, via current capacity, " +
-                                "and duty-cycled battery runtime.",
+                        "Computes external/internal PCB copper trace widths, via current capacity, " +
+                            "and duty-cycled battery runtime.",
                         onEnableProPreview = onEnableProPreview,
                     )
                 }
@@ -94,11 +94,7 @@ fun CalcScreen(
 }
 
 @Composable
-private fun CalcToolSelectorRow(
-    activeTool: CalcTool,
-    isProUnlocked: Boolean,
-    onSelect: (CalcTool) -> Unit,
-) {
+private fun CalcToolSelectorRow(activeTool: CalcTool, isProUnlocked: Boolean, onSelect: (CalcTool) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -118,10 +114,7 @@ private fun CalcToolSelectorRow(
 }
 
 @Composable
-private fun OhmsLawSection(
-    uiState: CalcUiState,
-    viewModel: CalcViewModel,
-) {
+private fun OhmsLawSection(uiState: CalcUiState, viewModel: CalcViewModel) {
     SilkscreenCard {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -189,10 +182,7 @@ private fun OhmsLawSection(
 }
 
 @Composable
-private fun OhmsResultBlock(
-    result: OhmsLawResult?,
-    onSave: () -> Unit,
-) {
+private fun OhmsResultBlock(result: OhmsLawResult?, onSave: () -> Unit) {
     if (result == null) {
         Text(
             text = "Enter any two positive values to solve V, I, R, and P.",
@@ -221,10 +211,7 @@ private fun OhmsResultBlock(
 }
 
 @Composable
-private fun SeriesParallelSection(
-    uiState: CalcUiState,
-    viewModel: CalcViewModel,
-) {
+private fun SeriesParallelSection(uiState: CalcUiState, viewModel: CalcViewModel) {
     SilkscreenCard {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -275,10 +262,7 @@ private fun SeriesParallelSection(
 }
 
 @Composable
-private fun LedResistorSection(
-    uiState: CalcUiState,
-    viewModel: CalcViewModel,
-) {
+private fun LedResistorSection(uiState: CalcUiState, viewModel: CalcViewModel) {
     SilkscreenCard {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -352,10 +336,7 @@ private fun LedResistorSection(
 }
 
 @Composable
-private fun LedPresetChipsRow(
-    uiState: CalcUiState,
-    viewModel: CalcViewModel,
-) {
+private fun LedPresetChipsRow(uiState: CalcUiState, viewModel: CalcViewModel) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf("Red 2.0V" to "2.0", "Green 2.2V" to "2.2", "White 3.2V" to "3.2").forEach { (lbl, vf) ->
             AssistChip(
@@ -374,10 +355,7 @@ private fun LedPresetChipsRow(
 }
 
 @Composable
-private fun LedResultBlock(
-    result: LedResistorResult?,
-    onSave: () -> Unit,
-) {
+private fun LedResultBlock(result: LedResistorResult?, onSave: () -> Unit) {
     if (result == null) return
     result.warning?.let { warn ->
         Text(warn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)

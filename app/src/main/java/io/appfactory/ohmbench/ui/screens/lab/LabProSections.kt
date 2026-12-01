@@ -35,10 +35,7 @@ import io.appfactory.ohmbench.ui.components.Timer555OscilloscopeCanvas
 import io.appfactory.ohmbench.ui.theme.MonoCaptionStyle
 
 @Composable
-fun SimulatorProSection(
-    uiState: LabUiState,
-    viewModel: LabViewModel,
-) {
+fun SimulatorProSection(uiState: LabUiState, viewModel: LabViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Timer555SimulatorCard(uiState, viewModel)
         FilterBodeSimulatorCard(uiState, viewModel)
@@ -46,10 +43,7 @@ fun SimulatorProSection(
 }
 
 @Composable
-private fun Timer555SimulatorCard(
-    uiState: LabUiState,
-    viewModel: LabViewModel,
-) {
+private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) {
     SilkscreenCard(modifier = Modifier.testTag("pro_555_card")) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -118,10 +112,7 @@ private fun Timer555SimulatorCard(
 }
 
 @Composable
-private fun Timer555MetricsBlock(
-    res: io.appfactory.ohmbench.domain.model.Timer555Result,
-    onSave: () -> Unit,
-) {
+private fun Timer555MetricsBlock(res: io.appfactory.ohmbench.domain.model.Timer555Result, onSave: () -> Unit) {
     Timer555OscilloscopeCanvas(samples = res.samples)
     Text(
         text = "Green: Pin 3 OUT  |  Cyan: Pin 2/6 Vcap  |  Gold: 1/3 & 2/3 Vcc",
@@ -143,10 +134,7 @@ private fun Timer555MetricsBlock(
 }
 
 @Composable
-private fun FilterBodeSimulatorCard(
-    uiState: LabUiState,
-    viewModel: LabViewModel,
-) {
+private fun FilterBodeSimulatorCard(uiState: LabUiState, viewModel: LabViewModel) {
     SilkscreenCard(modifier = Modifier.testTag("pro_filter_card")) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -185,10 +173,7 @@ private fun FilterBodeSimulatorCard(
 }
 
 @Composable
-private fun FilterInputsRow(
-    uiState: LabUiState,
-    viewModel: LabViewModel,
-) {
+private fun FilterInputsRow(uiState: LabUiState, viewModel: LabViewModel) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
             value = uiState.filterRInput,
@@ -236,11 +221,7 @@ private fun FilterInputsRow(
 }
 
 @Composable
-fun AiAdvisorProSection(
-    uiState: LabUiState,
-    isCloudConfigured: Boolean,
-    viewModel: LabViewModel,
-) {
+fun AiAdvisorProSection(uiState: LabUiState, isCloudConfigured: Boolean, viewModel: LabViewModel) {
     SilkscreenCard(modifier = Modifier.testTag("pro_ai_advisor_card")) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -255,11 +236,11 @@ fun AiAdvisorProSection(
             }
             Text(
                 text =
-                    if (isCloudConfigured) {
-                        "Engine: Firebase AI Logic (Gemini) with offline fallback"
-                    } else {
-                        "Engine: 100% Offline Lab Heuristic Advisor (zero cloud required)"
-                    },
+                if (isCloudConfigured) {
+                    "Engine: Firebase AI Logic (Gemini) with offline fallback"
+                } else {
+                    "Engine: 100% Offline Lab Heuristic Advisor (zero cloud required)"
+                },
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -315,10 +296,7 @@ fun AiAdvisorProSection(
 }
 
 @Composable
-private fun AdvisorTopicChipsRow(
-    uiState: LabUiState,
-    viewModel: LabViewModel,
-) {
+private fun AdvisorTopicChipsRow(uiState: LabUiState, viewModel: LabViewModel) {
     Row(
         modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(6.dp),

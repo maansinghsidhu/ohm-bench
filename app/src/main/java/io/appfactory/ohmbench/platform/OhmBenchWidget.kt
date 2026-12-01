@@ -30,10 +30,7 @@ import io.appfactory.ohmbench.data.local.UserPrefsRepository
 import kotlinx.coroutines.flow.first
 
 class OhmBenchWidget : GlanceAppWidget() {
-    override suspend fun provideGlance(
-        context: Context,
-        id: GlanceId,
-    ) {
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
         val prefs = UserPrefsRepository(context).prefs.first()
         provideContent {
             OhmBenchWidgetContent(
@@ -46,11 +43,7 @@ class OhmBenchWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun OhmBenchWidgetContent(
-    context: Context,
-    lastReading: String,
-    lastBands: String,
-) {
+private fun OhmBenchWidgetContent(context: Context, lastReading: String, lastBands: String) {
     val openResistor =
         Intent(context, MainActivity::class.java).apply {
             putExtra(MainActivity.EXTRA_ROUTE, MainActivity.ROUTE_RESISTOR)
@@ -64,30 +57,30 @@ private fun OhmBenchWidgetContent(
 
     Column(
         modifier =
-            GlanceModifier
-                .fillMaxSize()
-                .background(Color(0xFF0C1A16))
-                .padding(12.dp)
-                .clickable(actionStartActivity(openResistor)),
+        GlanceModifier
+            .fillMaxSize()
+            .background(Color(0xFF0C1A16))
+            .padding(12.dp)
+            .clickable(actionStartActivity(openResistor)),
     ) {
         Text(
             text = "OHMBENCH LAB",
             style =
-                TextStyle(
-                    color = ColorProvider(Color(0xFFF59E0B)),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
+            TextStyle(
+                color = ColorProvider(Color(0xFFF59E0B)),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+            ),
         )
         Spacer(modifier = GlanceModifier.height(4.dp))
         Text(
             text = lastReading,
             style =
-                TextStyle(
-                    color = ColorProvider(Color(0xFF22C55E)),
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
+            TextStyle(
+                color = ColorProvider(Color(0xFF22C55E)),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+            ),
         )
         Text(
             text = lastBands,
@@ -105,21 +98,21 @@ private fun OhmBenchWidgetContent(
             Text(
                 text = "[Bands]",
                 style =
-                    TextStyle(
-                        color = ColorProvider(Color(0xFFFDE68A)),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                    ),
+                TextStyle(
+                    color = ColorProvider(Color(0xFFFDE68A)),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                ),
                 modifier = GlanceModifier.clickable(actionStartActivity(openResistor)).padding(end = 12.dp),
             )
             Text(
                 text = "[SMD]",
                 style =
-                    TextStyle(
-                        color = ColorProvider(Color(0xFFBBF7D0)),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                    ),
+                TextStyle(
+                    color = ColorProvider(Color(0xFFBBF7D0)),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                ),
                 modifier = GlanceModifier.clickable(actionStartActivity(openSmd)),
             )
         }

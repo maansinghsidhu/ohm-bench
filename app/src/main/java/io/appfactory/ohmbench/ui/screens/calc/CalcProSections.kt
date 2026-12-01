@@ -28,10 +28,7 @@ import io.appfactory.ohmbench.ui.theme.MonoCaptionStyle
 import io.appfactory.ohmbench.ui.theme.MonoMetricStyle
 
 @Composable
-fun VoltageDividerProSection(
-    uiState: CalcUiState,
-    viewModel: CalcViewModel,
-) {
+fun VoltageDividerProSection(uiState: CalcUiState, viewModel: CalcViewModel) {
     SilkscreenCard(modifier = Modifier.testTag("pro_divider_card")) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -99,8 +96,8 @@ private fun VoltageDividerMatchesList(
         Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
             Text(
                 text =
-                    "R1: ${EngineeringFormat.formatResistance(match.r1Ohms)}  |  " +
-                        "R2: ${EngineeringFormat.formatResistance(match.r2Ohms)}",
+                "R1: ${EngineeringFormat.formatResistance(match.r1Ohms)}  |  " +
+                    "R2: ${EngineeringFormat.formatResistance(match.r2Ohms)}",
                 style = MonoMetricStyle,
                 color = MaterialTheme.colorScheme.secondary,
                 maxLines = 1,
@@ -108,9 +105,9 @@ private fun VoltageDividerMatchesList(
             )
             Text(
                 text =
-                    "Vout: ${EngineeringFormat.formatVoltage(match.actualVout)} " +
-                        "(err ${EngineeringFormat.formatPercent(match.errorPercent)}) • " +
-                        "Iq: ${EngineeringFormat.formatCurrent(match.quiescentCurrentA)}",
+                "Vout: ${EngineeringFormat.formatVoltage(match.actualVout)} " +
+                    "(err ${EngineeringFormat.formatPercent(match.errorPercent)}) • " +
+                    "Iq: ${EngineeringFormat.formatCurrent(match.quiescentCurrentA)}",
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -125,10 +122,7 @@ private fun VoltageDividerMatchesList(
 }
 
 @Composable
-fun PcbAndBatteryProSection(
-    uiState: CalcUiState,
-    viewModel: CalcViewModel,
-) {
+fun PcbAndBatteryProSection(uiState: CalcUiState, viewModel: CalcViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         PcbTraceCard(uiState, viewModel)
         BatteryRuntimeCard(uiState, viewModel)
@@ -136,10 +130,7 @@ fun PcbAndBatteryProSection(
 }
 
 @Composable
-private fun PcbTraceCard(
-    uiState: CalcUiState,
-    viewModel: CalcViewModel,
-) {
+private fun PcbTraceCard(uiState: CalcUiState, viewModel: CalcViewModel) {
     SilkscreenCard(modifier = Modifier.testTag("pro_pcb_card")) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -207,10 +198,7 @@ private fun PcbTraceCard(
 }
 
 @Composable
-private fun BatteryRuntimeCard(
-    uiState: CalcUiState,
-    viewModel: CalcViewModel,
-) {
+private fun BatteryRuntimeCard(uiState: CalcUiState, viewModel: CalcViewModel) {
     SilkscreenCard(modifier = Modifier.testTag("pro_battery_card")) {
         Column(
             modifier = Modifier.padding(14.dp),

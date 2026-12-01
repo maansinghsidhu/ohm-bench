@@ -19,10 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class LabTab(
-    val label: String,
-    val isPro: Boolean,
-) {
+enum class LabTab(val label: String, val isPro: Boolean) {
     PINOUTS("Pinouts", false),
     SIMULATOR("555 & Filters", true),
     AI_ADVISOR("AI Advisor", true),
@@ -70,12 +67,7 @@ class LabViewModel(
         _uiState.update { it.copy(pinoutQuery = query) }
     }
 
-    fun updateTimer(
-        mode: Timer555Mode,
-        r1: String,
-        r2: String,
-        capUf: String,
-    ) {
+    fun updateTimer(mode: Timer555Mode, r1: String, r2: String, capUf: String) {
         val r1Ohms = EngineeringFormat.parseResistanceInput(r1) ?: 0.0
         val r2Ohms = EngineeringFormat.parseResistanceInput(r2) ?: 0.0
         val capFarads = (capUf.toDoubleOrNull() ?: 0.0) * 1e-6
@@ -92,12 +84,7 @@ class LabViewModel(
         }
     }
 
-    fun updateFilter(
-        topology: FilterTopology,
-        r: String,
-        capNf: String,
-        indMh: String,
-    ) {
+    fun updateFilter(topology: FilterTopology, r: String, capNf: String, indMh: String) {
         val rOhms = EngineeringFormat.parseResistanceInput(r) ?: 0.0
         val cFarads = (capNf.toDoubleOrNull() ?: 0.0) * 1e-9
         val lHenries = (indMh.toDoubleOrNull() ?: 0.0) * 1e-3
@@ -121,8 +108,8 @@ class LabViewModel(
                 category = "555 Timer",
                 title = "${res.mode.label}: ${EngineeringFormat.formatFrequency(res.frequencyHz)}",
                 summary =
-                    "Duty ${EngineeringFormat.formatPercent(res.dutyCyclePercent)} • " +
-                        "T=${EngineeringFormat.formatTime(res.periodSec)}",
+                "Duty ${EngineeringFormat.formatPercent(res.dutyCyclePercent)} • " +
+                    "T=${EngineeringFormat.formatTime(res.periodSec)}",
             )
             _uiState.update { it.copy(savedBanner = "Saved 555 Timer result to Bench") }
         }

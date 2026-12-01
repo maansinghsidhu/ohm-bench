@@ -48,33 +48,30 @@ fun AxialResistorCanvas(
 
     Canvas(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .height(128.dp)
-                .testTag("resistor_body_canvas")
-                .semantics {
-                    val names = bands.joinToString { it.displayName }
-                    contentDescription = "Interactive ${bandCount.label} axial resistor with bands $names"
-                }.pointerInput(Unit) {
-                    detectTapGestures { tapOffset ->
-                        val positions = bandPositions(currentBandCount, size.width.toFloat())
-                        val nearest = positions.indices.minByOrNull { abs(positions[it] - tapOffset.x) }
-                        if (nearest != null) {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            currentOnSelect(nearest)
-                        }
+        modifier
+            .fillMaxWidth()
+            .height(128.dp)
+            .testTag("resistor_body_canvas")
+            .semantics {
+                val names = bands.joinToString { it.displayName }
+                contentDescription = "Interactive ${bandCount.label} axial resistor with bands $names"
+            }.pointerInput(Unit) {
+                detectTapGestures { tapOffset ->
+                    val positions = bandPositions(currentBandCount, size.width.toFloat())
+                    val nearest = positions.indices.minByOrNull { abs(positions[it] - tapOffset.x) }
+                    if (nearest != null) {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        currentOnSelect(nearest)
                     }
-                },
+                }
+            },
     ) {
         drawAxialBody(bandCount, borderColor)
         drawColorBands(bandCount, bands, selectedBandIndex, highlightColor)
     }
 }
 
-private fun DrawScope.drawAxialBody(
-    bandCount: BandCount,
-    borderColor: Color,
-) {
+private fun DrawScope.drawAxialBody(bandCount: BandCount, borderColor: Color) {
     val centerY = size.height / 2f
     val leadHeight = 10.dp.toPx()
     val bodyLeft = size.width * 0.14f
@@ -96,11 +93,11 @@ private fun DrawScope.drawAxialBody(
     // Cylindrical axial resistor body with specular highlight
     drawRoundRect(
         brush =
-            Brush.verticalGradient(
-                colors = listOf(topBody, topBody.copy(alpha = 0.92f), bottomBody),
-                startY = bodyTop,
-                endY = bodyTop + bodyHeight,
-            ),
+        Brush.verticalGradient(
+            colors = listOf(topBody, topBody.copy(alpha = 0.92f), bottomBody),
+            startY = bodyTop,
+            endY = bodyTop + bodyHeight,
+        ),
         topLeft = Offset(bodyLeft, bodyTop),
         size = Size(bodyWidth, bodyHeight),
         cornerRadius = CornerRadius(22.dp.toPx(), 22.dp.toPx()),
@@ -156,10 +153,7 @@ private fun DrawScope.drawColorBands(
     }
 }
 
-private fun bandPositions(
-    bandCount: BandCount,
-    totalWidth: Float,
-): List<Float> {
+private fun bandPositions(bandCount: BandCount, totalWidth: Float): List<Float> {
     val bodyLeft = totalWidth * 0.14f
     val bodyWidth = totalWidth * 0.72f
     val fractions =

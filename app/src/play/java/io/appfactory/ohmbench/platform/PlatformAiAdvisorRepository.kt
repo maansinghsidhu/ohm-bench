@@ -17,9 +17,7 @@ import kotlinx.coroutines.withContext
  * Automatically falls back to the deterministic local heuristic preview engine when
  * `src/play/google-services.json` is not provisioned or offline.
  */
-class PlatformAiAdvisorRepository(
-    private val context: Context,
-) : AiAdvisorRepository {
+class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepository {
     override val isCloudAiConfigured: Boolean
         get() = FirebaseApp.getApps(context).isNotEmpty()
 
@@ -53,18 +51,17 @@ class PlatformAiAdvisorRepository(
         }
     }
 
-    private fun buildPrompt(request: AdvisorRequest): String =
-        buildString {
-            appendLine("You are OhmBench, a concise senior electronics hardware engineer.")
-            appendLine("Topic: ${request.topic.label}")
-            appendLine("Target value: ${request.targetValue}")
-            appendLine("Circuit context: ${request.circuitContext}")
-            request.supplyVoltageV?.let { appendLine("Supply voltage: $it V") }
-            request.currentMa?.let { appendLine("Current: $it mA") }
-            appendLine(
-                "Return 3 concise actionable bullet points starting with '- ' and 1 caution starting with '! '.",
-            )
-        }
+    private fun buildPrompt(request: AdvisorRequest): String = buildString {
+        appendLine("You are OhmBench, a concise senior electronics hardware engineer.")
+        appendLine("Topic: ${request.topic.label}")
+        appendLine("Target value: ${request.targetValue}")
+        appendLine("Circuit context: ${request.circuitContext}")
+        request.supplyVoltageV?.let { appendLine("Supply voltage: $it V") }
+        request.currentMa?.let { appendLine("Current: $it mA") }
+        appendLine(
+            "Return 3 concise actionable bullet points starting with '- ' and 1 caution starting with '! '.",
+        )
+    }
 
     private fun parseGeminiResponse(
         request: AdvisorRequest,
@@ -85,8 +82,8 @@ class PlatformAiAdvisorRepository(
         return AdvisorResponse(
             title = "Gemini Lab Advisor: ${request.topic.label}",
             summary =
-                lines.firstOrNull { !it.startsWith("-") && !it.startsWith("*") && !it.startsWith("!") }
-                    ?: fallback.summary,
+            lines.firstOrNull { !it.startsWith("-") && !it.startsWith("*") && !it.startsWith("!") }
+                ?: fallback.summary,
             recommendations = recs.ifEmpty { listOf(rawText.take(260)) },
             cautions = cautions.ifEmpty { fallback.cautions },
             source = AdvisorSource.GEMINI_CLOUD,

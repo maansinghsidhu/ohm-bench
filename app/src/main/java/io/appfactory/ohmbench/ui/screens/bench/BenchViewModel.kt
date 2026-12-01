@@ -143,10 +143,7 @@ class BenchViewModel(
         }
     }
 
-    fun exportCsv(
-        context: Context,
-        onReady: (File) -> Unit = {},
-    ) {
+    fun exportCsv(context: Context, onReady: (File) -> Unit = {}) {
         val items = uiState.value.bomItems
         viewModelScope.launch {
             val file = withContext(Dispatchers.IO) { BomExporter.writeCsvFile(context, items) }
@@ -155,10 +152,7 @@ class BenchViewModel(
         }
     }
 
-    fun exportPdf(
-        context: Context,
-        onReady: (File) -> Unit = {},
-    ) {
+    fun exportPdf(context: Context, onReady: (File) -> Unit = {}) {
         val items = uiState.value.bomItems
         val calcs = uiState.value.calculations
         viewModelScope.launch {

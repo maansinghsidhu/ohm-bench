@@ -44,10 +44,10 @@ fun SmdScreen(
 ) {
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SmdChipHeaderCard(
@@ -88,11 +88,7 @@ fun SmdScreen(
 }
 
 @Composable
-private fun SmdChipHeaderCard(
-    uiState: SmdUiState,
-    onCodeChange: (String) -> Unit,
-    onSaveToBench: () -> Unit,
-) {
+private fun SmdChipHeaderCard(uiState: SmdUiState, onCodeChange: (String) -> Unit, onSaveToBench: () -> Unit) {
     val decoded = uiState.result
     SilkscreenCard {
         Column(
@@ -199,8 +195,8 @@ private fun Eia96MultiplierReferenceCard() {
             )
             Text(
                 text =
-                    "Z = ×0.001   Y/R = ×0.01   X/S = ×0.1   A = ×1\n" +
-                        "B/H = ×10   C = ×100   D = ×1k   E = ×10k   F = ×100k",
+                "Z = ×0.001   Y/R = ×0.01   X/S = ×0.1   A = ×1\n" +
+                    "B/H = ×10   C = ×100   D = ×1k   E = ×10k   F = ×100k",
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

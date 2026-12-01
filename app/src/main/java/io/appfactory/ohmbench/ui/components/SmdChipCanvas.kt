@@ -26,21 +26,17 @@ import io.appfactory.ohmbench.ui.theme.SmdCeramicBody
 import io.appfactory.ohmbench.ui.theme.SmdSolderPad
 
 @Composable
-fun SmdChipCanvas(
-    codeText: String,
-    isValid: Boolean,
-    modifier: Modifier = Modifier,
-) {
+fun SmdChipCanvas(codeText: String, isValid: Boolean, modifier: Modifier = Modifier) {
     val accent = if (isValid) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error
     val display = codeText.ifBlank { "---" }.uppercase().take(6)
 
     Box(
         modifier =
-            modifier
-                .fillMaxWidth()
-                .height(112.dp)
-                .testTag("smd_chip_canvas")
-                .semantics { contentDescription = "SMD resistor chip marked $display" },
+        modifier
+            .fillMaxWidth()
+            .height(112.dp)
+            .testTag("smd_chip_canvas")
+            .semantics { contentDescription = "SMD resistor chip marked $display" },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.matchParentSize()) {
