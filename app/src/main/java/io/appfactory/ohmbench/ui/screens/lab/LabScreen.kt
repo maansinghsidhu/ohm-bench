@@ -73,8 +73,9 @@ fun LabScreen(
                 } else {
                     ProUpgradeGateCard(
                         featureTitle = "555 Timer & RC/RLC Oscilloscope Simulator",
-                        description = "Live astable/monostable waveform trace (output + capacitor curve) and " +
-                            "RC/RL/LC Bode-plot magnitude visualizer.",
+                        description =
+                            "Live astable/monostable waveform trace (output + capacitor curve) and " +
+                                "RC/RL/LC Bode-plot magnitude visualizer.",
                         onEnableProPreview = onEnableProPreview,
                     )
                 }
@@ -88,8 +89,9 @@ fun LabScreen(
                 } else {
                     ProUpgradeGateCard(
                         featureTitle = "AI Circuit & Component Advisor",
-                        description = "Recommends E-series resistor substitutions, thermal power derating, and " +
-                            "555/RC filter bench tuning (Gemini in Play, offline heuristic in FOSS).",
+                        description =
+                            "Recommends E-series resistor substitutions, thermal power derating, and " +
+                                "555/RC filter bench tuning (Gemini in Play, offline heuristic in FOSS).",
                         onEnableProPreview = onEnableProPreview,
                     )
                 }

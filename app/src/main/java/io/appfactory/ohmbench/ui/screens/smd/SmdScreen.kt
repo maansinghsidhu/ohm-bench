@@ -198,8 +198,9 @@ private fun Eia96MultiplierReferenceCard() {
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "Z = ×0.001   Y/R = ×0.01   X/S = ×0.1   A = ×1\n" +
-                    "B/H = ×10   C = ×100   D = ×1k   E = ×10k   F = ×100k",
+                text =
+                    "Z = ×0.001   Y/R = ×0.01   X/S = ×0.1   A = ×1\n" +
+                        "B/H = ×10   C = ×100   D = ×1k   E = ×10k   F = ×100k",
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

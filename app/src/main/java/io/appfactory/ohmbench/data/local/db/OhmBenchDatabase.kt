@@ -18,12 +18,12 @@ abstract class OhmBenchDatabase : RoomDatabase() {
     companion object {
         private const val DATABASE_NAME = "ohm_bench.db"
 
-        fun build(context: Context): OhmBenchDatabase {
-            return Room.databaseBuilder(
-                context.applicationContext,
-                OhmBenchDatabase::class.java,
-                DATABASE_NAME,
-            ).build()
-        }
+        fun build(context: Context): OhmBenchDatabase =
+            Room
+                .databaseBuilder(
+                    context.applicationContext,
+                    OhmBenchDatabase::class.java,
+                    DATABASE_NAME,
+                ).build()
     }
 }

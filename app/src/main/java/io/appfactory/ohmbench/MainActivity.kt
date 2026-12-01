@@ -45,8 +45,7 @@ class MainActivity : ComponentActivity() {
         activeRoute.value = extractRoute(intent)
     }
 
-    private fun extractRoute(intent: Intent?): String =
-        intent?.getStringExtra(EXTRA_ROUTE) ?: ROUTE_RESISTOR
+    private fun extractRoute(intent: Intent?): String = intent?.getStringExtra(EXTRA_ROUTE) ?: ROUTE_RESISTOR
 
     companion object {
         const val EXTRA_ROUTE = "io.appfactory.ohmbench.EXTRA_ROUTE"

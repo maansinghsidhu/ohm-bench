@@ -12,7 +12,9 @@ import kotlinx.coroutines.flow.map
 
 private val Context.userPrefsDataStore by preferencesDataStore(name = "ohmbench_user_prefs")
 
-enum class ThemeMode(val label: String) {
+enum class ThemeMode(
+    val label: String,
+) {
     SYSTEM("System"),
     DARK("Solder-Mask Dark"),
     LIGHT("Vellum Light"),
@@ -63,7 +65,10 @@ class UserPrefsRepository(
         dataStore.edit { it[onboardingDismissedKey] = true }
     }
 
-    suspend fun saveLastDecodedResistor(reading: String, bandsLabel: String) {
+    suspend fun saveLastDecodedResistor(
+        reading: String,
+        bandsLabel: String,
+    ) {
         dataStore.edit {
             it[lastResistorKey] = reading
             it[lastBandsKey] = bandsLabel

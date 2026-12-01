@@ -156,7 +156,10 @@ private fun DrawScope.drawColorBands(
     }
 }
 
-private fun bandPositions(bandCount: BandCount, totalWidth: Float): List<Float> {
+private fun bandPositions(
+    bandCount: BandCount,
+    totalWidth: Float,
+): List<Float> {
     val bodyLeft = totalWidth * 0.14f
     val bodyWidth = totalWidth * 0.72f
     val fractions =

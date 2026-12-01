@@ -30,7 +30,10 @@ import io.appfactory.ohmbench.data.local.UserPrefsRepository
 import kotlinx.coroutines.flow.first
 
 class OhmBenchWidget : GlanceAppWidget() {
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
+    override suspend fun provideGlance(
+        context: Context,
+        id: GlanceId,
+    ) {
         val prefs = UserPrefsRepository(context).prefs.first()
         provideContent {
             OhmBenchWidgetContent(

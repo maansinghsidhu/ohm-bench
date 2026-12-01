@@ -6,8 +6,6 @@ import io.appfactory.ohmbench.data.local.UserPrefsRepository
 import io.appfactory.ohmbench.platform.AppTier
 import io.appfactory.ohmbench.platform.EntitlementSource
 import io.appfactory.ohmbench.platform.LocalPreviewEntitlementRepository
-import java.io.File
-import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
@@ -19,6 +17,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
+import java.nio.file.Files
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class EntitlementAndPrefsTest {

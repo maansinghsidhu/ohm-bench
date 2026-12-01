@@ -84,17 +84,19 @@ fun VoltageDividerProSection(
                 uiState.divMatches.forEach { match ->
                     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                         Text(
-                            text = "R1: ${EngineeringFormat.formatResistance(match.r1Ohms)}  |  " +
-                                "R2: ${EngineeringFormat.formatResistance(match.r2Ohms)}",
+                            text =
+                                "R1: ${EngineeringFormat.formatResistance(match.r1Ohms)}  |  " +
+                                    "R2: ${EngineeringFormat.formatResistance(match.r2Ohms)}",
                             style = MonoMetricStyle,
                             color = MaterialTheme.colorScheme.secondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
-                            text = "Vout: ${EngineeringFormat.formatVoltage(match.actualVout)} " +
-                                "(err ${EngineeringFormat.formatPercent(match.errorPercent)}) • " +
-                                "Iq: ${EngineeringFormat.formatCurrent(match.quiescentCurrentA)}",
+                            text =
+                                "Vout: ${EngineeringFormat.formatVoltage(match.actualVout)} " +
+                                    "(err ${EngineeringFormat.formatPercent(match.errorPercent)}) • " +
+                                    "Iq: ${EngineeringFormat.formatCurrent(match.quiescentCurrentA)}",
                             style = MonoCaptionStyle,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,

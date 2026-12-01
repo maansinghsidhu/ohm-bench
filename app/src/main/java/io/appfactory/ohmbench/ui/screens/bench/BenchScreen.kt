@@ -65,8 +65,9 @@ fun BenchScreen(
         } else {
             ProUpgradeGateCard(
                 featureTitle = "Project BOM Notebook & CSV/PDF Export",
-                description = "Track project component lists (RefDes, value, package, qty) and export CSV or " +
-                    "printable Schematic Spec PDFs offline.",
+                description =
+                    "Track project component lists (RefDes, value, package, qty) and export CSV or " +
+                        "printable Schematic Spec PDFs offline.",
                 onEnableProPreview = { viewModel.setProPreview(true) },
             )
         }

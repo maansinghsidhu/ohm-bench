@@ -88,7 +88,12 @@ object OhmsLawLedEngine {
 
     private fun positiveOrNull(value: Double?): Double? = value?.takeIf { it.isFinite() && it > 0.0 }
 
-    private fun solveVoltageBased(v: Double?, i: Double?, r: Double?, p: Double?): Quad? =
+    private fun solveVoltageBased(
+        v: Double?,
+        i: Double?,
+        r: Double?,
+        p: Double?,
+    ): Quad? =
         when {
             v != null && i != null -> Quad(v, i, v / i, v * i)
             v != null && r != null -> Quad(v, v / r, r, (v * v) / r)
@@ -96,7 +101,11 @@ object OhmsLawLedEngine {
             else -> null
         }
 
-    private fun solveNonVoltageBased(i: Double?, r: Double?, p: Double?): Quad? =
+    private fun solveNonVoltageBased(
+        i: Double?,
+        r: Double?,
+        p: Double?,
+    ): Quad? =
         when {
             i != null && r != null -> Quad(i * r, i, r, i * i * r)
             i != null && p != null -> Quad(p / i, i, p / (i * i), p)
@@ -104,7 +113,10 @@ object OhmsLawLedEngine {
             else -> null
         }
 
-    private fun buildUnderVoltageLedResult(supplyVoltageV: Double, totalDrop: Double): LedResistorResult =
+    private fun buildUnderVoltageLedResult(
+        supplyVoltageV: Double,
+        totalDrop: Double,
+    ): LedResistorResult =
         LedResistorResult(
             exactOhms = 0.0,
             nearestE24Ohms = 0.0,

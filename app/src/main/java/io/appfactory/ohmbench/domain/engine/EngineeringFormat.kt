@@ -91,7 +91,12 @@ object EngineeringFormat {
     }
 
     fun parseResistanceInput(raw: String): Double? {
-        val cleaned = raw.trim().replace(" ", "").replace("Ω", "").replace("ohm", "", ignoreCase = true)
+        val cleaned =
+            raw
+                .trim()
+                .replace(" ", "")
+                .replace("Ω", "")
+                .replace("ohm", "", ignoreCase = true)
         val suffix = cleaned.lastOrNull()
         val parsed =
             if (suffix == null) {

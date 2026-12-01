@@ -1,12 +1,18 @@
 package io.appfactory.ohmbench.domain.model
 
-enum class BandCount(val count: Int, val label: String) {
+enum class BandCount(
+    val count: Int,
+    val label: String,
+) {
     FOUR(4, "4-Band"),
     FIVE(5, "5-Band"),
     SIX(6, "6-Band"),
 }
 
-enum class ESeries(val label: String, val defaultTolerancePercent: Double) {
+enum class ESeries(
+    val label: String,
+    val defaultTolerancePercent: Double,
+) {
     E12("E12 (±10%)", 10.0),
     E24("E24 (±5%)", 5.0),
     E96("E96 (±1%)", 1.0),
@@ -56,7 +62,9 @@ data class StandardValueMatch(
     val errorPercent: Double,
 )
 
-enum class SmdCodeFormat(val label: String) {
+enum class SmdCodeFormat(
+    val label: String,
+) {
     THREE_DIGIT("3-Digit"),
     FOUR_DIGIT("4-Digit"),
     R_NOTATION("R-Notation"),
@@ -106,7 +114,9 @@ data class VoltageDividerMatch(
     val totalPowerW: Double,
 )
 
-enum class FilterTopology(val label: String) {
+enum class FilterTopology(
+    val label: String,
+) {
     RC_LOW_PASS("RC Low-Pass"),
     RC_HIGH_PASS("RC High-Pass"),
     RL_LOW_PASS("RL Low-Pass"),
@@ -126,7 +136,9 @@ data class FilterResult(
     val bodePoints: List<BodePoint>,
 )
 
-enum class Timer555Mode(val label: String) {
+enum class Timer555Mode(
+    val label: String,
+) {
     ASTABLE("Astable (Oscillator)"),
     MONOSTABLE("Monostable (One-Shot)"),
 }

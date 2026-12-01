@@ -38,7 +38,12 @@ class PlatformAiAdvisorRepository(
                         .ai(backend = GenerativeBackend.googleAI())
                         .generativeModel(modelName = "gemini-3.5-flash-lite")
                 val prompt = buildPrompt(request)
-                val text = model.generateContent(prompt).text?.trim().orEmpty()
+                val text =
+                    model
+                        .generateContent(prompt)
+                        .text
+                        ?.trim()
+                        .orEmpty()
                 if (text.isBlank()) {
                     fallback
                 } else {
@@ -79,8 +84,9 @@ class PlatformAiAdvisorRepository(
                 .take(2)
         return AdvisorResponse(
             title = "Gemini Lab Advisor: ${request.topic.label}",
-            summary = lines.firstOrNull { !it.startsWith("-") && !it.startsWith("*") && !it.startsWith("!") }
-                ?: fallback.summary,
+            summary =
+                lines.firstOrNull { !it.startsWith("-") && !it.startsWith("*") && !it.startsWith("!") }
+                    ?: fallback.summary,
             recommendations = recs.ifEmpty { listOf(rawText.take(260)) },
             cautions = cautions.ifEmpty { fallback.cautions },
             source = AdvisorSource.GEMINI_CLOUD,

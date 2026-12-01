@@ -12,14 +12,14 @@ import io.appfactory.ohmbench.domain.model.AdvisorTopic
 import io.appfactory.ohmbench.domain.model.ESeries
 import io.appfactory.ohmbench.domain.model.FilterTopology
 import io.appfactory.ohmbench.domain.model.Timer555Mode
-import kotlin.math.PI
-import kotlin.math.ln
-import kotlin.math.sqrt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.PI
+import kotlin.math.ln
+import kotlin.math.sqrt
 
 class ProEnginesTest {
     @Test

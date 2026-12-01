@@ -1,13 +1,17 @@
 package io.appfactory.ohmbench.domain.model
 
-enum class AdvisorTopic(val label: String) {
+enum class AdvisorTopic(
+    val label: String,
+) {
     RESISTOR_SUBSTITUTION("E-Series Substitution"),
     THERMAL_DERATING("Thermal & Power Derating"),
     TIMER_AND_FILTER("555 & RC Filter Tuning"),
     PCB_AND_POWER("PCB Trace & Battery"),
 }
 
-enum class AdvisorSource(val badge: String) {
+enum class AdvisorSource(
+    val badge: String,
+) {
     GEMINI_CLOUD("Gemini AI Logic"),
     OFFLINE_HEURISTIC("Offline Lab Heuristic"),
     LOCAL_PREVIEW("Local Preview Heuristic"),

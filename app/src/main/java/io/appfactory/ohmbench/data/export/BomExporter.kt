@@ -26,7 +26,10 @@ object BomExporter {
         return sb.toString()
     }
 
-    fun writeCsvFile(context: Context, items: List<BomItemEntity>): File {
+    fun writeCsvFile(
+        context: Context,
+        items: List<BomItemEntity>,
+    ): File {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
         val file = File(dir, "ohmbench-bom.csv")
         file.writeText(toCsv(items))

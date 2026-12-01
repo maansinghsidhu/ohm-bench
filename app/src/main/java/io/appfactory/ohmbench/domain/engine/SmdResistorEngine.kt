@@ -7,14 +7,102 @@ import kotlin.math.pow
 object SmdResistorEngine {
     val eia96CodeValues: List<Int> =
         listOf(
-            100, 102, 105, 107, 110, 113, 115, 118, 121, 124, 127, 130,
-            133, 137, 140, 143, 147, 150, 154, 158, 162, 165, 169, 174,
-            178, 182, 187, 191, 196, 200, 205, 210, 215, 221, 226, 232,
-            237, 243, 249, 255, 261, 267, 274, 280, 287, 294, 301, 309,
-            316, 324, 332, 340, 348, 357, 365, 374, 383, 392, 402, 412,
-            422, 432, 442, 453, 464, 475, 487, 499, 511, 523, 536, 549,
-            562, 576, 590, 604, 619, 634, 649, 665, 681, 698, 715, 732,
-            750, 768, 787, 806, 825, 845, 866, 887, 909, 931, 953, 976,
+            100,
+            102,
+            105,
+            107,
+            110,
+            113,
+            115,
+            118,
+            121,
+            124,
+            127,
+            130,
+            133,
+            137,
+            140,
+            143,
+            147,
+            150,
+            154,
+            158,
+            162,
+            165,
+            169,
+            174,
+            178,
+            182,
+            187,
+            191,
+            196,
+            200,
+            205,
+            210,
+            215,
+            221,
+            226,
+            232,
+            237,
+            243,
+            249,
+            255,
+            261,
+            267,
+            274,
+            280,
+            287,
+            294,
+            301,
+            309,
+            316,
+            324,
+            332,
+            340,
+            348,
+            357,
+            365,
+            374,
+            383,
+            392,
+            402,
+            412,
+            422,
+            432,
+            442,
+            453,
+            464,
+            475,
+            487,
+            499,
+            511,
+            523,
+            536,
+            549,
+            562,
+            576,
+            590,
+            604,
+            619,
+            634,
+            649,
+            665,
+            681,
+            698,
+            715,
+            732,
+            750,
+            768,
+            787,
+            806,
+            825,
+            845,
+            866,
+            887,
+            909,
+            931,
+            953,
+            976,
         )
 
     private val zeroCodes: Set<String> = setOf("0", "00", "000", "0000")
@@ -55,7 +143,10 @@ object SmdResistorEngine {
         }
     }
 
-    private fun decodeEia96(rawInput: String, code: String): SmdDecodeResult? {
+    private fun decodeEia96(
+        rawInput: String,
+        code: String,
+    ): SmdDecodeResult? {
         val validShape = code.length == 3 && code[0].isDigit() && code[1].isDigit() && code[2].isLetter()
         val index = if (validShape) code.substring(0, 2).toIntOrNull() else null
         val mult = if (index != null && index in 1..96) eia96Multipliers[code[2]] else null
@@ -75,7 +166,10 @@ object SmdResistorEngine {
         }
     }
 
-    private fun decodeRNotation(rawInput: String, code: String): SmdDecodeResult? {
+    private fun decodeRNotation(
+        rawInput: String,
+        code: String,
+    ): SmdDecodeResult? {
         val markerIndex = code.indexOfFirst { it == 'R' || it == 'K' || it == 'M' }
         val rest = if (markerIndex >= 0) code.removeRange(markerIndex, markerIndex + 1) else ""
         val base =
@@ -110,7 +204,10 @@ object SmdResistorEngine {
         }
     }
 
-    private fun decodeDigitCode(rawInput: String, code: String): SmdDecodeResult? =
+    private fun decodeDigitCode(
+        rawInput: String,
+        code: String,
+    ): SmdDecodeResult? =
         if (!code.all { it.isDigit() }) {
             null
         } else {

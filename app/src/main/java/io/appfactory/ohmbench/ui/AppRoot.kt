@@ -65,7 +65,9 @@ private enum class OhmBenchDestination(
     BENCH(MainActivity.ROUTE_BENCH, "Bench", Icons.Outlined.BookmarkBorder),
 }
 
-private class RootViewModels(container: AppContainer) {
+private class RootViewModels(
+    container: AppContainer,
+) {
     val resistor = ResistorViewModel(container.benchRepository, container.userPrefsRepository)
     val smd = SmdViewModel(container.benchRepository)
     val calc = CalcViewModel(container.benchRepository)

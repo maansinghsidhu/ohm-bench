@@ -94,8 +94,9 @@ object CircuitAdvisorEngine {
             }
         return AdvisorResponse(
             title = "Thermal Derating: ${EngineeringFormat.formatPower(powerW)} Dissipation",
-            summary = "At ${EngineeringFormat.formatCurrent(i)} through ${EngineeringFormat.formatResistance(ohms)}, " +
-                "apply a 2× safety margin (${EngineeringFormat.formatPower(deratedW)} minimum rating).",
+            summary =
+                "At ${EngineeringFormat.formatCurrent(i)} through ${EngineeringFormat.formatResistance(ohms)}, " +
+                    "apply a 2× safety margin (${EngineeringFormat.formatPower(deratedW)} minimum rating).",
             recommendations =
                 listOf(
                     "Recommended package: $recommended",
@@ -141,8 +142,9 @@ object CircuitAdvisorEngine {
         val extMm = trace?.externalWidthMm ?: 0.254
         return AdvisorResponse(
             title = "PCB Copper & Power Rail Guidance (${EngineeringFormat.formatCurrent(currentA)})",
-            summary = "IPC-2221 1 oz copper at 10 °C rise recommends ≥ ${EngineeringFormat.trimNumber(extMil)} mil " +
-                "(${EngineeringFormat.trimNumber(extMm)} mm) external trace width.",
+            summary =
+                "IPC-2221 1 oz copper at 10 °C rise recommends ≥ ${EngineeringFormat.trimNumber(extMil)} mil " +
+                    "(${EngineeringFormat.trimNumber(extMm)} mm) external trace width.",
             recommendations =
                 listOf(
                     "External 1 oz trace: ${EngineeringFormat.trimNumber(extMil)} mil " +

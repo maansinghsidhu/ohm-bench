@@ -49,8 +49,10 @@ object VoltageDividerEngine {
             .take(limit)
     }
 
-    private fun isValidDividerRange(vin: Double, targetVout: Double): Boolean =
-        vin.isFinite() && targetVout.isFinite() && vin > 0.0 && targetVout > 0.0 && targetVout < vin
+    private fun isValidDividerRange(
+        vin: Double,
+        targetVout: Double,
+    ): Boolean = vin.isFinite() && targetVout.isFinite() && vin > 0.0 && targetVout > 0.0 && targetVout < vin
 
     private fun buildCandidates(series: ESeries): List<Double> {
         val base = ResistorEngine.seriesTable(series)
