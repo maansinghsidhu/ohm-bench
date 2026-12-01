@@ -23,33 +23,15 @@ object FilterTimerEngine {
         capacitanceFarads: Double,
         inductanceHenries: Double = 1e-3,
     ): FilterResult? {
-        val validR = resistanceOhms.takeIf { it.isFinite() && it > 0.0 }
-        val validC = capacitanceFarads.takeIf { it.isFinite() && it > 0.0 }
-        val validL = inductanceHenries.takeIf { it.isFinite() && it > 0.0 }
         val solved =
-            when (topology) {
-                FilterTopology.RC_LOW_PASS, FilterTopology.RC_HIGH_PASS ->
-                    if (validR != null && validC != null) {
-                        (1.0 / (2.0 * PI * validR * validC)) to (validR * validC)
-                    } else {
-                        null
-                    }
-                FilterTopology.RL_LOW_PASS ->
-                    if (validR != null && validL != null) {
-                        (validR / (2.0 * PI * validL)) to (validL / validR)
-                    } else {
-                        null
-                    }
-                FilterTopology.LC_RESONANT ->
-                    if (validL != null && validC != null) {
-                        val fc = 1.0 / (2.0 * PI * sqrt(validL * validC))
-                        fc to (1.0 / (2.0 * PI * fc))
-                    } else {
-                        null
-                    }
-            }
+            computeCutoffAndTau(
+                topology = topology,
+                validR = positiveOrNull(resistanceOhms),
+                validC = positiveOrNull(capacitanceFarads),
+                validL = positiveOrNull(inductanceHenries),
+            )
         return solved
-            ?.takeIf { (cutoffHz, tau) -> cutoffHz.isFinite() && cutoffHz > 0.0 && tau.isFinite() && tau > 0.0 }
+            ?.takeIf { (cutoffHz, tau) -> isPositive(cutoffHz) && isPositive(tau) }
             ?.let { (cutoffHz, tau) ->
                 FilterResult(
                     topology = topology,
@@ -59,6 +41,35 @@ object FilterTimerEngine {
                 )
             }
     }
+
+    private fun computeCutoffAndTau(
+        topology: FilterTopology,
+        validR: Double?,
+        validC: Double?,
+        validL: Double?,
+    ): Pair<Double, Double>? = when (topology) {
+        FilterTopology.RC_LOW_PASS, FilterTopology.RC_HIGH_PASS ->
+            if (validR != null && validC != null) {
+                (1.0 / (2.0 * PI * validR * validC)) to (validR * validC)
+            } else {
+                null
+            }
+        FilterTopology.RL_LOW_PASS ->
+            if (validR != null && validL != null) {
+                (validR / (2.0 * PI * validL)) to (validL / validR)
+            } else {
+                null
+            }
+        FilterTopology.LC_RESONANT ->
+            if (validL != null && validC != null) {
+                val fc = 1.0 / (2.0 * PI * sqrt(validL * validC))
+                fc to (1.0 / (2.0 * PI * fc))
+            } else {
+                null
+            }
+    }
+
+    private fun positiveOrNull(value: Double): Double? = value.takeIf { it.isFinite() && it > 0.0 }
 
     private fun generateBodePoints(topology: FilterTopology, cutoffHz: Double): List<BodePoint> {
         val count = 41
