@@ -74,42 +74,53 @@ fun VoltageDividerProSection(
                     )
                 }
             }
-            if (uiState.divMatches.isEmpty()) {
-                Text(
-                    text = "Enter Vin > Target Vout > 0 to compute standard resistor pairs.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                uiState.divMatches.forEach { match ->
-                    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                        Text(
-                            text =
-                                "R1: ${EngineeringFormat.formatResistance(match.r1Ohms)}  |  " +
-                                    "R2: ${EngineeringFormat.formatResistance(match.r2Ohms)}",
-                            style = MonoMetricStyle,
-                            color = MaterialTheme.colorScheme.secondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Text(
-                            text =
-                                "Vout: ${EngineeringFormat.formatVoltage(match.actualVout)} " +
-                                    "(err ${EngineeringFormat.formatPercent(match.errorPercent)}) • " +
-                                    "Iq: ${EngineeringFormat.formatCurrent(match.quiescentCurrentA)}",
-                            style = MonoCaptionStyle,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-                Button(onClick = viewModel::saveActiveCalculation) {
-                    Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
-                    Text("Save Top Pair", modifier = Modifier.padding(start = 6.dp))
-                }
-            }
+            VoltageDividerMatchesList(
+                matches = uiState.divMatches,
+                onSave = viewModel::saveActiveCalculation,
+            )
         }
+    }
+}
+
+@Composable
+private fun VoltageDividerMatchesList(
+    matches: List<io.appfactory.ohmbench.domain.model.VoltageDividerMatch>,
+    onSave: () -> Unit,
+) {
+    if (matches.isEmpty()) {
+        Text(
+            text = "Enter Vin > Target Vout > 0 to compute standard resistor pairs.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        return
+    }
+    matches.forEach { match ->
+        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            Text(
+                text =
+                    "R1: ${EngineeringFormat.formatResistance(match.r1Ohms)}  |  " +
+                        "R2: ${EngineeringFormat.formatResistance(match.r2Ohms)}",
+                style = MonoMetricStyle,
+                color = MaterialTheme.colorScheme.secondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text =
+                    "Vout: ${EngineeringFormat.formatVoltage(match.actualVout)} " +
+                        "(err ${EngineeringFormat.formatPercent(match.errorPercent)}) • " +
+                        "Iq: ${EngineeringFormat.formatCurrent(match.quiescentCurrentA)}",
+                style = MonoCaptionStyle,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+    Button(onClick = onSave) {
+        Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
+        Text("Save Top Pair", modifier = Modifier.padding(start = 6.dp))
     }
 }
 
