@@ -1,0 +1,28 @@
+package io.appfactory.ohmbench
+
+import android.content.Context
+import io.appfactory.ohmbench.data.local.UserPrefsRepository
+import io.appfactory.ohmbench.data.local.db.OhmBenchDatabase
+import io.appfactory.ohmbench.data.repository.BenchRepository
+import io.appfactory.ohmbench.platform.AccountAuthRepository
+import io.appfactory.ohmbench.platform.AiAdvisorRepository
+import io.appfactory.ohmbench.platform.EntitlementRepository
+import io.appfactory.ohmbench.platform.LocalPreviewEntitlementRepository
+import io.appfactory.ohmbench.platform.PlatformAccountAuthRepository
+import io.appfactory.ohmbench.platform.PlatformAiAdvisorRepository
+
+class AppContainer(context: Context) {
+    private val appContext = context.applicationContext
+
+    val database: OhmBenchDatabase by lazy { OhmBenchDatabase.build(appContext) }
+    val benchRepository: BenchRepository by lazy {
+        BenchRepository(
+            savedCalculationDao = database.savedCalculationDao(),
+            bomItemDao = database.bomItemDao(),
+        )
+    }
+    val userPrefsRepository: UserPrefsRepository by lazy { UserPrefsRepository(appContext) }
+    val entitlementRepository: EntitlementRepository by lazy { LocalPreviewEntitlementRepository(appContext) }
+    val accountAuthRepository: AccountAuthRepository by lazy { PlatformAccountAuthRepository(appContext) }
+    val aiAdvisorRepository: AiAdvisorRepository by lazy { PlatformAiAdvisorRepository(appContext) }
+}

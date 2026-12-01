@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Axial copper leads -->
+    <path
+        android:fillColor="#C8D0D8"
+        android:pathData="M18,51h72v6h-72z" />
+    <!-- Ceramic resistor body -->
+    <path
+        android:fillColor="#E2C799"
+        android:pathData="M30,40h48c3.3,0 6,2.7 6,6v16c0,3.3 -2.7,6 -6,6H30c-3.3,0 -6,-2.7 -6,-6V46c0,-3.3 2.7,-6 6,-6z" />
+    <!-- Color bands: Brown, Black, Orange, Gold (10k 5%) -->
+    <path android:fillColor="#7B3F00" android:pathData="M34,40h6v28h-6z" />
+    <path android:fillColor="#1A1A1A" android:pathData="M45,40h6v28h-6z" />
+    <path android:fillColor="#EA580C" android:pathData="M56,40h6v28h-6z" />
+    <path android:fillColor="#F59E0B" android:pathData="M71,40h6v28h-6z" />
+    <!-- Phosphor green oscilloscope pulse -->
+    <path
+        android:strokeColor="#22C55E"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M24,78L38,78L44,68L52,84L60,72L68,78L84,78" />
+</vector>

@@ -1,0 +1,175 @@
+package io.appfactory.ohmbench.domain.engine
+
+import io.appfactory.ohmbench.domain.model.BodePoint
+import io.appfactory.ohmbench.domain.model.FilterResult
+import io.appfactory.ohmbench.domain.model.FilterTopology
+import io.appfactory.ohmbench.domain.model.Timer555Mode
+import io.appfactory.ohmbench.domain.model.Timer555Result
+import io.appfactory.ohmbench.domain.model.WaveformSample
+import kotlin.math.PI
+import kotlin.math.atan
+import kotlin.math.exp
+import kotlin.math.ln
+import kotlin.math.log10
+import kotlin.math.pow
+import kotlin.math.sqrt
+
+object FilterTimerEngine {
+    private val ln2 = ln(2.0)
+
+    fun solveFilter(
+        topology: FilterTopology,
+        resistanceOhms: Double,
+        capacitanceFarads: Double,
+        inductanceHenries: Double = 1e-3,
+    ): FilterResult? {
+        val validR = resistanceOhms.takeIf { it.isFinite() && it > 0.0 }
+        val validC = capacitanceFarads.takeIf { it.isFinite() && it > 0.0 }
+        val validL = inductanceHenries.takeIf { it.isFinite() && it > 0.0 }
+        val solved =
+            when (topology) {
+                FilterTopology.RC_LOW_PASS, FilterTopology.RC_HIGH_PASS ->
+                    if (validR != null && validC != null) {
+                        (1.0 / (2.0 * PI * validR * validC)) to (validR * validC)
+                    } else {
+                        null
+                    }
+                FilterTopology.RL_LOW_PASS ->
+                    if (validR != null && validL != null) {
+                        (validR / (2.0 * PI * validL)) to (validL / validR)
+                    } else {
+                        null
+                    }
+                FilterTopology.LC_RESONANT ->
+                    if (validL != null && validC != null) {
+                        val fc = 1.0 / (2.0 * PI * sqrt(validL * validC))
+                        fc to (1.0 / (2.0 * PI * fc))
+                    } else {
+                        null
+                    }
+            }
+        return solved?.let { (cutoffHz, tau) ->
+            FilterResult(
+                topology = topology,
+                cutoffHz = cutoffHz,
+                timeConstantSec = tau,
+                bodePoints = generateBodePoints(topology, cutoffHz),
+            )
+        }
+    }
+
+    private fun generateBodePoints(topology: FilterTopology, cutoffHz: Double): List<BodePoint> {
+        val count = 41
+        val startLog = log10(cutoffHz) - 2.0
+        val endLog = log10(cutoffHz) + 2.0
+        return List(count) { idx ->
+            val frac = idx.toDouble() / (count - 1)
+            val freq = 10.0.pow(startLog + frac * (endLog - startLog))
+            val ratio = freq / cutoffHz
+            val (mag, phaseDeg) =
+                when (topology) {
+                    FilterTopology.RC_LOW_PASS, FilterTopology.RL_LOW_PASS -> {
+                        val m = 1.0 / sqrt(1.0 + ratio * ratio)
+                        m to (-atan(ratio) * 180.0 / PI)
+                    }
+                    FilterTopology.RC_HIGH_PASS -> {
+                        val m = ratio / sqrt(1.0 + ratio * ratio)
+                        m to (90.0 - atan(ratio) * 180.0 / PI)
+                    }
+                    FilterTopology.LC_RESONANT -> {
+                        val q = 4.0
+                        val denom = sqrt((1.0 - ratio * ratio).pow(2) + (ratio / q).pow(2))
+                        val m = (1.0 / denom).coerceIn(0.01, 10.0)
+                        val phase = -atan((ratio / q) / (1.0 - ratio * ratio + 1e-9)) * 180.0 / PI
+                        m to phase
+                    }
+                }
+            val gainDb = (20.0 * log10(mag.coerceAtLeast(1e-4))).coerceIn(-48.0, 18.0)
+            BodePoint(frequencyHz = freq, gainDb = gainDb, phaseDeg = phaseDeg)
+        }
+    }
+
+    fun solve555Timer(mode: Timer555Mode, r1Ohms: Double, r2Ohms: Double, capacitanceFarads: Double): Timer555Result? {
+        val validBase = isPositive(r1Ohms) && isPositive(capacitanceFarads)
+        return when {
+            !validBase -> null
+            mode == Timer555Mode.ASTABLE && !isPositive(r2Ohms) -> null
+            mode == Timer555Mode.ASTABLE -> buildAstableResult(r1Ohms, r2Ohms, capacitanceFarads)
+            else -> buildMonostableResult(r1Ohms, capacitanceFarads)
+        }
+    }
+
+    private fun buildAstableResult(r1Ohms: Double, r2Ohms: Double, capacitanceFarads: Double): Timer555Result {
+        val tHigh = ln2 * (r1Ohms + r2Ohms) * capacitanceFarads
+        val tLow = ln2 * r2Ohms * capacitanceFarads
+        val period = tHigh + tLow
+        val duty = (tHigh / period) * 100.0
+        return Timer555Result(
+            mode = Timer555Mode.ASTABLE,
+            frequencyHz = 1.0 / period,
+            periodSec = period,
+            highTimeSec = tHigh,
+            lowTimeSec = tLow,
+            dutyCyclePercent = duty,
+            samples = generateAstableSamples(duty / 100.0),
+        )
+    }
+
+    private fun buildMonostableResult(r1Ohms: Double, capacitanceFarads: Double): Timer555Result {
+        val pulseWidth = 1.1 * r1Ohms * capacitanceFarads
+        return Timer555Result(
+            mode = Timer555Mode.MONOSTABLE,
+            frequencyHz = 1.0 / (pulseWidth * 2.0),
+            periodSec = pulseWidth * 2.0,
+            highTimeSec = pulseWidth,
+            lowTimeSec = pulseWidth,
+            dutyCyclePercent = 50.0,
+            samples = generateMonostableSamples(),
+        )
+    }
+
+    private fun isPositive(value: Double): Boolean = value.isFinite() && value > 0.0
+
+    private fun generateAstableSamples(dutyFraction: Double): List<WaveformSample> {
+        val totalSamples = 120
+        val cycles = 2.0
+        val safeDuty = dutyFraction.coerceIn(0.51, 0.99)
+        return List(totalSamples) { i ->
+            val tNorm = i.toFloat() / (totalSamples - 1)
+            val cyclePhase = (tNorm * cycles) % 1.0
+            val isHigh = cyclePhase < safeDuty
+            val capV =
+                if (isHigh) {
+                    val u = cyclePhase / safeDuty
+                    (1.0 - (2.0 / 3.0) * exp(-ln2 * u)).toFloat()
+                } else {
+                    val u = (cyclePhase - safeDuty) / (1.0 - safeDuty)
+                    ((2.0 / 3.0) * exp(-ln2 * u)).toFloat()
+                }
+            WaveformSample(
+                timeNormalized = tNorm,
+                outputLevel = if (isHigh) 1.0f else 0.0f,
+                capVoltageNormalized = capV.coerceIn(0.0f, 1.0f),
+            )
+        }
+    }
+
+    private fun generateMonostableSamples(): List<WaveformSample> {
+        val totalSamples = 120
+        return List(totalSamples) { i ->
+            val tNorm = i.toFloat() / (totalSamples - 1)
+            val isHigh = tNorm in 0.15f..0.65f
+            val capV =
+                when {
+                    tNorm < 0.15f -> 0.0f
+                    tNorm <= 0.65f -> (1.0 - exp(-1.1 * ((tNorm - 0.15f) / 0.50f))).toFloat()
+                    else -> 0.0f
+                }
+            WaveformSample(
+                timeNormalized = tNorm,
+                outputLevel = if (isHigh) 1.0f else 0.0f,
+                capVoltageNormalized = capV.coerceIn(0.0f, 1.0f),
+            )
+        }
+    }
+}

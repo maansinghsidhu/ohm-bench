@@ -1,1 +1,1 @@
-OhmBench
+OhmBench: Resistor & SMD Lab

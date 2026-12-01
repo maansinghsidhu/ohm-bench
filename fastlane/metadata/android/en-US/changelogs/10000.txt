@@ -1,1 +1,7 @@
-Initial release of OhmBench.
+Initial v1.0.0 release of OhmBench:
+- Resistor color code & SMD decoders
+- Ohm's law, voltage divider & LED calculators
+- Advanced 555 timer & PCB trace width tools
+- BOM manager & saved calculations archive
+- Glance widgets and Quick Settings tiles
+- 100% offline and ad-free

@@ -1,8 +1,24 @@
-OhmBench is an open-source, offline-first Android app built for speed, clarity, and privacy.
+OhmBench (`io.appfactory.ohmbench`) is your ultimate offline electronics workbench, engineered specifically for electrical engineers, makers, hobbyists, and students. Whether you are debugging a PCB in the lab, designing an analog circuit, or calculating precise resistor values on the go, OhmBench delivers instant, accurate calculations with zero internet required and zero advertisements.
 
-Features:
-- Works 100% offline with zero account required
-- Zero ads, zero analytics, zero tracking
-- Modern Material 3 design with dark mode
+### 🛠️ Free Core Features
+- **Resistor Color Code Decoder**: Instantly decode 4-band, 5-band, and 6-band resistors. Calculate exact resistance values, tolerances, and temperature coefficients.
+- **SMD Resistor Decoder**: Decode EIA-24, EIA-96, and 3/4-digit surface mount device codes effortlessly.
+- **Ohm's Law Calculator**: Compute Voltage ($V$), Current ($I$), Resistance ($R$), and Power ($P$) by entering any two known variables.
+- **Voltage Divider Calculator**: Quickly determine output voltages and resistor divider ratios.
+- **LED Resistor Calculator**: Prevent blown LEDs by calculating exact current-limiting series resistor values.
 
-Open source under an OSI-approved license.
+### ⚡ Pro Advanced Workbench Tools
+- **555 Timer Calculator**: Design astable and monostable multivibrator circuits with real-time frequency, period, and duty-cycle calculations.
+- **PCB Trace Width Calculator**: Estimate required trace widths for safe temperature rises following IPC-2221 standards.
+- **BOM Manager**: Build, organize, and export Bill of Materials item lists with reference designators and component packages.
+- **Saved Calculations Archive**: Save and review frequent calculations anytime.
+
+### 🚀 Native Android Superpowers
+- **Glance Widget**: Place a quick resistor decoder or Ohm's law calculator directly on your home screen.
+- **Quick Settings Tile**: Access workbench tools instantly from your notification shade.
+- **App Shortcuts**: Long-press the launcher icon to jump straight into your favorite calculators.
+
+### 🔒 Privacy & Open Source Guarantee
+- **100% Offline First**: Works entirely offline without requiring network permissions in the FOSS flavor.
+- **Zero Ads & Trackers**: Clean Material 3 interface with absolutely no intrusive ads or telemetry.
+- **Open Source**: Built transparently under the Apache 2.0 license.

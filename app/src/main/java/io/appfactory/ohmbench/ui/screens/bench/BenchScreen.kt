@@ -1,0 +1,256 @@
+package io.appfactory.ohmbench.ui.screens.bench
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.PictureAsPdf
+import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.platform.AppTier
+import io.appfactory.ohmbench.ui.components.ProBadgeChip
+import io.appfactory.ohmbench.ui.components.ProUpgradeGateCard
+import io.appfactory.ohmbench.ui.components.SilkscreenCard
+import io.appfactory.ohmbench.ui.theme.MonoCaptionStyle
+import io.appfactory.ohmbench.ui.theme.MonoMetricStyle
+
+@Composable
+fun BenchScreen(uiState: BenchUiState, viewModel: BenchViewModel, modifier: Modifier = Modifier) {
+    val isPro = uiState.tier == AppTier.PRO
+    Column(
+        modifier =
+        modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        BenchSettingsCard(
+            uiState = uiState,
+            onToggleProPreview = viewModel::setProPreview,
+            onSelectTheme = viewModel::setThemeMode,
+            onToggleDynamicColor = viewModel::setDynamicColor,
+            onToggleSignIn = viewModel::toggleSignIn,
+        )
+
+        if (isPro) {
+            BomNotebookProCard(uiState = uiState, viewModel = viewModel)
+        } else {
+            ProUpgradeGateCard(
+                featureTitle = "Project BOM Notebook & CSV/PDF Export",
+                description =
+                "Track project component lists (RefDes, value, package, qty) and export CSV or " +
+                    "printable Schematic Spec PDFs offline.",
+                onEnableProPreview = { viewModel.setProPreview(true) },
+            )
+        }
+
+        SavedCalculationsCard(uiState = uiState, onDelete = viewModel::deleteCalculation)
+        Spacer(modifier = Modifier.height(12.dp))
+    }
+}
+
+@Composable
+private fun BomNotebookProCard(uiState: BenchUiState, viewModel: BenchViewModel) {
+    val context = LocalContext.current
+    val draft = uiState.bomDraft
+
+    SilkscreenCard(modifier = Modifier.testTag("pro_bom_card")) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                ProBadgeChip(isProUnlocked = true)
+                Text("Project BOM Notebook", style = MaterialTheme.typography.titleMedium)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = draft.projectName,
+                    onValueChange = { viewModel.updateBomDraft(draft.copy(projectName = it)) },
+                    label = { Text("Project", maxLines = 1) },
+                    singleLine = true,
+                    modifier = Modifier.weight(1.4f),
+                )
+                OutlinedTextField(
+                    value = draft.refDes,
+                    onValueChange = { viewModel.updateBomDraft(draft.copy(refDes = it)) },
+                    label = { Text("RefDes", maxLines = 1) },
+                    singleLine = true,
+                    modifier = Modifier.weight(0.8f),
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = draft.value,
+                    onValueChange = { viewModel.updateBomDraft(draft.copy(value = it)) },
+                    label = { Text("Value", maxLines = 1) },
+                    singleLine = true,
+                    modifier = Modifier.weight(1.2f),
+                )
+                OutlinedTextField(
+                    value = draft.packageType,
+                    onValueChange = { viewModel.updateBomDraft(draft.copy(packageType = it)) },
+                    label = { Text("Pkg", maxLines = 1) },
+                    singleLine = true,
+                    modifier = Modifier.weight(0.8f),
+                )
+                OutlinedTextField(
+                    value = draft.quantity,
+                    onValueChange = { viewModel.updateBomDraft(draft.copy(quantity = it)) },
+                    label = { Text("Qty", maxLines = 1) },
+                    singleLine = true,
+                    modifier = Modifier.weight(0.6f),
+                )
+            }
+            BomActionButtonsRow(
+                onAdd = viewModel::addBomItem,
+                onExportCsv = { viewModel.exportCsv(context) },
+                onExportPdf = { viewModel.exportPdf(context) },
+            )
+            uiState.exportMessage?.let { msg ->
+                Text(msg, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
+            }
+            BomItemsListSection(items = uiState.bomItems, onDelete = viewModel::deleteBomItem)
+        }
+    }
+}
+
+@Composable
+private fun BomActionButtonsRow(onAdd: () -> Unit, onExportCsv: () -> Unit, onExportPdf: () -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = onAdd, modifier = Modifier.testTag("bom_add_button")) {
+            Icon(Icons.Outlined.Add, contentDescription = null)
+            Text("Add Part", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
+        }
+        OutlinedButton(onClick = onExportCsv, modifier = Modifier.testTag("bom_export_csv_button")) {
+            Icon(Icons.Outlined.Description, contentDescription = null)
+            Text("CSV", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
+        }
+        OutlinedButton(onClick = onExportPdf, modifier = Modifier.testTag("bom_export_pdf_button")) {
+            Icon(Icons.Outlined.PictureAsPdf, contentDescription = null)
+            Text("PDF", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
+        }
+    }
+}
+
+@Composable
+private fun BomItemsListSection(
+    items: List<io.appfactory.ohmbench.data.local.db.BomItemEntity>,
+    onDelete: (Long) -> Unit,
+) {
+    if (items.isEmpty()) {
+        Text(
+            text = "No BOM parts yet. Tap Add Part to log components for CSV/PDF export.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        return
+    }
+    HorizontalDivider()
+    items.forEach { item ->
+        val summaryLine =
+            "${item.referenceDesignator} • ${item.componentValue} (${item.packageType}) ×${item.quantity}"
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = summaryLine,
+                    style = MonoMetricStyle,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = item.projectName,
+                    style = MonoCaptionStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                )
+            }
+            IconButton(onClick = { onDelete(item.id) }) {
+                Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete BOM item")
+            }
+        }
+    }
+}
+
+@Composable
+private fun SavedCalculationsCard(uiState: BenchUiState, onDelete: (Long) -> Unit) {
+    SilkscreenCard(modifier = Modifier.testTag("saved_calculations_card")) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = "Saved Bench Calculations (${uiState.calculations.size})",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            if (uiState.calculations.isEmpty()) {
+                Text(
+                    text =
+                    "Bookmark any Resistor, SMD, Ohm's Law, LED, or 555 calculation to build your offline " +
+                        "bench log.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                uiState.calculations.forEach { calc ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "[${calc.category}] ${calc.title}",
+                                style = MonoMetricStyle,
+                                color = MaterialTheme.colorScheme.secondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                text = calc.summary,
+                                style = MonoCaptionStyle,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        IconButton(onClick = { onDelete(calc.id) }) {
+                            Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete calculation")
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
