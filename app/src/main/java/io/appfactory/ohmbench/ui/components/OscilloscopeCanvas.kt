@@ -131,11 +131,19 @@ fun BodePlotCanvas(points: List<BodePoint>, modifier: Modifier = Modifier) {
         )
 
         val curve = Path()
+        var started = false
         points.forEachIndexed { idx, pt ->
+            val rawDb = pt.gainDb.toFloat()
+            if (!rawDb.isFinite()) return@forEachIndexed
             val x = padX + (idx.toFloat() / (points.size - 1)) * plotW
-            val clamped = pt.gainDb.toFloat().coerceIn(minDb, maxDb)
+            val clamped = rawDb.coerceIn(minDb, maxDb)
             val y = padY + ((maxDb - clamped) / (maxDb - minDb)) * plotH
-            if (idx == 0) curve.moveTo(x, y) else curve.lineTo(x, y)
+            if (!started) {
+                curve.moveTo(x, y)
+                started = true
+            } else {
+                curve.lineTo(x, y)
+            }
         }
         drawPath(
             path = curve,

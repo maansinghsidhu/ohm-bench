@@ -15,7 +15,9 @@ import io.appfactory.ohmbench.ui.AppRoot
 import io.appfactory.ohmbench.ui.theme.OhmBenchTheme
 
 class MainActivity : ComponentActivity() {
-    private val container: AppContainer by lazy { AppContainer(applicationContext) }
+    private val container: AppContainer by lazy {
+        (application as? OhmBenchApplication)?.container ?: AppContainer(applicationContext)
+    }
     private val activeRoute = mutableStateOf(ROUTE_RESISTOR)
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -111,7 +111,9 @@ object EngineeringFormat {
                         'r', 'R' -> cleaned.dropLast(1) to 1.0
                         else -> cleaned to 1.0
                     }
-                numPart.toDoubleOrNull()?.takeIf { it >= 0.0 && it.isFinite() }?.times(multiplier)
+                numPart.toDoubleOrNull()
+                    ?.times(multiplier)
+                    ?.takeIf { it >= 0.0 && it.isFinite() }
             }
         return parsed
     }

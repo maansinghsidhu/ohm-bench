@@ -1,5 +1,7 @@
 package io.appfactory.ohmbench.ui.screens.bench
 
+import android.app.Activity
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,6 +42,7 @@ import io.appfactory.ohmbench.ui.theme.MonoMetricStyle
 @Composable
 fun BenchScreen(uiState: BenchUiState, viewModel: BenchViewModel, modifier: Modifier = Modifier) {
     val isPro = uiState.tier == AppTier.PRO
+    val activity = LocalContext.current as? Activity
     Column(
         modifier =
         modifier
@@ -53,7 +56,7 @@ fun BenchScreen(uiState: BenchUiState, viewModel: BenchViewModel, modifier: Modi
             onToggleProPreview = viewModel::setProPreview,
             onSelectTheme = viewModel::setThemeMode,
             onToggleDynamicColor = viewModel::setDynamicColor,
-            onToggleSignIn = viewModel::toggleSignIn,
+            onToggleSignIn = { viewModel.toggleSignIn(activity) },
         )
 
         if (isPro) {
@@ -144,18 +147,21 @@ private fun BomNotebookProCard(uiState: BenchUiState, viewModel: BenchViewModel)
 
 @Composable
 private fun BomActionButtonsRow(onAdd: () -> Unit, onExportCsv: () -> Unit, onExportPdf: () -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         Button(onClick = onAdd, modifier = Modifier.testTag("bom_add_button")) {
             Icon(Icons.Outlined.Add, contentDescription = null)
-            Text("Add Part", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
+            Text("Add Part", modifier = Modifier.padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(onClick = onExportCsv, modifier = Modifier.testTag("bom_export_csv_button")) {
             Icon(Icons.Outlined.Description, contentDescription = null)
-            Text("CSV", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
+            Text("CSV", modifier = Modifier.padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(onClick = onExportPdf, modifier = Modifier.testTag("bom_export_pdf_button")) {
             Icon(Icons.Outlined.PictureAsPdf, contentDescription = null)
-            Text("PDF", modifier = Modifier.padding(start = 4.dp), maxLines = 1)
+            Text("PDF", modifier = Modifier.padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

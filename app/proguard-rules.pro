@@ -23,10 +23,29 @@
     static <1>$Companion Companion;
 }
 
-# Room & domain models
--keep class * extends androidx.room.RoomDatabase
+# Room Database, Entities & DAOs
+-keep class * extends androidx.room.RoomDatabase { *; }
 -keep @androidx.room.Entity class * { *; }
 -keep @androidx.room.Dao class * { *; }
+-keep class io.appfactory.ohmbench.data.local.db.** { *; }
+
+# Jetpack Glance AppWidget & Quick Settings TileService
+-keep class io.appfactory.ohmbench.platform.OhmBenchWidget { *; }
+-keep class io.appfactory.ohmbench.platform.OhmBenchWidgetReceiver { *; }
+-keep class io.appfactory.ohmbench.platform.ResistorDecoderTileService { *; }
+-keep class * extends androidx.glance.appwidget.GlanceAppWidget { *; }
+-keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver { *; }
+
+# Domain enums and models referenced by reflection / valueOf
+-keep enum io.appfactory.ohmbench.domain.model.** { *; }
+-keep enum io.appfactory.ohmbench.platform.** { *; }
+-keep enum io.appfactory.ohmbench.data.local.** { *; }
+
+# Firebase AI Logic & Credential Manager (Play flavor only; harmless no-op in FOSS)
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**
+-dontwarn androidx.credentials.**
+-dontwarn io.ktor.**
 
 # Coroutines
 -dontwarn kotlinx.coroutines.debug.**

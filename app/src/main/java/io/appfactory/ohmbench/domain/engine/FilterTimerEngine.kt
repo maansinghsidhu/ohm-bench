@@ -48,14 +48,16 @@ object FilterTimerEngine {
                         null
                     }
             }
-        return solved?.let { (cutoffHz, tau) ->
-            FilterResult(
-                topology = topology,
-                cutoffHz = cutoffHz,
-                timeConstantSec = tau,
-                bodePoints = generateBodePoints(topology, cutoffHz),
-            )
-        }
+        return solved
+            ?.takeIf { (cutoffHz, tau) -> cutoffHz.isFinite() && cutoffHz > 0.0 && tau.isFinite() && tau > 0.0 }
+            ?.let { (cutoffHz, tau) ->
+                FilterResult(
+                    topology = topology,
+                    cutoffHz = cutoffHz,
+                    timeConstantSec = tau,
+                    bodePoints = generateBodePoints(topology, cutoffHz),
+                )
+            }
     }
 
     private fun generateBodePoints(topology: FilterTopology, cutoffHz: Double): List<BodePoint> {
@@ -99,33 +101,46 @@ object FilterTimerEngine {
         }
     }
 
-    private fun buildAstableResult(r1Ohms: Double, r2Ohms: Double, capacitanceFarads: Double): Timer555Result {
+    private fun buildAstableResult(r1Ohms: Double, r2Ohms: Double, capacitanceFarads: Double): Timer555Result? {
         val tHigh = ln2 * (r1Ohms + r2Ohms) * capacitanceFarads
         val tLow = ln2 * r2Ohms * capacitanceFarads
         val period = tHigh + tLow
+        val freq = 1.0 / period
         val duty = (tHigh / period) * 100.0
-        return Timer555Result(
-            mode = Timer555Mode.ASTABLE,
-            frequencyHz = 1.0 / period,
-            periodSec = period,
-            highTimeSec = tHigh,
-            lowTimeSec = tLow,
-            dutyCyclePercent = duty,
-            samples = generateAstableSamples(duty / 100.0),
-        )
+        val finite = period.isFinite() && period > 0.0 && freq.isFinite() && duty.isFinite()
+        return if (!finite) {
+            null
+        } else {
+            Timer555Result(
+                mode = Timer555Mode.ASTABLE,
+                frequencyHz = freq,
+                periodSec = period,
+                highTimeSec = tHigh,
+                lowTimeSec = tLow,
+                dutyCyclePercent = duty,
+                samples = generateAstableSamples(duty / 100.0),
+            )
+        }
     }
 
-    private fun buildMonostableResult(r1Ohms: Double, capacitanceFarads: Double): Timer555Result {
+    private fun buildMonostableResult(r1Ohms: Double, capacitanceFarads: Double): Timer555Result? {
         val pulseWidth = 1.1 * r1Ohms * capacitanceFarads
-        return Timer555Result(
-            mode = Timer555Mode.MONOSTABLE,
-            frequencyHz = 1.0 / (pulseWidth * 2.0),
-            periodSec = pulseWidth * 2.0,
-            highTimeSec = pulseWidth,
-            lowTimeSec = pulseWidth,
-            dutyCyclePercent = 50.0,
-            samples = generateMonostableSamples(),
-        )
+        val period = pulseWidth * 2.0
+        val freq = 1.0 / period
+        val finite = pulseWidth.isFinite() && pulseWidth > 0.0 && freq.isFinite()
+        return if (!finite) {
+            null
+        } else {
+            Timer555Result(
+                mode = Timer555Mode.MONOSTABLE,
+                frequencyHz = freq,
+                periodSec = period,
+                highTimeSec = pulseWidth,
+                lowTimeSec = pulseWidth,
+                dutyCyclePercent = 50.0,
+                samples = generateMonostableSamples(),
+            )
+        }
     }
 
     private fun isPositive(value: Double): Boolean = value.isFinite() && value > 0.0
