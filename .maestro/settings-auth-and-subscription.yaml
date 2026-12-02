@@ -1,0 +1,60 @@
+appId: io.appfactory.ohmbench
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    text: "OhmBench"
+- assertVisible:
+    text: "10 kΩ ±5%"
+- tapOn:
+    id: "top_bar_settings_button"
+- assertVisible:
+    id: "settings_screen"
+- assertVisible:
+    id: "settings_account_card"
+- assertVisible:
+    text: "100% Offline FOSS Edition"
+- takeScreenshot: "08-settings-hub"
+- scrollUntilVisible:
+    element:
+      id: "settings_open_subscription_button"
+    direction: DOWN
+- tapOn:
+    id: "settings_open_subscription_button"
+- assertVisible:
+    id: "subscription_screen"
+- scrollUntilVisible:
+    element:
+      id: "plan_card_yearly"
+    direction: DOWN
+- tapOn:
+    id: "plan_card_yearly"
+- scrollUntilVisible:
+    element:
+      id: "subscription_upgrade_button"
+    direction: DOWN
+- takeScreenshot: "09-subscription-plans"
+- tapOn:
+    id: "subscription_upgrade_button"
+- scrollUntilVisible:
+    element:
+      text: "OhmBench Pro Active"
+    direction: UP
+- assertVisible:
+    text: "OhmBench Pro Active"
+- tapOn:
+    id: "subscription_back_button"
+- assertVisible:
+    id: "settings_screen"
+- scrollUntilVisible:
+    element:
+      id: "settings_privacy_button"
+    direction: DOWN
+- tapOn:
+    id: "settings_privacy_button"
+- assertVisible:
+    text: "Privacy Policy"
+- tapOn:
+    id: "legal_dialog_close_button"
+- assertVisible:
+    id: "settings_screen"

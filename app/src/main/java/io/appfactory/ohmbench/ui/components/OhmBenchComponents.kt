@@ -18,6 +18,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -118,6 +119,7 @@ fun ProUpgradeGateCard(
     description: String,
     onEnableProPreview: () -> Unit,
     modifier: Modifier = Modifier,
+    onViewPlans: (() -> Unit)? = null,
 ) {
     SilkscreenCard(modifier = modifier.testTag("pro_gate_card")) {
         Column(
@@ -141,15 +143,32 @@ fun ProUpgradeGateCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Button(
-                onClick = onEnableProPreview,
-                modifier = Modifier.testTag("pro_gate_unlock_button"),
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(
-                    text = "Unlock Pro Preview (Free Toggle)",
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                Button(
+                    onClick = onEnableProPreview,
+                    modifier = Modifier.testTag("pro_gate_unlock_button"),
+                ) {
+                    Text(
+                        text = "Try OhmBench Pro",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (onViewPlans != null) {
+                    OutlinedButton(
+                        onClick = onViewPlans,
+                        modifier = Modifier.testTag("pro_gate_view_plans_button"),
+                    ) {
+                        Text(
+                            text = "Compare Plans",
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
             }
         }
     }

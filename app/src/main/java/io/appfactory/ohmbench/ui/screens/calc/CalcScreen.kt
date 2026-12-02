@@ -41,6 +41,7 @@ fun CalcScreen(
     onEnableProPreview: () -> Unit,
     viewModel: CalcViewModel,
     modifier: Modifier = Modifier,
+    onViewPlans: (() -> Unit)? = null,
 ) {
     Column(
         modifier =
@@ -70,6 +71,7 @@ fun CalcScreen(
                         "Finds exact 2-resistor E12/E24/E96 combinations ranked by lowest % error and " +
                             "quiescent current.",
                         onEnableProPreview = onEnableProPreview,
+                        onViewPlans = onViewPlans,
                     )
                 }
             CalcTool.PCB_BATTERY ->
@@ -82,6 +84,7 @@ fun CalcScreen(
                         "Computes external/internal PCB copper trace widths, via current capacity, " +
                             "and duty-cycled battery runtime.",
                         onEnableProPreview = onEnableProPreview,
+                        onViewPlans = onViewPlans,
                     )
                 }
         }
@@ -255,6 +258,10 @@ private fun SeriesParallelSection(uiState: CalcUiState, viewModel: CalcViewModel
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     MetricPill("Series Equivalent", fmt(res.seriesValue), Modifier.weight(1f))
                     MetricPill("Parallel Equivalent", fmt(res.parallelValue), Modifier.weight(1f))
+                }
+                Button(onClick = viewModel::saveActiveCalculation, modifier = Modifier.testTag("sp_save_button")) {
+                    Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
+                    Text("Save to Bench", modifier = Modifier.padding(start = 6.dp))
                 }
             }
         }

@@ -115,6 +115,18 @@ class LabViewModel(
         }
     }
 
+    fun saveFilterToBench() {
+        val res = _uiState.value.filterResult ?: return
+        viewModelScope.launch {
+            benchRepository.saveCalculation(
+                category = "Filter",
+                title = "${res.topology.label}: fc=${EngineeringFormat.formatFrequency(res.cutoffHz)}",
+                summary = "Tau=${EngineeringFormat.formatTime(res.timeConstantSec)}",
+            )
+            _uiState.update { it.copy(savedBanner = "Saved filter Bode result to Bench") }
+        }
+    }
+
     fun updateAdvisorInputs(
         topic: AdvisorTopic,
         targetValue: String,

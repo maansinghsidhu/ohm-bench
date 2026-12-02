@@ -211,7 +211,29 @@ class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() 
                                 "R2=${EngineeringFormat.formatResistance(it.r2Ohms)}",
                         )
                     }
-                else -> null
+                CalcTool.SERIES_PARALLEL ->
+                    state.spResult?.let {
+                        val fmt: (Double) -> String =
+                            if (it.isCapacitorMode) {
+                                { v -> EngineeringFormat.formatCapacitance(v * 1e-6) }
+                            } else {
+                                { v -> EngineeringFormat.formatResistance(v) }
+                            }
+                        Triple(
+                            if (it.isCapacitorMode) "Capacitors" else "Resistors",
+                            "S=${fmt(it.seriesValue)} | P=${fmt(it.parallelValue)}",
+                            "Values: ${state.spValuesInput}",
+                        )
+                    }
+                CalcTool.PCB_BATTERY ->
+                    state.pcbResult?.let { pcb ->
+                        Triple(
+                            "PCB Trace",
+                            "${state.pcbCurrentInput}A -> ${EngineeringFormat.trimNumber(pcb.externalWidthMil)} mil",
+                            "Internal ${EngineeringFormat.trimNumber(pcb.internalWidthMil)} mil • " +
+                                "Via ${EngineeringFormat.trimNumber(pcb.viaCurrentCapacityA)} A",
+                        )
+                    }
             } ?: return
 
         viewModelScope.launch {
@@ -221,6 +243,22 @@ class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() 
                 summary = entry.third,
             )
             _uiState.update { it.copy(savedBanner = "Saved ${entry.first} calculation to Bench") }
+        }
+    }
+
+    fun saveBatteryRuntimeToBench() {
+        val res = _uiState.value.battResult ?: return
+        val hours = "${EngineeringFormat.trimNumber(res.estimatedHours)} h"
+        val days = "${EngineeringFormat.trimNumber(res.estimatedDays)} d"
+        viewModelScope.launch {
+            benchRepository.saveCalculation(
+                category = "Battery",
+                title = "${_uiState.value.battCapInput} mAh -> $hours ($days)",
+                summary =
+                "Active ${_uiState.value.battActiveMaInput} mA • Sleep ${_uiState.value.battSleepMaInput} mA • " +
+                    "${_uiState.value.battDutyInput}% duty",
+            )
+            _uiState.update { it.copy(savedBanner = "Saved Battery runtime to Bench") }
         }
     }
 }

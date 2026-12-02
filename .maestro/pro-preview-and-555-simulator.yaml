@@ -27,7 +27,23 @@ appId: io.appfactory.ohmbench
 - tapOn:
     id: "nav_bench"
 - assertVisible:
-    id: "pro_preview_switch"
+    id: "bench_settings_card"
 - assertVisible:
     id: "pro_bom_card"
 - takeScreenshot: "07-bench-pro-bom-and-settings"
+- tapOn:
+    id: "top_bar_settings_button"
+- assertVisible:
+    id: "settings_screen"
+- scrollUntilVisible:
+    element:
+      id: "settings_developer_toggle"
+    direction: DOWN
+- tapOn:
+    id: "settings_developer_toggle"
+- scrollUntilVisible:
+    element:
+      id: "pro_preview_switch"
+    direction: DOWN
+- assertVisible:
+    id: "pro_preview_switch"

@@ -192,6 +192,10 @@ private fun PcbTraceCard(uiState: CalcUiState, viewModel: CalcViewModel) {
                     "${EngineeringFormat.trimNumber(res.viaCurrentCapacityA)} A",
                     Modifier.fillMaxWidth(),
                 )
+                Button(onClick = viewModel::saveActiveCalculation, modifier = Modifier.testTag("pcb_save_button")) {
+                    Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
+                    Text("Save PCB Spec", modifier = Modifier.padding(start = 6.dp))
+                }
             }
         }
     }
@@ -271,6 +275,13 @@ private fun BatteryRuntimeCard(uiState: CalcUiState, viewModel: CalcViewModel) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     MetricPill("Runtime (Hours)", hours, Modifier.weight(1f))
                     MetricPill("Runtime (Days)", days, Modifier.weight(1f))
+                }
+                Button(
+                    onClick = viewModel::saveBatteryRuntimeToBench,
+                    modifier = Modifier.testTag("battery_save_button"),
+                ) {
+                    Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
+                    Text("Save Battery Spec", modifier = Modifier.padding(start = 6.dp))
                 }
             }
         }

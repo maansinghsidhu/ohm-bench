@@ -33,6 +33,13 @@ object BomExporter {
         return file
     }
 
+    fun writeJsonBackupFile(context: Context, snapshot: OhmBenchBackupSnapshot): File {
+        val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+        val file = File(dir, "ohmbench-backup.json")
+        file.writeText(BackupCodec.encode(snapshot))
+        return file
+    }
+
     fun writeSchematicSpecPdf(
         context: Context,
         items: List<BomItemEntity>,

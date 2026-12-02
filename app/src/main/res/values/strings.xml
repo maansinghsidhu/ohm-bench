@@ -9,4 +9,8 @@
     <string name="shortcut_smd_long">Decode SMD &amp; EIA-96 Resistor</string>
     <string name="shortcut_led_short">LED Resistor</string>
     <string name="shortcut_led_long">LED Current-Limiting Calculator</string>
+    <string name="play_subscriptions_url">https://play.google.com/store/account/subscriptions</string>
+    <string name="play_store_url">https://play.google.com/store/apps/details?id=io.appfactory.ohmbench</string>
+    <string name="github_repo_url">https://github.com/maansinghsidhu/ohm-bench</string>
+    <string name="support_email">support@appfactory.io</string>
 </resources>

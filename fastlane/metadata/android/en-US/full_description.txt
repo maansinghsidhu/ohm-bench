@@ -10,7 +10,7 @@ OhmBench (`io.appfactory.ohmbench`) is your ultimate offline electronics workben
 ### ⚡ Pro Advanced Workbench Tools
 - **555 Timer Calculator**: Design astable and monostable multivibrator circuits with real-time frequency, period, and duty-cycle calculations.
 - **PCB Trace Width Calculator**: Estimate required trace widths for safe temperature rises following IPC-2221 standards.
-- **BOM Manager**: Build, organize, and export Bill of Materials item lists with reference designators and component packages.
+- **BOM Manager & CSV/PDF Export**: Build, organize, and export Bill of Materials item lists with reference designators and component packages.
 - **Saved Calculations Archive**: Save and review frequent calculations anytime.
 
 ### 🚀 Native Android Superpowers
@@ -20,5 +20,6 @@ OhmBench (`io.appfactory.ohmbench`) is your ultimate offline electronics workben
 
 ### 🔒 Privacy & Open Source Guarantee
 - **100% Offline First**: Works entirely offline without requiring network permissions in the FOSS flavor.
-- **Zero Ads & Trackers**: Clean Material 3 interface with absolutely no intrusive ads or telemetry.
+- **Optional Cloud Backup & Sync**: Optional Google / Email Sign-In and cloud backup in the Play flavor.
+- **Zero Ads & Trackers**: Clean Material 3 interface with absolutely no intrusive ads or telemetry (None).
 - **Open Source**: Built transparently under the Apache 2.0 license.

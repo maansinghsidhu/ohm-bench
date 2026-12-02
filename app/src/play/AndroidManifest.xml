@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Only Play flavor uses optional Google OAuth / Firebase AI Logic -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Play flavor uses network strictly for optional user-initiated Auth, Cloud Backup & AI Advisor -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Zero ads in OhmBench: strip Advertising ID / AdServices permissions -->
+    <uses-permission
+        android:name="com.google.android.gms.permission.AD_ID"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_ADSERVICES_AD_ID"
+        tools:node="remove" />
+
+    <application>
+        <property
+            android:name="android.adservices.AD_SERVICES_CONFIG"
+            tools:node="remove" />
+        <uses-library
+            android:name="android.ext.adservices"
+            android:required="false"
+            tools:node="remove" />
+    </application>
 </manifest>

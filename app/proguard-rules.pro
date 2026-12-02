@@ -41,11 +41,14 @@
 -keep enum io.appfactory.ohmbench.platform.** { *; }
 -keep enum io.appfactory.ohmbench.data.local.** { *; }
 
-# Firebase AI Logic & Credential Manager (Play flavor only; harmless no-op in FOSS)
+# Firebase Auth, Firestore & AI Logic + Credential Manager (Play flavor only; harmless no-op in FOSS)
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
 -dontwarn androidx.credentials.**
 -dontwarn io.ktor.**
+-dontwarn io.grpc.**
+-keepattributes Signature,InnerClasses,EnclosingMethod
+-keepclassmembers class com.google.firebase.firestore.** { *; }
 
 # Coroutines
 -dontwarn kotlinx.coroutines.debug.**

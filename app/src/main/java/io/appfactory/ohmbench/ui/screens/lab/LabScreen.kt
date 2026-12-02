@@ -39,6 +39,7 @@ fun LabScreen(
     onEnableProPreview: () -> Unit,
     viewModel: LabViewModel,
     modifier: Modifier = Modifier,
+    onViewPlans: (() -> Unit)? = null,
 ) {
     Column(
         modifier =
@@ -77,6 +78,7 @@ fun LabScreen(
                         "Live astable/monostable waveform trace (output + capacitor curve) and " +
                             "RC/RL/LC Bode-plot magnitude visualizer.",
                         onEnableProPreview = onEnableProPreview,
+                        onViewPlans = onViewPlans,
                     )
                 }
             LabTab.AI_ADVISOR ->
@@ -93,6 +95,7 @@ fun LabScreen(
                         "Recommends E-series resistor substitutions, thermal power derating, and " +
                             "555/RC filter bench tuning (Gemini in Play, offline heuristic in FOSS).",
                         onEnableProPreview = onEnableProPreview,
+                        onViewPlans = onViewPlans,
                     )
                 }
         }
