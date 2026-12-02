@@ -33,12 +33,6 @@ import io.appfactory.ohmbench.platform.AuthProvider
 import io.appfactory.ohmbench.ui.screens.bench.DeleteAccountStep
 import io.appfactory.ohmbench.ui.screens.bench.DeleteAccountUiState
 
-enum class LegalDocumentType(val title: String) {
-    PRIVACY_POLICY("Privacy Policy"),
-    TERMS_OF_SERVICE("Terms of Service"),
-    OPEN_SOURCE_LICENSES("Open-Source Licenses"),
-}
-
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun LogoutConfirmDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
