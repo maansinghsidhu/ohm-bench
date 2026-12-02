@@ -339,8 +339,7 @@ private fun buildTermsBody(): String =
         "Optional subscriptions and Pro licenses are managed via Google Play. You can restore or cancel " +
         "active subscriptions anytime through your Google Play account."
 
-private fun buildLicensesBody(): String =
-    "OhmBench is open-source software licensed under Apache License 2.0.\n\n" +
-        "• Jetpack Compose, Material 3, Room, DataStore & Glance (Apache 2.0)\n" +
-        "• Kotlin & Kotlinx Serialization / Coroutines (Apache 2.0)\n" +
-        "• Space Grotesk, IBM Plex Sans & IBM Plex Mono fonts (SIL Open Font License 1.1)"
+private fun buildLicensesBody(): String = "OhmBench is open-source software licensed under Apache License 2.0.\n\n" +
+    "• Jetpack Compose, Material 3, Room, DataStore & Glance (Apache 2.0)\n" +
+    "• Kotlin & Kotlinx Serialization / Coroutines (Apache 2.0)\n" +
+    "• Space Grotesk, IBM Plex Sans & IBM Plex Mono fonts (SIL Open Font License 1.1)"

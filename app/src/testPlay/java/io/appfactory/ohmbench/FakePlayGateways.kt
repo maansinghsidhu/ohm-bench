@@ -71,7 +71,12 @@ internal class FakePlayAuthGateway(
         user = null
     }
 
-    data class EmailAuthCall(val displayName: String, val email: String, val password: String, val createAccount: Boolean)
+    data class EmailAuthCall(
+        val displayName: String,
+        val email: String,
+        val password: String,
+        val createAccount: Boolean,
+    )
 }
 
 internal class FakePlayFirestoreGateway(

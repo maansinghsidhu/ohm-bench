@@ -21,8 +21,7 @@ class PlatformAccountAuthRepository(@Suppress("UNUSED_PARAMETER") context: Conte
             providerLabel = "100% Offline FOSS",
         )
 
-    override suspend fun signInWithGoogle(activityContext: Context): Result<AccountState.SignedIn> =
-        offlineResult()
+    override suspend fun signInWithGoogle(activityContext: Context): Result<AccountState.SignedIn> = offlineResult()
 
     override suspend fun signInWithEmail(email: String, password: String): Result<AccountState.SignedIn> =
         offlineResult()
