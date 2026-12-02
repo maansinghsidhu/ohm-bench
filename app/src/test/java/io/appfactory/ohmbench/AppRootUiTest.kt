@@ -83,7 +83,7 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("subscription_screen").assertIsDisplayed()
 
         composeRule.onNodeWithTag("plan_card_lifetime").performScrollTo().performClick()
-        composeRule.onNodeWithTag("subscription_upgrade_button").performScrollTo().performClick()
+        composeRule.onNodeWithTag("subscription_upgrade_button").assertIsDisplayed().performClick()
 
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("OhmBench Pro Active").fetchSemanticsNodes().isNotEmpty()

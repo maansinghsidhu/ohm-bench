@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -95,6 +96,17 @@ fun SubscriptionScreen(
         modifier = modifier.fillMaxSize().testTag("subscription_screen"),
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = { SubscriptionTopBar(onBack = onBack) },
+        bottomBar = {
+            SubscriptionBottomActionBar(
+                isPro = isPro,
+                selectedPlan = selectedPlan,
+                onActivatePlan = onActivatePlan,
+                onRestorePurchases = onRestorePurchases,
+                onManagePlaySubscription = {
+                    ShareHelper.openExternalUrl(context, context.getString(R.string.play_subscriptions_url))
+                },
+            )
+        },
     ) { innerPadding ->
         Column(
             modifier =
@@ -111,16 +123,9 @@ fun SubscriptionScreen(
                 selectedPlan = selectedPlan,
                 onSelectPlan = { selectedPlan = it },
             )
-            SubscriptionActionsBlock(
-                isPro = isPro,
-                selectedPlan = selectedPlan,
-                onActivatePlan = onActivatePlan,
-                onRestorePurchases = onRestorePurchases,
-                onManagePlaySubscription = {
-                    ShareHelper.openExternalUrl(context, context.getString(R.string.play_subscriptions_url))
-                },
-                onOpenPrivacy = onOpenPrivacy,
+            LegalFooterLinksRow(
                 onOpenTerms = onOpenTerms,
+                onOpenPrivacy = onOpenPrivacy,
             )
             Spacer(modifier = Modifier.height(12.dp))
         }
@@ -332,55 +337,69 @@ private fun PricingOptionRow(option: BillingPlanOption, selected: Boolean, onCli
 }
 
 @Composable
-private fun SubscriptionActionsBlock(
+private fun SubscriptionBottomActionBar(
     isPro: Boolean,
     selectedPlan: BillingPlanOption,
     onActivatePlan: (String) -> Unit,
     onRestorePurchases: () -> Unit,
     onManagePlaySubscription: () -> Unit,
-    onOpenPrivacy: () -> Unit,
-    onOpenTerms: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(
-            onClick = { onActivatePlan(selectedPlan.title) },
-            modifier = Modifier.fillMaxWidth().testTag("subscription_upgrade_button"),
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        tonalElevation = 3.dp,
+    ) {
+        Column(
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(
-                text = if (isPro) "OhmBench Pro Unlocked" else "Continue with ${selectedPlan.title}",
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            OutlinedButton(
-                onClick = onRestorePurchases,
-                modifier = Modifier.weight(1f).testTag("subscription_restore_button"),
+            Button(
+                onClick = { onActivatePlan(selectedPlan.title) },
+                modifier = Modifier.fillMaxWidth().testTag("subscription_upgrade_button"),
             ) {
-                Text("Restore Purchases", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    text = if (isPro) "OhmBench Pro Unlocked" else "Continue with ${selectedPlan.title}",
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
-            if (!DistributionInfo.IS_FOSS) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedButton(
-                    onClick = onManagePlaySubscription,
-                    modifier = Modifier.weight(1f).testTag("subscription_manage_button"),
+                    onClick = onRestorePurchases,
+                    modifier = Modifier.weight(1f).testTag("subscription_restore_button"),
                 ) {
-                    Text("Manage in Play", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("Restore Purchases", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                if (!DistributionInfo.IS_FOSS) {
+                    OutlinedButton(
+                        onClick = onManagePlaySubscription,
+                        modifier = Modifier.weight(1f).testTag("subscription_manage_button"),
+                    ) {
+                        Text("Manage in Play", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
                 }
             }
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            TextButton(onClick = onOpenTerms, modifier = Modifier.testTag("subscription_terms_button")) {
-                Text("Terms of Service", maxLines = 1)
-            }
-            TextButton(onClick = onOpenPrivacy, modifier = Modifier.testTag("subscription_privacy_button")) {
-                Text("Privacy Policy", maxLines = 1)
-            }
+    }
+}
+
+@Composable
+private fun LegalFooterLinksRow(onOpenTerms: () -> Unit, onOpenPrivacy: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        TextButton(onClick = onOpenTerms, modifier = Modifier.testTag("subscription_terms_button")) {
+            Text("Terms of Service", maxLines = 1)
+        }
+        TextButton(onClick = onOpenPrivacy, modifier = Modifier.testTag("subscription_privacy_button")) {
+            Text("Privacy Policy", maxLines = 1)
         }
     }
 }
