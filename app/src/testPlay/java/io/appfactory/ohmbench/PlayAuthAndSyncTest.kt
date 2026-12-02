@@ -400,11 +400,14 @@ class PlayAuthAndSyncTest {
         gateway: FakePlayFirestoreGateway,
     ): PlatformCloudSyncRepository {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined).also { scopes += it }
+        val syncFile = File(tempDir, "sync_${System.nanoTime()}.preferences_pb")
+        val metadataStore = PreferenceDataStoreFactory.create(scope = scope) { syncFile }
         return PlatformCloudSyncRepository(
             context = context,
             benchRepository = benchRepo,
             userPrefsRepository = userPrefsRepo,
             gateway = gateway,
+            metadataStore = metadataStore,
             scope = scope,
             nowMs = { NOW_MS },
         )

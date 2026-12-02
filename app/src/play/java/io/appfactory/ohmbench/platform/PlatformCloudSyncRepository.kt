@@ -48,6 +48,7 @@ class PlatformCloudSyncRepository internal constructor(
     private val benchRepository: BenchRepository,
     private val userPrefsRepository: UserPrefsRepository,
     private val gateway: PlayFirestoreGateway,
+    private val metadataStore: DataStore<Preferences> = context.applicationContext.playCloudSyncStore,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
     private val nowMs: () -> Long = System::currentTimeMillis,
 ) : CloudSyncRepository,
@@ -63,13 +64,12 @@ class PlatformCloudSyncRepository internal constructor(
         gateway = LivePlayFirestoreGateway(context.applicationContext),
     )
 
-    private val appContext = context.applicationContext
     private val _syncState = MutableStateFlow(CloudSyncState())
     override val syncState: StateFlow<CloudSyncState> = _syncState.asStateFlow()
 
     init {
         scope.launch {
-            readCloudSyncMetadata(appContext)?.let { _syncState.value = it }
+            readCloudSyncMetadata(metadataStore)?.let { _syncState.value = it }
         }
     }
 
@@ -106,7 +106,7 @@ class PlatformCloudSyncRepository internal constructor(
     }
 
     override suspend fun clearLocalSyncMetadata() {
-        runCatching { appContext.playCloudSyncStore.edit { it.clear() } }
+        runCatching { metadataStore.edit { it.clear() } }
         _syncState.value = CloudSyncState()
     }
 
@@ -136,7 +136,7 @@ class PlatformCloudSyncRepository internal constructor(
         val prefs = userPrefsRepository.snapshot()
         gateway.writePreferences(uid, PREFS_DOC_ID, buildCloudPreferencesMap(prefs, currentMs))
 
-        saveCloudSyncMetadata(appContext, currentMs, totalItems)
+        saveCloudSyncMetadata(metadataStore, currentMs, totalItems)
         val msg =
             if (mergedCount > 0) {
                 "Synced $totalItems items ($mergedCount restored)"
@@ -166,7 +166,7 @@ class PlatformCloudSyncRepository internal constructor(
         val localSnapshot = benchRepository.snapshot()
         val totalItems = localSnapshot.calculations.size + localSnapshot.bomItems.size
         val currentMs = nowMs()
-        saveCloudSyncMetadata(appContext, currentMs, totalItems)
+        saveCloudSyncMetadata(metadataStore, currentMs, totalItems)
         val nextState =
             CloudSyncState(
                 status = CloudSyncStatus.SYNCED,
@@ -272,8 +272,8 @@ private fun encodeBoundedBackupJson(snapshot: OhmBenchBackupSnapshot): String {
     return encoded
 }
 
-private suspend fun readCloudSyncMetadata(context: Context): CloudSyncState? = try {
-    val prefs = context.playCloudSyncStore.data.first()
+private suspend fun readCloudSyncMetadata(metadataStore: DataStore<Preferences>): CloudSyncState? = try {
+    val prefs = metadataStore.data.first()
     val ts = prefs[LAST_SYNCED_MS_KEY]
     if (ts == null) {
         null
@@ -290,9 +290,9 @@ private suspend fun readCloudSyncMetadata(context: Context): CloudSyncState? = t
     null
 }
 
-private suspend fun saveCloudSyncMetadata(context: Context, timestampMs: Long, count: Int) {
+private suspend fun saveCloudSyncMetadata(metadataStore: DataStore<Preferences>, timestampMs: Long, count: Int) {
     runCatching {
-        context.playCloudSyncStore.edit { prefs ->
+        metadataStore.edit { prefs ->
             prefs[LAST_SYNCED_MS_KEY] = timestampMs
             prefs[SYNCED_COUNT_KEY] = count
         }
