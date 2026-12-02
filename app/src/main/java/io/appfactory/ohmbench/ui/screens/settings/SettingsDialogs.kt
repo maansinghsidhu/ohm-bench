@@ -194,11 +194,7 @@ private fun DeleteStepOneDialog(
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-private fun DeleteStepFinalDialog(
-    deleteState: DeleteAccountUiState,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-) {
+private fun DeleteStepFinalDialog(deleteState: DeleteAccountUiState, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = { if (!deleteState.isBusy) onDismiss() },
         modifier = Modifier.semantics { testTagsAsResourceId = true },
@@ -298,11 +294,7 @@ private fun DeleteReauthDialog(
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-fun LegalDocumentDialog(
-    docType: LegalDocumentType,
-    isFoss: Boolean,
-    onDismiss: () -> Unit,
-) {
+fun LegalDocumentDialog(docType: LegalDocumentType, isFoss: Boolean, onDismiss: () -> Unit) {
     val body =
         when (docType) {
             LegalDocumentType.PRIVACY_POLICY -> buildPrivacyBody(isFoss)

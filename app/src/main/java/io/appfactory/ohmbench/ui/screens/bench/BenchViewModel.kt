@@ -50,11 +50,7 @@ data class BomDraft(
     val quantity: String = "2",
 )
 
-data class AuthUiStatus(
-    val isBusy: Boolean = false,
-    val errorMessage: String? = null,
-    val infoMessage: String? = null,
-)
+data class AuthUiStatus(val isBusy: Boolean = false, val errorMessage: String? = null, val infoMessage: String? = null)
 
 data class DeleteAccountUiState(
     val step: DeleteAccountStep = DeleteAccountStep.NONE,

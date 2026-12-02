@@ -9,12 +9,7 @@ import io.appfactory.ohmbench.R
 import java.io.File
 
 internal object ShareHelper {
-    fun shareExportFile(
-        context: Context,
-        file: File,
-        mimeType: String,
-        chooserTitle: String,
-    ) {
+    fun shareExportFile(context: Context, file: File, mimeType: String, chooserTitle: String) {
         runCatching {
             val uri = FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.fileprovider", file)
             val intent =

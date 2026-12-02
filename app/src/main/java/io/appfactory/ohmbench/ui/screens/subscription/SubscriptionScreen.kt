@@ -232,10 +232,7 @@ private fun FeatureBulletRow(text: String, isProFeature: Boolean) {
 }
 
 @Composable
-private fun PricingOptionsCard(
-    selectedPlan: BillingPlanOption,
-    onSelectPlan: (BillingPlanOption) -> Unit,
-) {
+private fun PricingOptionsCard(selectedPlan: BillingPlanOption, onSelectPlan: (BillingPlanOption) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Choose Your Plan", style = MaterialTheme.typography.titleMedium)
         BillingPlanOption.entries.forEach { option ->
@@ -249,11 +246,7 @@ private fun PricingOptionsCard(
 }
 
 @Composable
-private fun PricingOptionRow(
-    option: BillingPlanOption,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
+private fun PricingOptionRow(option: BillingPlanOption, selected: Boolean, onClick: () -> Unit) {
     Surface(
         modifier =
         Modifier

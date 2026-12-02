@@ -323,11 +323,7 @@ private fun MainTabbedScaffold(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun OhmBenchTopBar(
-    isProUnlocked: Boolean,
-    onOpenSubscription: () -> Unit,
-    onOpenSettings: () -> Unit,
-) {
+private fun OhmBenchTopBar(isProUnlocked: Boolean, onOpenSubscription: () -> Unit, onOpenSettings: () -> Unit) {
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         title = {

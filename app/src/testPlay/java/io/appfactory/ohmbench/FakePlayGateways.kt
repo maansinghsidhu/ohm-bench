@@ -29,8 +29,7 @@ internal class FakePlayAuthGateway(
 
     override fun currentUser(): FirebaseUserSnapshot? = user
 
-    override suspend fun reloadCurrentUser(): FirebaseUserSnapshot? =
-        if (useReloadResult) reloadResult else user
+    override suspend fun reloadCurrentUser(): FirebaseUserSnapshot? = if (useReloadResult) reloadResult else user
 
     override suspend fun signInWithGoogle(activity: Activity): FirebaseUserSnapshot {
         lastGoogleActivity = activity
@@ -72,12 +71,7 @@ internal class FakePlayAuthGateway(
         user = null
     }
 
-    data class EmailAuthCall(
-        val displayName: String,
-        val email: String,
-        val password: String,
-        val createAccount: Boolean,
-    )
+    data class EmailAuthCall(val displayName: String, val email: String, val password: String, val createAccount: Boolean)
 }
 
 internal class FakePlayFirestoreGateway(

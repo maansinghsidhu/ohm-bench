@@ -27,11 +27,7 @@ import io.appfactory.ohmbench.ui.components.SilkscreenCard
 import io.appfactory.ohmbench.ui.theme.MonoCaptionStyle
 
 @Composable
-fun BenchSettingsCard(
-    uiState: BenchUiState,
-    onOpenSettings: () -> Unit,
-    onOpenSubscription: () -> Unit,
-) {
+fun BenchSettingsCard(uiState: BenchUiState, onOpenSettings: () -> Unit, onOpenSubscription: () -> Unit) {
     val isPro = uiState.tier == AppTier.PRO
     val accountSummary =
         when (val account = uiState.accountState) {

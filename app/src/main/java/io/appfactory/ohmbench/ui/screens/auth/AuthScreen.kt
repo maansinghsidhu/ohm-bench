@@ -545,11 +545,7 @@ private fun FossOfflinePrivacyCard() {
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-private fun PasswordResetDialog(
-    initialEmail: String,
-    onDismiss: () -> Unit,
-    onSend: (String) -> Unit,
-) {
+private fun PasswordResetDialog(initialEmail: String, onDismiss: () -> Unit, onSend: (String) -> Unit) {
     var resetEmail by rememberSaveable { mutableStateOf(initialEmail) }
     AlertDialog(
         onDismissRequest = onDismiss,

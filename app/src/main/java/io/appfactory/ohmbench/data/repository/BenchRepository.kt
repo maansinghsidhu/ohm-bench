@@ -9,10 +9,7 @@ import io.appfactory.ohmbench.data.local.db.SavedCalculationEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 
-class BenchRepository(
-    private val savedCalculationDao: SavedCalculationDao,
-    private val bomItemDao: BomItemDao,
-) {
+class BenchRepository(private val savedCalculationDao: SavedCalculationDao, private val bomItemDao: BomItemDao) {
     val calculations: Flow<List<SavedCalculationEntity>> = savedCalculationDao.observeAll()
     val bomItems: Flow<List<BomItemEntity>> = bomItemDao.observeAll()
 
