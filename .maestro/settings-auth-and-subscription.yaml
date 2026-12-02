@@ -36,12 +36,8 @@ appId: io.appfactory.ohmbench
 - takeScreenshot: "09-subscription-plans"
 - tapOn:
     id: "subscription_upgrade_button"
-- scrollUntilVisible:
-    element:
-      text: "OhmBench Pro Active"
-    direction: UP
 - assertVisible:
-    text: "OhmBench Pro Active"
+    text: "OhmBench Pro Unlocked"
 - tapOn:
     id: "subscription_back_button"
 - assertVisible:
