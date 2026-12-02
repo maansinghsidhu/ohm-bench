@@ -39,10 +39,12 @@ fun AxialResistorCanvas(
     selectedBandIndex: Int,
     onSelectBand: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    hapticsEnabled: Boolean = true,
 ) {
     val haptics = LocalHapticFeedback.current
     val currentBandCount by rememberUpdatedState(bandCount)
     val currentOnSelect by rememberUpdatedState(onSelectBand)
+    val currentHaptics by rememberUpdatedState(hapticsEnabled)
     val highlightColor = MaterialTheme.colorScheme.primary
     val borderColor = MaterialTheme.colorScheme.outline
 
@@ -60,7 +62,9 @@ fun AxialResistorCanvas(
                     val positions = bandPositions(currentBandCount, size.width.toFloat())
                     val nearest = positions.indices.minByOrNull { abs(positions[it] - tapOffset.x) }
                     if (nearest != null) {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (currentHaptics) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        }
                         currentOnSelect(nearest)
                     }
                 }

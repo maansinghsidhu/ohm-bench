@@ -1,10 +1,13 @@
 package io.appfactory.ohmbench
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import io.appfactory.ohmbench.ui.AppRoot
 import io.appfactory.ohmbench.ui.theme.OhmBenchTheme
 import org.junit.Rule
@@ -48,5 +51,74 @@ class AppRootUiTest {
 
         composeRule.onNodeWithTag("nav_bench").performClick()
         composeRule.onNodeWithTag("bench_settings_card").assertIsDisplayed()
+    }
+
+    @Test
+    fun appRoot_opensSettingsAndDisplaysAllCards() {
+        composeRule.setContent {
+            OhmBenchTheme {
+                AppRoot()
+            }
+        }
+
+        composeRule.onNodeWithTag("top_bar_settings_button").performClick()
+        composeRule.onNodeWithTag("settings_screen").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_account_card").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_subscription_card").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_preferences_card").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_data_privacy_card").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_about_card").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun settings_opensSubscriptionAndUnlocksLifetimePro() {
+        composeRule.setContent {
+            OhmBenchTheme {
+                AppRoot()
+            }
+        }
+
+        composeRule.onNodeWithTag("top_bar_settings_button").performClick()
+        composeRule.onNodeWithTag("settings_open_subscription_button").performScrollTo().performClick()
+        composeRule.onNodeWithTag("subscription_screen").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("plan_card_lifetime").performScrollTo().performClick()
+        composeRule.onNodeWithTag("subscription_upgrade_button").assertIsDisplayed().performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("OhmBench Pro Active").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("OhmBench Pro Active").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun settings_opensAndClosesPrivacyPolicyDialog() {
+        composeRule.setContent {
+            OhmBenchTheme {
+                AppRoot()
+            }
+        }
+
+        composeRule.onNodeWithTag("top_bar_settings_button").performClick()
+        composeRule.onNodeWithTag("settings_privacy_button").performScrollTo().performClick()
+
+        composeRule.onNodeWithTag("legal_dialog_close_button").assertIsDisplayed()
+        composeRule.onNodeWithTag("legal_dialog_title").assertIsDisplayed().assertTextEquals("Privacy Policy")
+        composeRule.onNodeWithTag("legal_dialog_close_button").performClick()
+        composeRule.onNodeWithTag("legal_dialog_close_button").assertDoesNotExist()
+    }
+
+    @Test
+    fun settings_expandsDeveloperToggleToRevealProPreviewSwitch() {
+        composeRule.setContent {
+            OhmBenchTheme {
+                AppRoot()
+            }
+        }
+
+        composeRule.onNodeWithTag("top_bar_settings_button").performClick()
+        composeRule.onNodeWithTag("pro_preview_switch").assertDoesNotExist()
+        composeRule.onNodeWithTag("settings_developer_toggle").performScrollTo().performClick()
+        composeRule.onNodeWithTag("pro_preview_switch").performScrollTo().assertIsDisplayed()
     }
 }

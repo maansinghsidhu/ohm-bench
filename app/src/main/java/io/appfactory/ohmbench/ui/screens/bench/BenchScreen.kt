@@ -1,6 +1,5 @@
 package io.appfactory.ohmbench.ui.screens.bench
 
-import android.app.Activity
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -40,9 +39,14 @@ import io.appfactory.ohmbench.ui.theme.MonoCaptionStyle
 import io.appfactory.ohmbench.ui.theme.MonoMetricStyle
 
 @Composable
-fun BenchScreen(uiState: BenchUiState, viewModel: BenchViewModel, modifier: Modifier = Modifier) {
+fun BenchScreen(
+    uiState: BenchUiState,
+    viewModel: BenchViewModel,
+    onOpenSettings: () -> Unit,
+    onOpenSubscription: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val isPro = uiState.tier == AppTier.PRO
-    val activity = LocalContext.current as? Activity
     Column(
         modifier =
         modifier
@@ -53,10 +57,8 @@ fun BenchScreen(uiState: BenchUiState, viewModel: BenchViewModel, modifier: Modi
     ) {
         BenchSettingsCard(
             uiState = uiState,
-            onToggleProPreview = viewModel::setProPreview,
-            onSelectTheme = viewModel::setThemeMode,
-            onToggleDynamicColor = viewModel::setDynamicColor,
-            onToggleSignIn = { viewModel.toggleSignIn(activity) },
+            onOpenSettings = onOpenSettings,
+            onOpenSubscription = onOpenSubscription,
         )
 
         if (isPro) {
@@ -68,6 +70,7 @@ fun BenchScreen(uiState: BenchUiState, viewModel: BenchViewModel, modifier: Modi
                 "Track project component lists (RefDes, value, package, qty) and export CSV or " +
                     "printable Schematic Spec PDFs offline.",
                 onEnableProPreview = { viewModel.setProPreview(true) },
+                onViewPlans = onOpenSubscription,
             )
         }
 

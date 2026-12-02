@@ -21,7 +21,7 @@
 ### Pro Features (Unlockable via Free/Pro Preview Switcher)
 - **Advanced 555 Timer Calculator**: Astable and monostable circuit design with component frequency/duty-cycle optimization.
 - **PCB Trace Width Calculator**: IPC-2221 compliant trace width calculator for internal and external layers.
-- **Bill of Materials (BOM) Manager**: Organize components, reference designators, and quantities with export capabilities.
+- **Bill of Materials (BOM) Manager**: Organize components, reference designators, and quantities with CSV/PDF export.
 - **Saved Calculations Archive**: Keep a persistent history of frequent workbench computations.
 
 ---
@@ -33,9 +33,10 @@ OhmBench is built with a strict offline-first privacy policy.
 | Feature | FOSS Flavor | Play Flavor |
 |---|---|---|
 | **Ads** | Zero Ads | Zero Ads |
-| **Trackers / Analytics** | None | Optional Crashlytics (Opt-in) |
+| **Trackers / Analytics** | None | None |
 | **Internet Permission** | Removed via Manifest | Optional Sync |
-| **Local Database** | Encrypted Room DB | Encrypted Room DB |
+| **Authentication & Backup** | Local Only | Optional Google / Email Sign-In & Cloud Backup |
+| **Local Database** | Standard Local Room DB | Standard Local Room DB |
 
 ---
 

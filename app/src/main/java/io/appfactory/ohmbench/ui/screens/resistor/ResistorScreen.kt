@@ -60,6 +60,7 @@ import io.appfactory.ohmbench.ui.theme.MonoReadoutStyle
 fun ResistorScreen(
     uiState: ResistorUiState,
     showOnboardingTip: Boolean,
+    hapticsEnabled: Boolean = true,
     onDismissOnboarding: () -> Unit,
     onSelectBandCount: (BandCount) -> Unit,
     onSelectBandIndex: (Int) -> Unit,
@@ -86,6 +87,7 @@ fun ResistorScreen(
         )
         ResistorReadoutCard(
             uiState = uiState,
+            hapticsEnabled = hapticsEnabled,
             onSelectBandIndex = onSelectBandIndex,
             onSaveToBench = onSaveToBench,
         )
@@ -93,6 +95,7 @@ fun ResistorScreen(
             bandCount = uiState.bandCount,
             selectedBandIndex = uiState.selectedBandIndex,
             activeColor = uiState.bands.getOrElse(uiState.selectedBandIndex) { ResistorColor.BROWN },
+            hapticsEnabled = hapticsEnabled,
             onSelectColor = onSelectColor,
         )
         ReverseLookupCard(
@@ -162,6 +165,7 @@ private fun BandCountSelector(selected: BandCount, onSelect: (BandCount) -> Unit
 @Composable
 private fun ResistorReadoutCard(
     uiState: ResistorUiState,
+    hapticsEnabled: Boolean,
     onSelectBandIndex: (Int) -> Unit,
     onSaveToBench: () -> Unit,
 ) {
@@ -219,6 +223,7 @@ private fun ResistorReadoutCard(
                 bands = uiState.bands,
                 selectedBandIndex = uiState.selectedBandIndex,
                 onSelectBand = onSelectBandIndex,
+                hapticsEnabled = hapticsEnabled,
             )
 
             ResistorBandChipsRow(
@@ -284,6 +289,7 @@ private fun BandColorPaletteCard(
     bandCount: BandCount,
     selectedBandIndex: Int,
     activeColor: ResistorColor,
+    hapticsEnabled: Boolean,
     onSelectColor: (ResistorColor) -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
@@ -314,7 +320,9 @@ private fun BandColorPaletteCard(
                             .testTag("color_swatch_${color.name.lowercase()}")
                             .clip(MaterialTheme.shapes.small)
                             .clickable {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                if (hapticsEnabled) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                }
                                 onSelectColor(color)
                             },
                         shape = MaterialTheme.shapes.small,

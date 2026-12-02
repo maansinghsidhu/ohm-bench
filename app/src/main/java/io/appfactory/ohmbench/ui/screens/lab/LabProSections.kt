@@ -170,6 +170,10 @@ private fun FilterBodeSimulatorCard(uiState: LabUiState, viewModel: LabViewModel
                     MetricPill("Cutoff / f0", EngineeringFormat.formatFrequency(res.cutoffHz), Modifier.weight(1f))
                     MetricPill("Tau (τ)", EngineeringFormat.formatTime(res.timeConstantSec), Modifier.weight(1f))
                 }
+                Button(onClick = viewModel::saveFilterToBench, modifier = Modifier.testTag("filter_save_button")) {
+                    Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
+                    Text("Save Filter Spec", modifier = Modifier.padding(start = 6.dp))
+                }
             }
         }
     }

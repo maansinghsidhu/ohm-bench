@@ -1,6 +1,9 @@
 package io.appfactory.ohmbench.ui
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -9,9 +12,11 @@ import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Science
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -45,7 +50,9 @@ import io.appfactory.ohmbench.AppContainer
 import io.appfactory.ohmbench.MainActivity
 import io.appfactory.ohmbench.OhmBenchApplication
 import io.appfactory.ohmbench.platform.AppTier
+import io.appfactory.ohmbench.platform.DistributionInfo
 import io.appfactory.ohmbench.ui.components.ProBadgeChip
+import io.appfactory.ohmbench.ui.screens.auth.AuthScreen
 import io.appfactory.ohmbench.ui.screens.bench.BenchScreen
 import io.appfactory.ohmbench.ui.screens.bench.BenchUiState
 import io.appfactory.ohmbench.ui.screens.bench.BenchViewModel
@@ -56,8 +63,12 @@ import io.appfactory.ohmbench.ui.screens.lab.LabScreen
 import io.appfactory.ohmbench.ui.screens.lab.LabViewModel
 import io.appfactory.ohmbench.ui.screens.resistor.ResistorScreen
 import io.appfactory.ohmbench.ui.screens.resistor.ResistorViewModel
+import io.appfactory.ohmbench.ui.screens.settings.LegalDocumentDialog
+import io.appfactory.ohmbench.ui.screens.settings.LegalDocumentType
+import io.appfactory.ohmbench.ui.screens.settings.SettingsScreen
 import io.appfactory.ohmbench.ui.screens.smd.SmdScreen
 import io.appfactory.ohmbench.ui.screens.smd.SmdViewModel
+import io.appfactory.ohmbench.ui.screens.subscription.SubscriptionScreen
 import kotlinx.coroutines.launch
 
 private enum class OhmBenchDestination(val route: String, val label: String, val icon: ImageVector) {
@@ -66,6 +77,13 @@ private enum class OhmBenchDestination(val route: String, val label: String, val
     CALC(MainActivity.ROUTE_CALC, "Calc", Icons.Outlined.Calculate),
     LAB(MainActivity.ROUTE_LAB, "Lab", Icons.Outlined.Science),
     BENCH(MainActivity.ROUTE_BENCH, "Bench", Icons.Outlined.BookmarkBorder),
+}
+
+private enum class OverlayScreen {
+    NONE,
+    SETTINGS,
+    AUTH,
+    SUBSCRIPTION,
 }
 
 private class RootViewModels(
@@ -90,6 +108,7 @@ private class OhmBenchViewModelFactory(private val container: AppContainer) : Vi
                 userPrefsRepository = container.userPrefsRepository,
                 entitlementRepository = container.entitlementRepository,
                 accountAuthRepository = container.accountAuthRepository,
+                cloudSyncRepository = container.cloudSyncRepository,
             ) as T
         else -> error("Unknown ViewModel class: ${modelClass.name}")
     }
@@ -117,34 +136,187 @@ fun AppRoot(
             bench = viewModel(factory = factory),
         )
     val scope = rememberCoroutineScope()
+    val benchState by vms.bench.uiState.collectAsStateWithLifecycle()
 
     var currentRoute by rememberSaveable {
         mutableStateOf(if (initialRoute == MainActivity.ROUTE_LED) MainActivity.ROUTE_CALC else initialRoute)
     }
+    var overlayScreen by rememberSaveable { mutableStateOf(OverlayScreen.NONE) }
+    var returnToSettings by rememberSaveable { mutableStateOf(false) }
+    var activeLegalDoc by rememberSaveable { mutableStateOf<LegalDocumentType?>(null) }
 
-    LaunchedEffect(initialRoute) {
-        if (initialRoute == MainActivity.ROUTE_LED) {
-            vms.calc.selectTool(CalcTool.LED_RESISTOR)
-            currentRoute = MainActivity.ROUTE_CALC
-        } else if (OhmBenchDestination.entries.any { it.route == initialRoute }) {
-            currentRoute = initialRoute
+    SyncRouteAndPrefEffects(
+        initialRoute = initialRoute,
+        benchState = benchState,
+        vms = vms,
+        onRouteResolved = { currentRoute = it },
+    )
+
+    val popOverlay: () -> Unit = {
+        overlayScreen =
+            when (overlayScreen) {
+                OverlayScreen.AUTH, OverlayScreen.SUBSCRIPTION ->
+                    if (returnToSettings) OverlayScreen.SETTINGS else OverlayScreen.NONE
+                else -> OverlayScreen.NONE
+            }
+    }
+    BackHandler(enabled = overlayScreen != OverlayScreen.NONE) { popOverlay() }
+
+    Box(modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+        AppRootContent(
+            overlayScreen = overlayScreen,
+            currentRoute = currentRoute,
+            vms = vms,
+            benchState = benchState,
+            onSelectRoute = { currentRoute = it },
+            onDismissOnboarding = { scope.launch { resolved.userPrefsRepository.dismissOnboarding() } },
+            onNavigateOverlay = { next, fromSettings ->
+                returnToSettings = fromSettings
+                if (next == OverlayScreen.AUTH) vms.bench.clearAuthMessages()
+                overlayScreen = next
+            },
+            onOpenLegal = { activeLegalDoc = it },
+            onPopOverlay = popOverlay,
+        )
+        activeLegalDoc?.let { doc ->
+            LegalDocumentDialog(
+                docType = doc,
+                isFoss = DistributionInfo.IS_FOSS,
+                onDismiss = { activeLegalDoc = null },
+            )
         }
     }
+}
 
-    val benchState by vms.bench.uiState.collectAsStateWithLifecycle()
+@Composable
+private fun SyncRouteAndPrefEffects(
+    initialRoute: String,
+    benchState: BenchUiState,
+    vms: RootViewModels,
+    onRouteResolved: (String) -> Unit,
+) {
+    var lastHandledRoute by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(initialRoute) {
+        if (initialRoute != lastHandledRoute) {
+            lastHandledRoute = initialRoute
+            if (initialRoute == MainActivity.ROUTE_LED) {
+                vms.calc.selectTool(CalcTool.LED_RESISTOR)
+                onRouteResolved(MainActivity.ROUTE_CALC)
+            } else if (OhmBenchDestination.entries.any { it.route == initialRoute }) {
+                onRouteResolved(initialRoute)
+            }
+        }
+    }
+    var lastAppliedBandCount by rememberSaveable { mutableStateOf(benchState.userPrefs.defaultBandCount) }
+    LaunchedEffect(benchState.userPrefs.defaultBandCount) {
+        if (benchState.userPrefs.defaultBandCount != lastAppliedBandCount) {
+            lastAppliedBandCount = benchState.userPrefs.defaultBandCount
+            vms.resistor.selectBandCount(benchState.userPrefs.defaultBandCount)
+        }
+    }
+    var lastAppliedESeries by rememberSaveable { mutableStateOf(benchState.userPrefs.defaultESeries) }
+    LaunchedEffect(benchState.userPrefs.defaultESeries) {
+        if (benchState.userPrefs.defaultESeries != lastAppliedESeries) {
+            lastAppliedESeries = benchState.userPrefs.defaultESeries
+            val calcState = vms.calc.uiState.value
+            vms.calc.updateDividerInputs(calcState.divVinInput, calcState.divVoutInput, lastAppliedESeries)
+        }
+    }
+}
+
+@Composable
+private fun AppRootContent(
+    overlayScreen: OverlayScreen,
+    currentRoute: String,
+    vms: RootViewModels,
+    benchState: BenchUiState,
+    onSelectRoute: (String) -> Unit,
+    onDismissOnboarding: () -> Unit,
+    onNavigateOverlay: (OverlayScreen, Boolean) -> Unit,
+    onOpenLegal: (LegalDocumentType) -> Unit,
+    onPopOverlay: () -> Unit,
+) {
+    val context = LocalContext.current
     val isProUnlocked = benchState.tier == AppTier.PRO
 
+    when (overlayScreen) {
+        OverlayScreen.SETTINGS ->
+            SettingsScreen(
+                uiState = benchState,
+                viewModel = vms.bench,
+                onOpenAuth = { onNavigateOverlay(OverlayScreen.AUTH, true) },
+                onOpenSubscription = { onNavigateOverlay(OverlayScreen.SUBSCRIPTION, true) },
+                onOpenLegal = onOpenLegal,
+                onBack = { onNavigateOverlay(OverlayScreen.NONE, false) },
+            )
+        OverlayScreen.AUTH ->
+            AuthScreen(
+                capabilities = benchState.authCapabilities,
+                authStatus = benchState.authStatus,
+                onGoogleSignIn = { vms.bench.signInWithGoogle(context) { onPopOverlay() } },
+                onEmailSignIn = { email, pass -> vms.bench.signInWithEmail(email, pass) { onPopOverlay() } },
+                onCreateAccount = { name, email, pass ->
+                    vms.bench.createAccountWithEmail(name, email, pass) { onPopOverlay() }
+                },
+                onSendPasswordReset = vms.bench::sendPasswordReset,
+                onClearMessages = vms.bench::clearAuthMessages,
+                onContinueOffline = onPopOverlay,
+            )
+        OverlayScreen.SUBSCRIPTION ->
+            SubscriptionScreen(
+                currentTier = benchState.tier,
+                statusMessage = benchState.statusMessage,
+                onActivatePlan = vms.bench::activateProPlan,
+                onRestorePurchases = vms.bench::restorePurchases,
+                onOpenPrivacy = { onOpenLegal(LegalDocumentType.PRIVACY_POLICY) },
+                onOpenTerms = { onOpenLegal(LegalDocumentType.TERMS_OF_SERVICE) },
+                onBack = onPopOverlay,
+                onClearStatusMessage = vms.bench::clearStatusMessage,
+            )
+        OverlayScreen.NONE ->
+            MainTabbedScaffold(
+                currentRoute = currentRoute,
+                onSelectRoute = onSelectRoute,
+                vms = vms,
+                benchState = benchState,
+                isProUnlocked = isProUnlocked,
+                onDismissOnboarding = onDismissOnboarding,
+                onOpenSettings = { onNavigateOverlay(OverlayScreen.SETTINGS, false) },
+                onOpenSubscription = { onNavigateOverlay(OverlayScreen.SUBSCRIPTION, false) },
+            )
+    }
+}
+
+@Composable
+private fun MainTabbedScaffold(
+    currentRoute: String,
+    onSelectRoute: (String) -> Unit,
+    vms: RootViewModels,
+    benchState: BenchUiState,
+    isProUnlocked: Boolean,
+    onDismissOnboarding: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenSubscription: () -> Unit,
+) {
     Scaffold(
-        modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
-        topBar = { OhmBenchTopBar(isProUnlocked = isProUnlocked) },
-        bottomBar = { OhmBenchBottomBar(currentRoute = currentRoute, onSelectRoute = { currentRoute = it }) },
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            OhmBenchTopBar(
+                isProUnlocked = isProUnlocked,
+                onOpenSubscription = onOpenSubscription,
+                onOpenSettings = onOpenSettings,
+            )
+        },
+        bottomBar = { OhmBenchBottomBar(currentRoute = currentRoute, onSelectRoute = onSelectRoute) },
     ) { innerPadding ->
         OhmBenchTabContent(
             currentRoute = currentRoute,
             vms = vms,
             benchState = benchState,
             isProUnlocked = isProUnlocked,
-            onDismissOnboarding = { scope.launch { resolved.userPrefsRepository.dismissOnboarding() } },
+            onDismissOnboarding = onDismissOnboarding,
+            onOpenSettings = onOpenSettings,
+            onOpenSubscription = onOpenSubscription,
             modifier = Modifier.padding(innerPadding),
         )
     }
@@ -152,7 +324,7 @@ fun AppRoot(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun OhmBenchTopBar(isProUnlocked: Boolean) {
+private fun OhmBenchTopBar(isProUnlocked: Boolean, onOpenSubscription: () -> Unit, onOpenSettings: () -> Unit) {
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         title = {
@@ -167,8 +339,19 @@ private fun OhmBenchTopBar(isProUnlocked: Boolean) {
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (isProUnlocked) {
-                    ProBadgeChip(isProUnlocked = true)
+                    ProBadgeChip(
+                        isProUnlocked = true,
+                        modifier = Modifier.clickable(onClick = onOpenSubscription),
+                    )
                 }
+            }
+        },
+        actions = {
+            IconButton(
+                onClick = onOpenSettings,
+                modifier = Modifier.testTag("top_bar_settings_button"),
+            ) {
+                Icon(Icons.Outlined.Settings, contentDescription = "Settings and Account")
             }
         },
     )
@@ -196,6 +379,8 @@ private fun OhmBenchTabContent(
     benchState: BenchUiState,
     isProUnlocked: Boolean,
     onDismissOnboarding: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenSubscription: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val resistorState by vms.resistor.uiState.collectAsStateWithLifecycle()
@@ -218,6 +403,7 @@ private fun OhmBenchTabContent(
                 onEnableProPreview = { vms.bench.setProPreview(true) },
                 viewModel = vms.calc,
                 modifier = modifier,
+                onViewPlans = onOpenSubscription,
             )
         MainActivity.ROUTE_LAB ->
             LabScreen(
@@ -226,17 +412,21 @@ private fun OhmBenchTabContent(
                 onEnableProPreview = { vms.bench.setProPreview(true) },
                 viewModel = vms.lab,
                 modifier = modifier,
+                onViewPlans = onOpenSubscription,
             )
         MainActivity.ROUTE_BENCH ->
             BenchScreen(
                 uiState = benchState,
                 viewModel = vms.bench,
+                onOpenSettings = onOpenSettings,
+                onOpenSubscription = onOpenSubscription,
                 modifier = modifier,
             )
         else ->
             ResistorScreen(
                 uiState = resistorState,
                 showOnboardingTip = !benchState.userPrefs.onboardingDismissed,
+                hapticsEnabled = benchState.userPrefs.hapticsEnabled,
                 onDismissOnboarding = onDismissOnboarding,
                 onSelectBandCount = vms.resistor::selectBandCount,
                 onSelectBandIndex = vms.resistor::selectBandIndex,
