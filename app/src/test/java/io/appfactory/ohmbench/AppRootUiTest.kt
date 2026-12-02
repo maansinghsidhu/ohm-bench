@@ -1,9 +1,7 @@
 package io.appfactory.ohmbench
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -105,9 +103,7 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("settings_privacy_button").performScrollTo().performClick()
 
         composeRule.onNodeWithTag("legal_dialog_close_button").assertIsDisplayed()
-        composeRule
-            .onNode(hasText("Privacy Policy") and !hasAnyAncestor(hasTestTag("settings_privacy_button")))
-            .assertIsDisplayed()
+        composeRule.onNodeWithTag("legal_dialog_title").assertIsDisplayed().assertTextEquals("Privacy Policy")
         composeRule.onNodeWithTag("legal_dialog_close_button").performClick()
         composeRule.onNodeWithTag("legal_dialog_close_button").assertDoesNotExist()
     }

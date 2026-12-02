@@ -53,7 +53,7 @@ appId: io.appfactory.ohmbench
 - tapOn:
     id: "settings_privacy_button"
 - assertVisible:
-    text: "Privacy Policy"
+    id: "legal_dialog_title"
 - tapOn:
     id: "legal_dialog_close_button"
 - assertVisible:

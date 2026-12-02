@@ -305,7 +305,7 @@ fun LegalDocumentDialog(docType: LegalDocumentType, isFoss: Boolean, onDismiss: 
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text(docType.title) },
+        title = { Text(docType.title, modifier = Modifier.testTag("legal_dialog_title")) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(body, style = MaterialTheme.typography.bodySmall)
