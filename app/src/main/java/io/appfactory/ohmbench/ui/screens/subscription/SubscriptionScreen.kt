@@ -25,14 +25,18 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -73,29 +77,24 @@ fun SubscriptionScreen(
     onOpenTerms: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onClearStatusMessage: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var selectedPlan by rememberSaveable { mutableStateOf(BillingPlanOption.YEARLY) }
+    val snackbarHostState = remember { SnackbarHostState() }
     val isPro = currentTier == AppTier.PRO
+
+    LaunchedEffect(statusMessage) {
+        statusMessage?.let { msg ->
+            snackbarHostState.showSnackbar(msg)
+            onClearStatusMessage()
+        }
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize().testTag("subscription_screen"),
-        topBar = {
-            TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                ),
-                navigationIcon = {
-                    IconButton(
-                        onClick = onBack,
-                        modifier = Modifier.testTag("subscription_back_button"),
-                    ) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
-                    }
-                },
-                title = { Text("OhmBench Plans", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            )
-        },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = { SubscriptionTopBar(onBack = onBack) },
     ) { innerPadding ->
         Column(
             modifier =
@@ -106,7 +105,7 @@ fun SubscriptionScreen(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            CurrentPlanStatusCard(isPro = isPro, statusMessage = statusMessage)
+            CurrentPlanStatusCard(isPro = isPro)
             PlanComparisonCard()
             PricingOptionsCard(
                 selectedPlan = selectedPlan,
@@ -128,8 +127,27 @@ fun SubscriptionScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun CurrentPlanStatusCard(isPro: Boolean, statusMessage: String?) {
+private fun SubscriptionTopBar(onBack: () -> Unit) {
+    TopAppBar(
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
+        navigationIcon = {
+            IconButton(
+                onClick = onBack,
+                modifier = Modifier.testTag("subscription_back_button"),
+            ) {
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+            }
+        },
+        title = { Text("OhmBench Plans", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+    )
+}
+
+@Composable
+private fun CurrentPlanStatusCard(isPro: Boolean) {
     SilkscreenCard(modifier = Modifier.testTag("subscription_status_card")) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -170,13 +188,6 @@ private fun CurrentPlanStatusCard(isPro: Boolean, statusMessage: String?) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            statusMessage?.let { msg ->
-                Text(
-                    text = msg,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.secondary,
-                )
-            }
         }
     }
 }

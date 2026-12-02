@@ -271,6 +271,7 @@ private fun AppRootContent(
                 onOpenPrivacy = { onOpenLegal(LegalDocumentType.PRIVACY_POLICY) },
                 onOpenTerms = { onOpenLegal(LegalDocumentType.TERMS_OF_SERVICE) },
                 onBack = onPopOverlay,
+                onClearStatusMessage = vms.bench::clearStatusMessage,
             )
         OverlayScreen.NONE ->
             MainTabbedScaffold(

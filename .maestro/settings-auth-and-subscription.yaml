@@ -33,6 +33,7 @@ appId: io.appfactory.ohmbench
     element:
       id: "subscription_upgrade_button"
     direction: DOWN
+    visibilityPercentage: 100
 - takeScreenshot: "09-subscription-plans"
 - tapOn:
     id: "subscription_upgrade_button"
