@@ -8,10 +8,12 @@ import io.appfactory.ohmbench.platform.AccountAuthRepository
 import io.appfactory.ohmbench.platform.AiAdvisorRepository
 import io.appfactory.ohmbench.platform.CloudSyncRepository
 import io.appfactory.ohmbench.platform.EntitlementRepository
+import io.appfactory.ohmbench.platform.InAppReviewHelper
 import io.appfactory.ohmbench.platform.LocalPreviewEntitlementRepository
 import io.appfactory.ohmbench.platform.PlatformAccountAuthRepository
 import io.appfactory.ohmbench.platform.PlatformAiAdvisorRepository
 import io.appfactory.ohmbench.platform.PlatformCloudSyncRepository
+import io.appfactory.ohmbench.platform.PlatformInAppReviewHelper
 
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
@@ -34,4 +36,5 @@ class AppContainer(context: Context) {
         )
     }
     val aiAdvisorRepository: AiAdvisorRepository by lazy { PlatformAiAdvisorRepository(appContext) }
+    val inAppReviewHelper: InAppReviewHelper by lazy { PlatformInAppReviewHelper() }
 }
