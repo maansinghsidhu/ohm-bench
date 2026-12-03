@@ -195,10 +195,12 @@ private fun SettingsContentColumn(
             onOpenTerms = { onOpenLegal(LegalDocumentType.TERMS_OF_SERVICE) },
         )
         AboutAndGrowthSection(onOpenLicenses = { onOpenLegal(LegalDocumentType.OPEN_SOURCE_LICENSES) })
-        DeveloperPreviewSection(
-            isPro = uiState.tier == AppTier.PRO,
-            onToggleProPreview = viewModel::setProPreview,
-        )
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+            DeveloperPreviewSection(
+                isPro = uiState.tier == AppTier.PRO,
+                onToggleProPreview = viewModel::setProPreview,
+            )
+        }
         Spacer(modifier = Modifier.height(12.dp))
     }
 }
