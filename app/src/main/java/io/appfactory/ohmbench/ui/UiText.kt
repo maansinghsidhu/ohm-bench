@@ -1,0 +1,37 @@
+package io.appfactory.ohmbench.ui
+
+import android.content.Context
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+
+sealed interface UiText {
+    data class Resource(@StringRes val resId: Int, val args: List<Any> = emptyList()) : UiText {
+        constructor(@StringRes resId: Int, vararg formatArgs: Any) : this(resId, formatArgs.toList())
+    }
+
+    data class Dynamic(val value: String) : UiText
+
+    fun resolve(context: Context): String = when (this) {
+        is Resource -> when (args.size) {
+            0 -> context.getString(resId)
+            1 -> context.getString(resId, args[0])
+            2 -> context.getString(resId, args[0], args[1])
+            3 -> context.getString(resId, args[0], args[1], args[2])
+            else -> context.getString(resId, args[0], args[1], args[2], args[3])
+        }
+        is Dynamic -> value
+    }
+
+    @Composable
+    fun asString(): String = when (this) {
+        is Resource -> when (args.size) {
+            0 -> stringResource(resId)
+            1 -> stringResource(resId, args[0])
+            2 -> stringResource(resId, args[0], args[1])
+            3 -> stringResource(resId, args[0], args[1], args[2])
+            else -> stringResource(resId, args[0], args[1], args[2], args[3])
+        }
+        is Dynamic -> value
+    }
+}

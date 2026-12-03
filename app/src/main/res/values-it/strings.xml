@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OhmBench</string>
+    <string name="qs_tile_resistor">Decodificatore resistori</string>
+    <string name="widget_description">Riferimento rapido resistori &amp; legge di Ohm</string>
+    <string name="shortcut_resistor_short">Bande R</string>
+    <string name="shortcut_resistor_long">Decodifica resistore a 4/5/6 bande</string>
+    <string name="shortcut_smd_short">Decodificatore SMD</string>
+    <string name="shortcut_smd_long">Decodifica resistore SMD &amp; EIA-96</string>
+    <string name="shortcut_led_short">Resistore LED</string>
+    <string name="shortcut_led_long">Calcolatore limitazione corrente LED</string>
+
+    <!-- Widget -->
+    <string name="widget_header">LABORATORIO OHMBENCH</string>
+    <string name="widget_ohms_law">Legge di Ohm: V = I·R  |  P = V·I = I²R</string>
+    <string name="widget_btn_bands">[Bande]</string>
+    <string name="widget_btn_smd">[SMD]</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_resistor">Resistore</string>
+    <string name="nav_smd">SMD</string>
+    <string name="nav_calc">Calcola</string>
+    <string name="nav_lab">Lab</string>
+    <string name="nav_bench">Banco</string>
+    <string name="cd_settings_and_account">Impostazioni e account</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="action_back">Indietro</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_save_to_bench">Salva nel Banco</string>
+    <string name="pro_badge_unlocked">PRO</string>
+    <string name="pro_badge_locked">PRO BLOCCATO</string>
+    <string name="pro_gate_try_pro">Prova OhmBench Pro</string>
+    <string name="pro_gate_compare_plans">Confronta piani</string>
+    <string name="calc_tool_pro_suffix">%1$s • PRO</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_system">Sistema</string>
+    <string name="theme_dark">Solder-Mask scuro</string>
+    <string name="theme_light">Pergamena chiaro</string>
+    <string name="language_system_default">Predefinito di sistema</string>
+    <string name="settings_language_title">Lingua</string>
+    <string name="settings_language_change">Cambia</string>
+    <string name="settings_language_dialog_title">Scegli lingua</string>
+
+    <!-- Domain Models & Engines -->
+    <string name="band_count_4">4 bande</string>
+    <string name="band_count_5">5 bande</string>
+    <string name="band_count_6">6 bande</string>
+    <string name="eseries_e12" formatted="false">E12 (±10%)</string>
+    <string name="eseries_e24" formatted="false">E24 (±5%)</string>
+    <string name="eseries_e96" formatted="false">E96 (±1%)</string>
+    <string name="color_black">Nero</string>
+    <string name="color_brown">Marrone</string>
+    <string name="color_red">Rosso</string>
+    <string name="color_orange">Arancione</string>
+    <string name="color_yellow">Giallo</string>
+    <string name="color_green">Verde</string>
+    <string name="color_blue">Blu</string>
+    <string name="color_violet">Viola</string>
+    <string name="color_grey">Grigio</string>
+    <string name="color_white">Bianco</string>
+    <string name="color_gold">Oro</string>
+    <string name="color_silver">Argento</string>
+    <string name="band_role_first_digit">1ª cifra</string>
+    <string name="band_role_second_digit">2ª cifra</string>
+    <string name="band_role_third_digit">3ª cifra</string>
+    <string name="band_role_multiplier">Moltiplicatore</string>
+    <string name="band_role_tolerance">Tolleranza</string>
+    <string name="band_role_temp_co">Coeff. temp.</string>
+    <string name="smd_format_three_digit">3 cifre</string>
+    <string name="smd_format_four_digit">4 cifre</string>
+    <string name="smd_format_r_notation">Notazione R</string>
+    <string name="smd_format_eia_96" formatted="false">EIA-96 (1%)</string>
+    <string name="smd_format_zero_ohm">Ponticello 0 Ω</string>
+    <string name="smd_tol_zero_ohm">Ponticello (&lt; 50 mΩ)</string>
+    <string name="smd_tol_eia96" formatted="false">±1% (Precisione E96)</string>
+    <string name="smd_tol_r_notation" formatted="false">±1% a ±5%</string>
+    <string name="smd_tol_three_digit" formatted="false">±5% (Standard)</string>
+    <string name="smd_tol_four_digit" formatted="false">±1% (Precisione)</string>
+    <string name="smd_exp_zero_ohm">Ponticello SMD zero ohm per piste PCB.</string>
+    <string name="smd_exp_eia96">Codice EIA-96 %1$s = %2$d × %3$s</string>
+    <string name="smd_exp_r_notation">Il marcatore decimale \'%1$s\' indica %2$s.</string>
+    <string name="smd_exp_digit">%1$d × 10^%2$d = %3$s</string>
+    <string name="filter_rc_low_pass">RC passa-basso</string>
+    <string name="filter_rc_high_pass">RC passa-alto</string>
+    <string name="filter_rl_low_pass">RL passa-basso</string>
+    <string name="filter_lc_resonant">LC risonante</string>
+    <string name="timer_astable">Astabile (Oscillatore)</string>
+    <string name="timer_monostable">Monostabile (One-Shot)</string>
+    <string name="advisor_topic_resistor">Sostituzione serie E</string>
+    <string name="advisor_topic_thermal">Derating termico e potenza</string>
+    <string name="advisor_topic_timer_filter">Taratura 555 e filtro RC</string>
+    <string name="advisor_topic_pcb_power">Pista PCB e batteria</string>
+    <string name="advisor_source_gemini">Logica Gemini IA</string>
+    <string name="advisor_source_offline">Euristica di laboratorio offline</string>
+    <string name="advisor_source_local_preview">Euristica anteprima locale</string>
+    <string name="auth_provider_none">Offline</string>
+    <string name="auth_provider_local_preview">Sessione anteprima</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">E-mail</string>
+    <string name="wattage_1_16">1/16 W (0402 SMD)</string>
+    <string name="wattage_1_10">1/10 W (0603 SMD)</string>
+    <string name="wattage_1_8">1/8 W (0805 SMD)</string>
+    <string name="wattage_1_4">1/4 W (Assiale / 1206)</string>
+    <string name="wattage_1_2">1/2 W (Assiale)</string>
+    <string name="wattage_1">1 W (Film di potenza)</string>
+    <string name="wattage_2">2 W (Ossido metallico)</string>
+    <string name="wattage_5">5 W (A filo)</string>
+    <string name="wattage_10_plus">10 W+ (Dissipatore)</string>
+    <string name="wattage_na">N/D</string>
+
+    <!-- Resistor Screen -->
+    <string name="resistor_onboarding_tip" formatted="false">Tocca una banda sul resistore o i chip qui sotto per decodificare subito. 100% offline, zero annunci.</string>
+    <string name="resistor_cd_dismiss_tip">Chiudi suggerimento</string>
+    <string name="resistor_cd_save">Salva calcolo nel banco</string>
+    <string name="resistor_ppm_suffix"> • %1$d ppm/°C</string>
+    <string name="resistor_band_chip_label">B%1$d: %2$s</string>
+    <string name="resistor_band_palette_title">Banda %1$d — %2$s</string>
+    <string name="resistor_reverse_title">Ricerca inversa da valore a colore</string>
+    <string name="resistor_reverse_label">Ohm (es. 4.7k, 220, 1M)</string>
+    <string name="resistor_reverse_find">Trova</string>
+    <string name="resistor_standard_series_title">Valori standard serie E più vicini</string>
+    <string name="resistor_series_pill_label">%1$s (%2$s)</string>
+    <string name="resistor_error_invalid">Inserisci una resistenza valida (es. 4.7k, 220, 1M)</string>
+    <string name="resistor_error_range">Valore fuori dall\'intervallo standard a bande (0.1 Ω – 999 GΩ)</string>
+    <string name="resistor_saved_banner">%1$s salvato nel Banco</string>
+    <string name="resistor_canvas_cd">Resistore assiale interattivo %1$s con bande %2$s</string>
+
+    <!-- SMD Screen -->
+    <string name="smd_presets_title">Preset SMD rapidi (3 cifre, 4 cifre, notazione R, EIA-96)</string>
+    <string name="smd_input_label">Marcatura SMD (es. 472, 4R7, 01C, 1002)</string>
+    <string name="smd_invalid_hint">Inserisci un codice valido a 3 cifre (472), 4 cifre (1002), notazione R (4R7) o EIA-96 (01C).</string>
+    <string name="smd_cd_save">Salva lettura SMD nel banco</string>
+    <string name="smd_metric_format">Formato</string>
+    <string name="smd_metric_tolerance">Tolleranza</string>
+    <string name="smd_eia96_ref_title" formatted="false">Moltiplicatori lettere EIA-96 1% (Tabella 96 voci)</string>
+    <string name="smd_saved_banner">SMD %1$s salvato nel Banco</string>
+    <string name="smd_canvas_cd">Chip SMD marcato %1$s</string>
+
+    <!-- Calc Screen -->
+    <string name="calc_tool_ohms_law">Legge di Ohm</string>
+    <string name="calc_tool_series_parallel">Serie/Parallelo</string>
+    <string name="calc_tool_led">LED</string>
+    <string name="calc_tool_divider">Partitore</string>
+    <string name="calc_tool_pcb_battery">PCB &amp; Batteria</string>
+    <string name="calc_gate_divider_title">Ottimizzatore partitore di tensione serie E</string>
+    <string name="calc_gate_divider_desc" formatted="false">Trova coppie esatte E12/E24/E96 ordinate per minor % di errore e corrente a riposo.</string>
+    <string name="calc_gate_pcb_title">Larghezza pista PCB IPC-2221 &amp; autonomia</string>
+    <string name="calc_gate_pcb_desc">Calcola larghezza piste in rame esterne/interne, portata via e autonomia della batteria.</string>
+    <string name="ohms_title">Risolutore Legge di Ohm &amp; Potenza (Inserisci 2)</string>
+    <string name="ohms_label_voltage">Tensione (V)</string>
+    <string name="ohms_label_current">Corrente (mA)</string>
+    <string name="ohms_label_resistance">Resistenza (Ω/k)</string>
+    <string name="ohms_label_power">Potenza (W)</string>
+    <string name="ohms_hint_enter_two">Inserisci due valori positivi per calcolare V, I, R e P.</string>
+    <string name="ohms_metric_voltage">Tensione</string>
+    <string name="ohms_metric_current">Corrente</string>
+    <string name="ohms_metric_resistance">Resistenza</string>
+    <string name="ohms_metric_power">Potenza</string>
+    <string name="ohms_metric_recommended_rating">Potenza consigliata (margine 2×)</string>
+    <string name="sp_title_capacitors">Condensatori (µF)</string>
+    <string name="sp_title_resistors">Resistori (Ω)</string>
+    <string name="sp_cap_mode">Modo Cond.</string>
+    <string name="sp_values_label">Valori (es. 1000, 2200, 4700)</string>
+    <string name="sp_metric_series">Equivalente serie</string>
+    <string name="sp_metric_parallel">Equivalente parallelo</string>
+    <string name="led_title">Resistore limitatore di corrente LED</string>
+    <string name="led_label_vs">Vs (V)</string>
+    <string name="led_label_vf">Vf (V)</string>
+    <string name="led_label_if">If (mA)</string>
+    <string name="led_label_count">LED in serie</string>
+    <string name="led_preset_red">Rosso 2.0V</string>
+    <string name="led_preset_green">Verde 2.2V</string>
+    <string name="led_preset_white">Bianco 3.2V</string>
+    <string name="led_metric_nearest_e24">E24 più vicino</string>
+    <string name="led_metric_exact_r">R esatta</string>
+    <string name="led_metric_actual_i">I reale</string>
+    <string name="led_metric_wattage">Potenza</string>
+    <string name="led_save_button">Salva spec. LED</string>
+    <string name="led_warning_under_voltage">La tensione di alimentazione (%1$s) deve superare la caduta diretta totale dei LED (%2$s).</string>
+    <string name="led_warning_low_headroom">Margine ridotto (&lt; 0.5 V): la corrente del LED sarà sensibile alle variazioni di tensione.</string>
+    <string name="div_label_vin">Vin (V)</string>
+    <string name="div_label_vout">Vout target (V)</string>
+    <string name="div_empty_hint">Inserisci Vin &gt; Vout target &gt; 0 per calcolare coppie standard.</string>
+    <string name="div_match_vout_format">Vout: %1$s (err %2$s) • Iq: %3$s</string>
+    <string name="div_save_button">Salva miglior coppia</string>
+    <string name="pcb_card_title">Pista PCB IPC-2221 &amp; via</string>
+    <string name="pcb_label_current">Corrente (A)</string>
+    <string name="pcb_label_rise">Aumento (°C)</string>
+    <string name="pcb_label_copper">Cu (oz)</string>
+    <string name="pcb_metric_external">Pista esterna</string>
+    <string name="pcb_metric_internal">Pista interna</string>
+    <string name="pcb_metric_via">Portata via metallizzato 0.3 mm</string>
+    <string name="pcb_save_button">Salva spec. PCB</string>
+    <string name="batt_card_title" formatted="false">Stima autonomia batteria (85% utilizzabile)</string>
+    <string name="batt_label_cap">Cap (mAh)</string>
+    <string name="batt_label_active">Attivo (mA)</string>
+    <string name="batt_label_sleep">Riposo (mA)</string>
+    <string name="batt_label_duty" formatted="false">Ciclo (%)</string>
+    <string name="batt_metric_hours">Autonomia (Ore)</string>
+    <string name="batt_metric_days">Autonomia (Giorni)</string>
+    <string name="batt_save_button">Salva spec. batteria</string>
+    <string name="calc_saved_banner">Calcolo %1$s salvato nel Banco</string>
+    <string name="calc_saved_battery_banner">Autonomia batteria salvata nel Banco</string>
+
+    <!-- Lab Screen & Pinouts -->
+    <string name="lab_tab_pinouts">Pinout</string>
+    <string name="lab_tab_simulator">555 &amp; Filtri</string>
+    <string name="lab_tab_ai_advisor">Consulente IA</string>
+    <string name="lab_gate_sim_title">Simulatore oscilloscopio 555 &amp; RC/RLC</string>
+    <string name="lab_gate_sim_desc">Traccia live astabile/monostabile (uscita + curva condensatore) e grafico di Bode RC/RL/LC.</string>
+    <string name="lab_gate_ai_title">Consulente circuiti e componenti IA</string>
+    <string name="lab_gate_ai_desc">Consiglia sostituzioni serie E, derating termico e taratura 555/RC (Gemini in Play, euristica in FOSS).</string>
+    <string name="pinout_search_label">Filtra pinout (555, LM317, 7805, MOSFET, ESP32)</string>
+    <string name="pinout_empty_match">Nessuna scheda trovata per \"%1$s\". Prova 555, LM317, MOSFET o ESP32.</string>
+    <string name="timer_555_title">Oscilloscopio Timer 555</string>
+    <string name="timer_label_r1">R1 (Ω/k)</string>
+    <string name="timer_label_r2">R2 (Ω/k)</string>
+    <string name="timer_label_c">C (µF)</string>
+    <string name="timer_legend">Verde: Pin 3 OUT  |  Ciano: Pin 2/6 Vcap  |  Oro: 1/3 &amp; 2/3 Vcc</string>
+    <string name="timer_metric_freq">Freq.</string>
+    <string name="timer_metric_duty">Ciclo</string>
+    <string name="timer_metric_thigh">T-Alto</string>
+    <string name="timer_metric_tlow">T-Basso</string>
+    <string name="timer_save_button">Salva tempi 555</string>
+    <string name="timer_canvas_cd">Oscilloscopio onda quadra uscita 555 e tensione condensatore</string>
+    <string name="filter_bode_title">Diagramma di Bode filtro RC / RL / LC</string>
+    <string name="filter_label_r">R (Ω/k)</string>
+    <string name="filter_label_c">C (nF)</string>
+    <string name="filter_label_l">L (mH)</string>
+    <string name="filter_metric_cutoff">Taglio / f0</string>
+    <string name="filter_metric_tau">Tau (τ)</string>
+    <string name="filter_save_button">Salva spec. filtro</string>
+    <string name="filter_canvas_cd">Grafico risposta in ampiezza di Bode</string>
+    <string name="advisor_engine_cloud">Motore: Firebase AI Logic (Gemini) con fallback offline</string>
+    <string name="advisor_engine_offline" formatted="false">Motore: Consulente euristico di laboratorio 100% offline</string>
+    <string name="advisor_label_target">Valore target (es. 3.75k, 220, 1kHz)</string>
+    <string name="advisor_label_notes">Note circuito (rail, package, tolleranza)</string>
+    <string name="advisor_btn_analyze">Analizza circuito</string>
+    <string name="lab_saved_timer_banner">Risultato 555 salvato nel Banco</string>
+    <string name="lab_saved_filter_banner">Risultato filtro Bode salvato nel Banco</string>
+
+    <!-- Pinout Catalog -->
+    <string name="pinout_ne555_title">Timer NE555 / LM555</string>
+    <string name="pinout_ne555_summary">Oscillatore astabile di precisione e generatore monostabile.</string>
+    <string name="pinout_ne555_p1">Riferimento di massa (0 V)</string>
+    <string name="pinout_ne555_p2">Ingresso trigger (attivo &lt; 1/3 Vcc)</string>
+    <string name="pinout_ne555_p3">Stadio di uscita push-pull</string>
+    <string name="pinout_ne555_p4">Reset attivo basso (collegare a Vcc se inutilizzato)</string>
+    <string name="pinout_ne555_p5">Tensione di controllo (disaccoppiare 10 nF a GND)</string>
+    <string name="pinout_ne555_p6">Ingresso soglia (resetta &gt; 2/3 Vcc)</string>
+    <string name="pinout_ne555_p7">Transistor di scarica a collettore aperto</string>
+    <string name="pinout_ne555_p8">Alimentazione positiva (+4.5 V a +16 V)</string>
+    <string name="pinout_lm317_title">Regolatore regolabile LM317</string>
+    <string name="pinout_lm317_summary">Regolatore lineare positivo 1.25 V a 37 V (Vout = 1.25 × (1 + R2/R1)).</string>
+    <string name="pinout_lm317_p1">Pin di regolazione (1.25 V sotto Vout)</string>
+    <string name="pinout_lm317_p2">Uscita regolata (collegata alla linguetta metallica)</string>
+    <string name="pinout_lm317_p3">Ingresso CC non regolato (Vin &gt;= Vout + 2.5 V)</string>
+    <string name="pinout_78xx_title">Regolatore fisso 7805 / 78xx</string>
+    <string name="pinout_78xx_summary">Regolatore lineare positivo fisso (+5 V, +9 V, +12 V).</string>
+    <string name="pinout_78xx_p1">Tensione di ingresso (condensatore 0.33 µF a GND)</string>
+    <string name="pinout_78xx_p2">Riferimento di massa (collegato alla linguetta)</string>
+    <string name="pinout_78xx_p3">Uscita regolata fissa (condensatore 0.1 µF a GND)</string>
+    <string name="pinout_mosfet_title">MOSFET canale N (IRLZ44N / IRF540)</string>
+    <string name="pinout_mosfet_summary">Transistor di commutazione logic-level o potenza low-side (G-D-S).</string>
+    <string name="pinout_mosfet_p1">Gate — ingresso controllato in tensione (alta Z)</string>
+    <string name="pinout_mosfet_p2">Drain — collegare al lato basso del carico (linguetta)</string>
+    <string name="pinout_mosfet_p3">Source — collegare a GND di sistema</string>
+    <string name="pinout_esp32_title">Header rapido ESP32 DevKitC</string>
+    <string name="pinout_esp32_summary">MCU Wi-Fi/BLE logica 3.3 V — evitare pin di strapping all\'avvio.</string>
+    <string name="pinout_esp32_p1">Dati I2C predefiniti (pull-up 4.7 kΩ a 3.3 V)</string>
+    <string name="pinout_esp32_p2">Clock I2C predefinito (pull-up 4.7 kΩ a 3.3 V)</string>
+    <string name="pinout_esp32_p3">Clock VSPI</string>
+    <string name="pinout_esp32_p4">Uscita master VSPI</string>
+    <string name="pinout_esp32_p5">Ingresso master VSPI</string>
+    <string name="pinout_esp32_p6">Pin solo ingresso (nessun pull-up interno)</string>
+    <string name="pinout_arduino_title">Header Arduino Uno / Nano</string>
+    <string name="pinout_arduino_summary">Classico header prototipazione 5 V per I2C, SPI, UART e PWM.</string>
+    <string name="pinout_arduino_p1">UART hardware (scollegare durante flash USB)</string>
+    <string name="pinout_arduino_p2">Uscite PWM a 8 bit (~490 / 980 Hz)</string>
+    <string name="pinout_arduino_p3">SS(10), MOSI(11), MISO(12), SCK(13)</string>
+    <string name="pinout_arduino_p4">SDA (A4) e SCL (A5)</string>
+    <string name="pinout_arduino_p5">Jack / ingresso grezzo verso regolatore LDO 5 V</string>
+
+    <!-- Bench Screen & ViewModel -->
+    <string name="bench_gate_bom_title">Taccuino BOM progetto &amp; Export CSV/PDF</string>
+    <string name="bench_gate_bom_desc">Gestisci distinte componenti (RefDes, valore, package, q.tà) ed esporta CSV o PDF schematici stampabili offline.</string>
+    <string name="bench_bom_title">Taccuino BOM progetto</string>
+    <string name="bench_bom_label_project">Progetto</string>
+    <string name="bench_bom_label_refdes">RefDes</string>
+    <string name="bench_bom_label_value">Valore</string>
+    <string name="bench_bom_label_pkg">Pkg</string>
+    <string name="bench_bom_label_qty">Q.tà</string>
+    <string name="bench_bom_btn_add">Aggiungi</string>
+    <string name="bench_bom_btn_csv">CSV</string>
+    <string name="bench_bom_btn_pdf">PDF</string>
+    <string name="bench_bom_empty">Nessun componente BOM. Tocca Aggiungi per registrare parti per l\'export CSV/PDF.</string>
+    <string name="bench_bom_cd_delete">Elimina voce BOM</string>
+    <string name="bench_saved_calcs_title">Calcoli salvati nel banco (%1$d)</string>
+    <string name="bench_saved_calcs_empty">Salva qualsiasi calcolo Resistore, SMD, Legge di Ohm, LED o 555 per creare il registro offline.</string>
+    <string name="bench_saved_calcs_cd_delete">Elimina calcolo</string>
+    <string name="bench_settings_card_title">Banco e Account</string>
+    <string name="bench_account_summary_foss" formatted="false">Archiviazione locale offline (100% FOSS)</string>
+    <string name="bench_account_summary_play_offline">Modalità locale offline • Sincronizzazione opzionale</string>
+    <string name="bench_btn_settings">Impostazioni</string>
+    <string name="bench_btn_pro_plan">Piano Pro</string>
+    <string name="bench_btn_plans">Piani</string>
+    <string name="bench_status_pro_activated_live">OhmBench Pro (%1$s) attivato.</string>
+    <string name="bench_status_pro_activated_preview">Anteprima OhmBench Pro (%1$s) sbloccata. Fatturazione Play Store in arrivo.</string>
+    <string name="bench_status_restore_success">Abbonamento OhmBench Pro ripristinato.</string>
+    <string name="bench_status_restore_none">Nessun acquisto Play Store attivo trovato su questo dispositivo.</string>
+    <string name="bench_export_bom_added">Aggiunto %1$s (%2$s) al BOM</string>
+    <string name="bench_status_cleared">Calcoli salvati e voci BOM rimossi da questo dispositivo.</string>
+    <string name="bench_export_csv_done">CSV esportato (%1$d righe): %2$s</string>
+    <string name="bench_export_csv_chooser">Esporta BOM CSV</string>
+    <string name="bench_export_pdf_done">PDF schematico generato: %1$s</string>
+    <string name="bench_export_pdf_chooser">Esporta PDF schematico</string>
+    <string name="bench_export_json_done">Backup locale esportato: %1$s</string>
+    <string name="bench_export_json_chooser">Esporta backup OhmBench</string>
+    <string name="bench_auth_reset_sent">Link di reimpostazione inviato a %1$s. Controlla la posta.</string>
+    <string name="bench_auth_reset_failed">Impossibile inviare l\'e-mail di reimpostazione.</string>
+    <string name="bench_sync_up_to_date">Il backup cloud è aggiornato.</string>
+    <string name="bench_sync_failed">Impossibile sincronizzare ora.</string>
+    <string name="bench_signout_done">Disconnesso. I tuoi dati locali restano al sicuro su questo dispositivo.</string>
+    <string name="bench_reauth_google_failed">Verifica Google non riuscita.</string>
+    <string name="bench_reauth_password_failed">Verifica password non riuscita.</string>
+    <string name="bench_delete_done_all">Account, backup cloud e dati locali eliminati definitivamente.</string>
+    <string name="bench_delete_done_cloud">Account cloud eliminato. Gli elementi locali restano al sicuro su questo dispositivo.</string>
+    <string name="bench_signin_success">Accesso effettuato come %1$s.</string>
+    <string name="bench_signin_failed">Impossibile accedere ora.</string>
+    <string name="share_app_text">Scopri OhmBench — decodificatore resistori e SMD offline, legge di Ohm, timer 555 e banco PCB: %1$s</string>
+    <string name="share_app_chooser">Condividi OhmBench</string>
+    <string name="feedback_email_subject">Feedback OhmBench (v%1$s - %2$s)</string>
+
+    <!-- Settings & Dialogs -->
+    <string name="settings_title">Impostazioni e Account</string>
+    <string name="settings_account_title">Account e Sincronizzazione Cloud</string>
+    <string name="settings_foss_title" formatted="false">Edizione FOSS 100% Offline</string>
+    <string name="settings_foss_desc">Zero permessi internet o server cloud. Usa il backup locale JSON/CSV/PDF qui sotto.</string>
+    <string name="settings_signed_out_desc">Accedi facoltativamente con Google o E-mail per salvare calcoli, liste BOM e preferenze nel tuo spazio privato.</string>
+    <string name="settings_btn_sign_in">Accedi / Crea Account</string>
+    <string name="settings_btn_syncing">Sincronizzazione...</string>
+    <string name="settings_btn_sync_now">Sincronizza ora</string>
+    <string name="settings_btn_log_out">Esci</string>
+    <string name="settings_btn_delete_account">Elimina account</string>
+    <string name="settings_sub_title">Abbonamento e Piano</string>
+    <string name="settings_sub_desc_pro">OhmBench Pro attivo — tutti i simulatori, ottimizzatore partitore, export BOM e Consulente IA.</string>
+    <string name="settings_sub_desc_free">Piano attuale: Free Core (senza annunci). Esplora simulatori Pro, export BOM PDF/CSV e prezzi.</string>
+    <string name="settings_btn_manage_plan">Gestisci piano e confronta funzioni</string>
+    <string name="settings_prefs_title">Preferenze app</string>
+    <string name="settings_prefs_theme">Tema</string>
+    <string name="settings_prefs_dynamic_title">Colore dinamico Material You</string>
+    <string name="settings_prefs_dynamic_desc">Usa la tavolozza dello sfondo Android 12+ invece dei colori Solder-Mask</string>
+    <string name="settings_prefs_haptics_title">Feedback aptico tattile</string>
+    <string name="settings_prefs_haptics_desc">Leggera vibrazione al tocco di bande assiali e campioni colore</string>
+    <string name="settings_prefs_defaults">Bande e serie E predefinite</string>
+    <string name="settings_data_title">Dati e Privacy</string>
+    <string name="settings_export_json_title">Esporta backup locale (JSON)</string>
+    <string name="settings_export_json_desc">Salva o condividi tutti i calcoli e le parti BOM</string>
+    <string name="settings_clear_data_title">Cancella calcoli e BOM locali</string>
+    <string name="settings_clear_data_desc">Rimuovi cronologia salvata e voci BOM dal dispositivo</string>
+    <string name="settings_privacy_title">Informativa sulla privacy</string>
+    <string name="settings_privacy_desc">Come OhmBench protegge i tuoi dati locali e cloud opzionali</string>
+    <string name="settings_terms_title">Termini di servizio</string>
+    <string name="settings_terms_desc">Licenza Apache 2.0 e avviso ingegneristico</string>
+    <string name="settings_about_title">Info e Crescita</string>
+    <string name="settings_star_github">Metti una stella su GitHub</string>
+    <string name="settings_rate_app">Valuta OhmBench</string>
+    <string name="settings_star_github_desc">Vedi codice sorgente e rilasci</string>
+    <string name="settings_rate_app_desc">Supporta strumenti indie open-source</string>
+    <string name="settings_share_title">Condividi OhmBench</string>
+    <string name="settings_share_desc">Invia link a compagni di corso, laboratorio o maker</string>
+    <string name="settings_feedback_title">Invia feedback</string>
+    <string name="settings_feedback_desc">Segnala un bug o suggerisci un nuovo calcolatore</string>
+    <string name="settings_version_title">Versione %1$s (%2$s)</string>
+    <string name="settings_version_desc">Tocca per vedere le licenze open-source</string>
+    <string name="settings_dev_title">Sviluppatore e Anteprima</string>
+    <string name="settings_dev_desc">Prova funzioni Free e Pro prima dell\'attivazione di Play Billing</string>
+    <string name="settings_cd_collapse">Comprimi</string>
+    <string name="settings_cd_expand">Espandi</string>
+    <string name="settings_pro_preview_title">Modalità Anteprima Pro</string>
+    <string name="settings_pro_preview_desc">Alterna Free &lt;-&gt; Pro Preview per provare 555 Sim, Partitore, PCB, BOM e Consulente IA</string>
+    <string name="settings_channel_version_code">Canale: %1$s • VersionCode: %2$d</string>
+    <string name="sync_status_syncing">Sincronizzazione...</string>
+    <string name="sync_status_paused">Sincro in pausa</string>
+    <string name="sync_status_offline">Solo offline</string>
+    <string name="sync_status_synced_time">Sincronizzato %1$s</string>
+    <string name="sync_status_synced">Sincronizzato</string>
+    <string name="sync_status_ready">Pronto per sincronizzare</string>
+    <string name="dialog_logout_title">Disconnettersi dal cloud?</string>
+    <string name="dialog_logout_body">I calcoli salvati e le parti BOM restano al sicuro su questo dispositivo. La sincronizzazione riprenderà al prossimo accesso.</string>
+    <string name="dialog_logout_confirm">Esci</string>
+    <string name="dialog_clear_title">Cancellare i dati locali?</string>
+    <string name="dialog_clear_body">Questa azione elimina definitivamente tutti i calcoli salvati e i componenti BOM su questo dispositivo. Esporta prima un backup JSON se necessario.</string>
+    <string name="dialog_clear_confirm">Cancella dati</string>
+    <string name="dialog_delete1_title">Eliminare l\'account OhmBench?</string>
+    <string name="dialog_delete1_body">L\'eliminazione dell\'account rimuove definitivamente le credenziali e tutti i backup cloud dai server OhmBench.</string>
+    <string name="dialog_delete1_checkbox">Elimina anche calcoli e BOM salvati su questo dispositivo</string>
+    <string name="dialog_delete_final_title">Conferma eliminazione definitiva</string>
+    <string name="dialog_delete_final_body">Azione irreversibile. Il tuo account cloud e i backup saranno cancellati definitivamente.</string>
+    <string name="dialog_delete_final_busy">Eliminazione...</string>
+    <string name="dialog_delete_final_confirm">Elimina definitivamente</string>
+    <string name="dialog_reauth_title">Verifica l\'accesso per eliminare</string>
+    <string name="dialog_reauth_prompt">Per sicurezza, verifica il tuo account (%1$s) prima dell\'eliminazione.</string>
+    <string name="dialog_reauth_password_label">Password attuale</string>
+    <string name="dialog_reauth_google">Verifica con Google</string>
+    <string name="dialog_reauth_email">Verifica ed elimina</string>
+    <string name="legal_privacy_policy">Informativa sulla privacy</string>
+    <string name="legal_terms_of_service">Termini di servizio</string>
+    <string name="legal_open_source_licenses">Licenze open-source</string>
+    <string name="legal_privacy_body_foss" formatted="false">OhmBench FOSS opera al 100% offline senza permessi internet, analisi o pubblicità. Tutti i dati restano localmente in Room e DataStore. Le esportazioni (JSON, CSV, PDF) avvengono solo su tua iniziativa.</string>
+    <string name="legal_privacy_body_play">OhmBench è offline-first e senza pubblicità. I calcolatori principali funzionano senza account o internet.\n\nSincronizzazione opzionale: se accedi con Google o E-mail, calcoli, BOM e preferenze vengono salvati in un database isolato legato al tuo ID. I prompt del Consulente IA vanno a Firebase AI Logic solo toccando Analizza.\n\nEliminazione: esporta JSON, esci o elimina l\'account in Impostazioni -&gt; Account e Cloud.</string>
+    <string name="legal_terms_body">OhmBench è fornito come strumento di riferimento e calcolo ingegneristico sotto licenza Apache 2.0. Verifica sempre tolleranze critiche, dissipazione termica e specifiche IPC-2221 prima di produrre hardware.\n\nGli abbonamenti opzionali sono gestiti tramite Google Play.</string>
+    <string name="legal_licenses_body">OhmBench è software open-source con licenza Apache 2.0.\n\n• Jetpack Compose, Material 3, Room, DataStore &amp; Glance (Apache 2.0)\n• Kotlin &amp; Kotlinx Serialization / Coroutines (Apache 2.0)\n• Font Space Grotesk, IBM Plex Sans &amp; IBM Plex Mono (SIL Open Font License 1.1)</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">Piani OhmBench</string>
+    <string name="sub_status_pro">OhmBench Pro Attivo</string>
+    <string name="sub_status_free">OhmBench Gratuito</string>
+    <string name="sub_status_pro_desc">Tutti i calcolatori Pro, oscilloscopi 555/Bode, export BOM CSV/PDF e Consulente IA sono sbloccati.</string>
+    <string name="sub_status_free_desc">Resistori, SMD/EIA-96, legge di Ohm, LED e pinout sono gratis per sempre e senza annunci. Passa a Pro per simulatori ed export BOM.</string>
+    <string name="sub_compare_title">Gratuito vs OhmBench Pro</string>
+    <string name="sub_compare_free_header">NUCLEO GRATUITO (SEMPRE SENZA ANNUNCI)</string>
+    <string name="sub_compare_pro_header">OHMBENCH PRO</string>
+    <string name="sub_free_f1">Decodificatore assiale 4, 5 &amp; 6 bande + ricerca inversa</string>
+    <string name="sub_free_f2">Decodificatore SMD 3/4 cifre, notazione R &amp; EIA-96 (96 voci)</string>
+    <string name="sub_free_f3">Legge di Ohm, Serie/Parallelo R-C &amp; resistore LED</string>
+    <string name="sub_free_f4">Schede pinout offline (555, LM317, MOSFET, ESP32)</string>
+    <string name="sub_pro_f1">Ottimizzatore coppie E12/E24/E96 per partitore di tensione</string>
+    <string name="sub_pro_f2">Oscilloscopio 555 astabile/monostabile &amp; Bode RC/RL/LC</string>
+    <string name="sub_pro_f3">Calcolo pista PCB IPC-2221, via &amp; autonomia batteria</string>
+    <string name="sub_pro_f4">Taccuino BOM con export CSV &amp; PDF schematico stampabile</string>
+    <string name="sub_pro_f5">Consulente IA circuiti (Gemini in Play / euristica in FOSS)</string>
+    <string name="sub_choose_plan">Scegli il tuo piano</string>
+    <string name="sub_plan_monthly_title">Lab Mensile</string>
+    <string name="sub_plan_monthly_price">$2.99 / mese</string>
+    <string name="sub_plan_monthly_sub">Accesso flessibile mese per mese</string>
+    <string name="sub_plan_yearly_title">Banco Annuale</string>
+    <string name="sub_plan_yearly_price">$19.99 / anno</string>
+    <string name="sub_plan_yearly_sub">Suite Pro completa fatturata annualmente</string>
+    <string name="sub_plan_yearly_badge" formatted="false">RISPARMIA 44%</string>
+    <string name="sub_plan_lifetime_title">Licenza A Vita</string>
+    <string name="sub_plan_lifetime_price">$39.99 una tantum</string>
+    <string name="sub_plan_lifetime_sub">Sblocco permanente senza costi ricorrenti</string>
+    <string name="sub_plan_lifetime_badge">MIGLIOR VALORE</string>
+    <string name="sub_btn_unlocked">OhmBench Pro Sbloccato</string>
+    <string name="sub_btn_continue_with">Continua con %1$s</string>
+    <string name="sub_btn_restore">Ripristina acquisti</string>
+    <string name="sub_btn_manage_play">Gestisci su Play</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_cloud">Sincro Cloud Banco</string>
+    <string name="auth_title_offline">Privacy Offline</string>
+    <string name="auth_btn_continue_offline">Continua offline (Nessun account)</string>
+    <string name="auth_btn_return_workbench">Torna al banco</string>
+    <string name="auth_hero_title_cloud">Sincronizza calcoli e BOM</string>
+    <string name="auth_hero_title_offline" formatted="false">Banco FOSS 100% Offline</string>
+    <string name="auth_hero_desc_cloud">Il backup cloud opzionale sincronizza calcoli, componenti BOM e preferenze tra dispositivi Android. Tutti gli strumenti base funzionano sempre offline.</string>
+    <string name="auth_hero_desc_offline">Questa versione open-source funziona senza permessi di rete né account cloud. I tuoi dati restano privati sul dispositivo.</string>
+    <string name="auth_btn_create_cloud">Crea account cloud</string>
+    <string name="auth_btn_sign_in_email">Accedi con E-mail</string>
+    <string name="auth_btn_google">Continua con Google</string>
+    <string name="auth_divider_or_email">OPPURE CON E-MAIL</string>
+    <string name="auth_label_name">Nome visualizzato (opzionale)</string>
+    <string name="auth_label_email">Indirizzo e-mail</string>
+    <string name="auth_label_password_create">Password (6+ caratteri)</string>
+    <string name="auth_label_password">Password</string>
+    <string name="auth_cd_hide_password">Nascondi password</string>
+    <string name="auth_cd_show_password">Mostra password</string>
+    <string name="auth_btn_forgot_password">Password dimenticata?</string>
+    <string name="auth_tab_sign_in">Accedi</string>
+    <string name="auth_tab_create_account">Crea account</string>
+    <string name="auth_preview_env_note">Ambiente di anteprima: accede a una sessione locale per testare flussi di sincronizzazione e account.</string>
+    <string name="auth_foss_card_title">Zero Cloud e Zero Tracker</string>
+    <string name="auth_foss_card_desc">OhmBench FOSS rimuove tutti gli SDK cloud e permessi internet. Usa Backup JSON, BOM CSV o PDF schematico in Banco e Impostazioni.</string>
+    <string name="auth_reset_title">Reimposta password</string>
+    <string name="auth_reset_desc">Inserisci l\'indirizzo e-mail del tuo account per ricevere il link di reimpostazione.</string>
+    <string name="auth_reset_send">Invia link</string>
+</resources>

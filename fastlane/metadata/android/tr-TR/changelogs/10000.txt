@@ -1,0 +1,7 @@
+OhmBench ilk v1.0.0 sürümü:
+- Direnç renk kodu ve SMD çözücüler
+- Ohm yasası, gerilim bölücü ve LED hesaplayıcıları
+- Gelişmiş 555 zamanlayıcı ve PCB hat genişliği araçları
+- BOM yöneticisi ve kayıtlı hesaplama arşivi
+- Glance widget ve Hızlı Ayarlar kutucuğu
+- %100 çevrimdışı ve reklamsız

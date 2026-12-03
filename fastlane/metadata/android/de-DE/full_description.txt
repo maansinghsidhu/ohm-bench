@@ -1,0 +1,25 @@
+OhmBench (`io.appfactory.ohmbench`) ist deine Offline-Elektronikwerkbank, entwickelt für Elektroingenieure, Maker, Bastler und Studierende. Ob du im Labor eine Leiterplatte debuggst, eine Analogschaltung entwirfst oder unterwegs präzise Widerstandswerte berechnest – OhmBench liefert sofortige, exakte Ergebnisse ganz ohne Internet und ohne Werbung.
+
+### 🛠️ Kostenlose Basisfunktionen
+- **Widerstands-Farbcode-Decoder**: Dekodiere sofort 4-, 5- und 6-Ring-Widerstände samt exakter Werte, Toleranzen und Temperaturkoeffizienten.
+- **SMD-Widerstands-Decoder**: Entschlüssle mühelos EIA-24-, EIA-96- und 3-/4-stellige SMD-Codes.
+- **Ohmsches-Gesetz-Rechner**: Berechne Spannung ($V$), Strom ($I$), Widerstand ($R$) und Leistung ($P$) aus zwei beliebigen bekannten Größen.
+- **Spannungsteiler-Rechner**: Bestimme schnell Ausgangsspannungen und Teilerverhältnisse.
+- **LED-Vorwiderstands-Rechner**: Schütze LEDs durch exakte Berechnung des Strombegrenzungswiderstands.
+
+### ⚡ Pro-Werkbank-Werkzeuge
+- **555-Timer-Rechner**: Entwirf astabile und monostabile Multivibrator-Schaltungen mit Live-Berechnung von Frequenz, Periode und Tastgrad.
+- **PCB-Leiterbahnbreiten-Rechner**: Schätze erforderliche Leiterbahnbreiten für sichere Erwärmung nach IPC-2221.
+- **BOM-Manager & CSV-/PDF-Export**: Erstelle, organisiere und exportiere Stücklisten mit Referenzbezeichnern und Bauformen.
+- **Archiv gespeicherter Berechnungen**: Speichere häufige Berechnungen und rufe sie jederzeit wieder ab.
+
+### 🚀 Native Android-Funktionen
+- **Glance-Widget**: Lege einen schnellen Widerstands-Decoder oder Rechner direkt auf deinen Startbildschirm.
+- **Schnelleinstellungs-Kachel**: Greife direkt aus den Schnelleinstellungen auf Werkbank-Tools zu.
+- **App-Verknüpfungen**: Drücke lange auf das App-Symbol für den Direktstart deiner Lieblingsrechner.
+
+### 🔒 Datenschutz & Open-Source-Garantie
+- **100 % Offline-First**: Funktioniert in der FOSS-Variante vollständig offline ohne Netzwerk-Berechtigungen.
+- **Optionale Cloud-Sicherung & Sync**: Optionaler Google- oder E-Mail-Login mit Cloud-Backup in der Play-Variante.
+- **Null Werbung & null Tracker**: Klare Material-3-Oberfläche ohne aufdringliche Werbung oder Telemetrie.
+- **Open Source**: Transparent unter der Apache-2.0-Lizenz entwickelt.

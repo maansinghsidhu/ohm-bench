@@ -1,5 +1,6 @@
 package io.appfactory.ohmbench.ui.screens.subscription
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,11 +45,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.platform.AppTier
 import io.appfactory.ohmbench.platform.DistributionInfo
+import io.appfactory.ohmbench.ui.UiText
 import io.appfactory.ohmbench.ui.components.ProBadgeChip
 import io.appfactory.ohmbench.ui.components.SilkscreenCard
 import io.appfactory.ohmbench.ui.screens.bench.ShareHelper
@@ -57,21 +60,38 @@ import io.appfactory.ohmbench.ui.theme.MonoMetricStyle
 
 private enum class BillingPlanOption(
     val id: String,
-    val title: String,
-    val price: String,
-    val subtitle: String,
-    val badge: String? = null,
+    @StringRes val titleRes: Int,
+    @StringRes val priceRes: Int,
+    @StringRes val subtitleRes: Int,
+    @StringRes val badgeRes: Int? = null,
 ) {
-    MONTHLY("monthly", "Monthly Lab", "$2.99 / mo", "Flexible month-to-month access"),
-    YEARLY("yearly", "Annual Workbench", "$19.99 / yr", "Full Pro suite billed yearly", "SAVE 44%"),
-    LIFETIME("lifetime", "Lifetime License", "$39.99 once", "Permanent unlock, zero recurring fees", "BEST VALUE"),
+    MONTHLY(
+        "monthly",
+        R.string.sub_plan_monthly_title,
+        R.string.sub_plan_monthly_price,
+        R.string.sub_plan_monthly_sub,
+    ),
+    YEARLY(
+        "yearly",
+        R.string.sub_plan_yearly_title,
+        R.string.sub_plan_yearly_price,
+        R.string.sub_plan_yearly_sub,
+        R.string.sub_plan_yearly_badge,
+    ),
+    LIFETIME(
+        "lifetime",
+        R.string.sub_plan_lifetime_title,
+        R.string.sub_plan_lifetime_price,
+        R.string.sub_plan_lifetime_sub,
+        R.string.sub_plan_lifetime_badge,
+    ),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SubscriptionScreen(
     currentTier: AppTier,
-    statusMessage: String?,
+    statusMessage: UiText?,
     onActivatePlan: (String) -> Unit,
     onRestorePurchases: () -> Unit,
     onOpenPrivacy: () -> Unit,
@@ -87,7 +107,7 @@ fun SubscriptionScreen(
 
     LaunchedEffect(statusMessage) {
         statusMessage?.let { msg ->
-            snackbarHostState.showSnackbar(msg)
+            snackbarHostState.showSnackbar(msg.resolve(context))
             onClearStatusMessage()
         }
     }
@@ -144,10 +164,10 @@ private fun SubscriptionTopBar(onBack: () -> Unit) {
                 onClick = onBack,
                 modifier = Modifier.testTag("subscription_back_button"),
             ) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
             }
         },
-        title = { Text("OhmBench Plans", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        title = { Text(stringResource(R.string.sub_screen_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
     )
 }
 
@@ -173,7 +193,7 @@ private fun CurrentPlanStatusCard(isPro: Boolean) {
                         tint = if (isPro) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
                     )
                     Text(
-                        text = if (isPro) "OhmBench Pro Active" else "OhmBench Free",
+                        text = stringResource(if (isPro) R.string.sub_status_pro else R.string.sub_status_free),
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -182,14 +202,7 @@ private fun CurrentPlanStatusCard(isPro: Boolean) {
                 ProBadgeChip(isProUnlocked = isPro)
             }
             Text(
-                text =
-                if (isPro) {
-                    "All Pro calculators, 555/Bode oscilloscope simulators, BOM CSV/PDF exports, and AI " +
-                        "Circuit Advisor are unlocked."
-                } else {
-                    "Core resistor, SMD/EIA-96, Ohm's law, LED, and pinout tools are free forever with zero ads. " +
-                        "Upgrade for precision engineering simulators & BOM export."
-                },
+                text = stringResource(if (isPro) R.string.sub_status_pro_desc else R.string.sub_status_free_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -201,18 +214,18 @@ private fun CurrentPlanStatusCard(isPro: Boolean) {
 private fun PlanComparisonCard() {
     val freeFeatures =
         listOf(
-            "4, 5 & 6-band axial resistor decoder + reverse lookup",
-            "SMD 3/4-digit, R-notation & 96-entry EIA-96 decoder",
-            "Ohm's Law, Series/Parallel R-C & LED resistor solver",
-            "Offline pinout reference cards (555, LM317, MOSFET, ESP32)",
+            R.string.sub_free_f1,
+            R.string.sub_free_f2,
+            R.string.sub_free_f3,
+            R.string.sub_free_f4,
         )
     val proFeatures =
         listOf(
-            "Voltage Divider optimal E12/E24/E96 resistor pair finder",
-            "555 Timer astable/monostable & RC/RL/LC Bode oscilloscope",
-            "IPC-2221 PCB trace width, via & battery runtime estimator",
-            "Project BOM notebook with CSV & printable Schematic PDF export",
-            "AI Circuit & Component Advisor (Gemini in Play / heuristic in FOSS)",
+            R.string.sub_pro_f1,
+            R.string.sub_pro_f2,
+            R.string.sub_pro_f3,
+            R.string.sub_pro_f4,
+            R.string.sub_pro_f5,
         )
 
     SilkscreenCard {
@@ -220,12 +233,20 @@ private fun PlanComparisonCard() {
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Free vs OhmBench Pro", style = MaterialTheme.typography.titleMedium)
-            Text("FREE CORE (ALWAYS AD-FREE)", style = MonoCaptionStyle, color = MaterialTheme.colorScheme.primary)
-            freeFeatures.forEach { FeatureBulletRow(text = it, isProFeature = false) }
+            Text(stringResource(R.string.sub_compare_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(R.string.sub_compare_free_header),
+                style = MonoCaptionStyle,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            freeFeatures.forEach { FeatureBulletRow(text = stringResource(it), isProFeature = false) }
             HorizontalDivider()
-            Text("OHMBENCH PRO", style = MonoCaptionStyle, color = MaterialTheme.colorScheme.secondary)
-            proFeatures.forEach { FeatureBulletRow(text = it, isProFeature = true) }
+            Text(
+                stringResource(R.string.sub_compare_pro_header),
+                style = MonoCaptionStyle,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            proFeatures.forEach { FeatureBulletRow(text = stringResource(it), isProFeature = true) }
         }
     }
 }
@@ -250,7 +271,7 @@ private fun FeatureBulletRow(text: String, isProFeature: Boolean) {
 @Composable
 private fun PricingOptionsCard(selectedPlan: BillingPlanOption, onSelectPlan: (BillingPlanOption) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Choose Your Plan", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.sub_choose_plan), style = MaterialTheme.typography.titleMedium)
         BillingPlanOption.entries.forEach { option ->
             PricingOptionRow(
                 option = option,
@@ -298,18 +319,18 @@ private fun PricingOptionRow(option: BillingPlanOption, selected: Boolean, onCli
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        text = option.title,
+                        text = stringResource(option.titleRes),
                         style = MaterialTheme.typography.titleSmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    option.badge?.let { badge ->
+                    option.badgeRes?.let { badgeRes ->
                         Surface(
                             shape = MaterialTheme.shapes.extraSmall,
                             color = MaterialTheme.colorScheme.primaryContainer,
                         ) {
                             Text(
-                                text = badge,
+                                text = stringResource(badgeRes),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -319,7 +340,7 @@ private fun PricingOptionRow(option: BillingPlanOption, selected: Boolean, onCli
                     }
                 }
                 Text(
-                    text = option.subtitle,
+                    text = stringResource(option.subtitleRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -327,7 +348,7 @@ private fun PricingOptionRow(option: BillingPlanOption, selected: Boolean, onCli
                 )
             }
             Text(
-                text = option.price,
+                text = stringResource(option.priceRes),
                 style = MonoMetricStyle,
                 color = MaterialTheme.colorScheme.secondary,
                 maxLines = 1,
@@ -344,6 +365,7 @@ private fun SubscriptionBottomActionBar(
     onRestorePurchases: () -> Unit,
     onManagePlaySubscription: () -> Unit,
 ) {
+    val selectedTitle = stringResource(selectedPlan.titleRes)
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         tonalElevation = 3.dp,
@@ -357,11 +379,16 @@ private fun SubscriptionBottomActionBar(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Button(
-                onClick = { onActivatePlan(selectedPlan.title) },
+                onClick = { onActivatePlan(selectedTitle) },
                 modifier = Modifier.fillMaxWidth().testTag("subscription_upgrade_button"),
             ) {
                 Text(
-                    text = if (isPro) "OhmBench Pro Unlocked" else "Continue with ${selectedPlan.title}",
+                    text =
+                    if (isPro) {
+                        stringResource(R.string.sub_btn_unlocked)
+                    } else {
+                        stringResource(R.string.sub_btn_continue_with, selectedTitle)
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -374,14 +401,18 @@ private fun SubscriptionBottomActionBar(
                     onClick = onRestorePurchases,
                     modifier = Modifier.weight(1f).testTag("subscription_restore_button"),
                 ) {
-                    Text("Restore Purchases", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.sub_btn_restore), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (!DistributionInfo.IS_FOSS) {
                     OutlinedButton(
                         onClick = onManagePlaySubscription,
                         modifier = Modifier.weight(1f).testTag("subscription_manage_button"),
                     ) {
-                        Text("Manage in Play", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            stringResource(R.string.sub_btn_manage_play),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }
@@ -396,10 +427,10 @@ private fun LegalFooterLinksRow(onOpenTerms: () -> Unit, onOpenPrivacy: () -> Un
         horizontalArrangement = Arrangement.Center,
     ) {
         TextButton(onClick = onOpenTerms, modifier = Modifier.testTag("subscription_terms_button")) {
-            Text("Terms of Service", maxLines = 1)
+            Text(stringResource(R.string.legal_terms_of_service), maxLines = 1)
         }
         TextButton(onClick = onOpenPrivacy, modifier = Modifier.testTag("subscription_privacy_button")) {
-            Text("Privacy Policy", maxLines = 1)
+            Text(stringResource(R.string.legal_privacy_policy), maxLines = 1)
         }
     }
 }

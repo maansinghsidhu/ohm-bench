@@ -25,8 +25,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.ui.theme.MonoCaptionStyle
 import io.appfactory.ohmbench.ui.theme.MonoMetricStyle
 
@@ -98,7 +100,7 @@ fun ProBadgeChip(isProUnlocked: Boolean, modifier: Modifier = Modifier) {
                 },
             )
             Text(
-                text = if (isProUnlocked) "PRO" else "PRO LOCKED",
+                text = stringResource(if (isProUnlocked) R.string.pro_badge_unlocked else R.string.pro_badge_locked),
                 style = MaterialTheme.typography.labelSmall,
                 color =
                 if (isProUnlocked) {
@@ -152,7 +154,7 @@ fun ProUpgradeGateCard(
                     modifier = Modifier.testTag("pro_gate_unlock_button"),
                 ) {
                     Text(
-                        text = "Try OhmBench Pro",
+                        text = stringResource(R.string.pro_gate_try_pro),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -163,7 +165,7 @@ fun ProUpgradeGateCard(
                         modifier = Modifier.testTag("pro_gate_view_plans_button"),
                     ) {
                         Text(
-                            text = "Compare Plans",
+                            text = stringResource(R.string.pro_gate_compare_plans),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )

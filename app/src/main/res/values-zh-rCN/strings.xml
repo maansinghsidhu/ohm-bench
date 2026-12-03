@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">欧姆工作台</string>
+    <string name="qs_tile_resistor">电阻解码器</string>
+    <string name="widget_description">快速电阻色环与欧姆定律参考</string>
+    <string name="shortcut_resistor_short">电阻色环</string>
+    <string name="shortcut_resistor_long">解码 4/5/6 色环电阻</string>
+    <string name="shortcut_smd_short">贴片解码</string>
+    <string name="shortcut_smd_long">解码 SMD 与 EIA-96 贴片电阻</string>
+    <string name="shortcut_led_short">LED 电阻</string>
+    <string name="shortcut_led_long">LED 限流电阻计算器</string>
+
+    <!-- Widget -->
+    <string name="widget_header">欧姆工作台实验室</string>
+    <string name="widget_ohms_law">欧姆定律: V = I·R  |  P = V·I = I²R</string>
+    <string name="widget_btn_bands">[色环]</string>
+    <string name="widget_btn_smd">[贴片]</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_resistor">色环</string>
+    <string name="nav_smd">贴片</string>
+    <string name="nav_calc">计算</string>
+    <string name="nav_lab">实验室</string>
+    <string name="nav_bench">工作台</string>
+    <string name="cd_settings_and_account">设置与账户</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_continue">继续</string>
+    <string name="action_save_to_bench">保存到工作台</string>
+    <string name="pro_badge_unlocked">PRO</string>
+    <string name="pro_badge_locked">PRO 锁定</string>
+    <string name="pro_gate_try_pro">试用 OhmBench Pro</string>
+    <string name="pro_gate_compare_plans">对比方案</string>
+    <string name="calc_tool_pro_suffix">%1$s • PRO</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_dark">阻焊深色</string>
+    <string name="theme_light">羊皮纸浅色</string>
+    <string name="language_system_default">跟随系统</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+
+    <!-- Domain Models & Engines -->
+    <string name="band_count_4">4环</string>
+    <string name="band_count_5">5环</string>
+    <string name="band_count_6">6环</string>
+    <string name="eseries_e12" formatted="false">E12 (±10%)</string>
+    <string name="eseries_e24" formatted="false">E24 (±5%)</string>
+    <string name="eseries_e96" formatted="false">E96 (±1%)</string>
+    <string name="color_black">黑</string>
+    <string name="color_brown">棕</string>
+    <string name="color_red">红</string>
+    <string name="color_orange">橙</string>
+    <string name="color_yellow">黄</string>
+    <string name="color_green">绿</string>
+    <string name="color_blue">蓝</string>
+    <string name="color_violet">紫</string>
+    <string name="color_grey">灰</string>
+    <string name="color_white">白</string>
+    <string name="color_gold">金</string>
+    <string name="color_silver">银</string>
+    <string name="band_role_first_digit">第1位有效数字</string>
+    <string name="band_role_second_digit">第2位有效数字</string>
+    <string name="band_role_third_digit">第3位有效数字</string>
+    <string name="band_role_multiplier">倍率</string>
+    <string name="band_role_tolerance">误差</string>
+    <string name="band_role_temp_co">温度系数</string>
+    <string name="smd_format_three_digit">3位数码</string>
+    <string name="smd_format_four_digit">4位数码</string>
+    <string name="smd_format_r_notation">R 标记法</string>
+    <string name="smd_format_eia_96" formatted="false">EIA-96 (1%)</string>
+    <string name="smd_format_zero_ohm">0 Ω 跳线</string>
+    <string name="smd_tol_zero_ohm">跳线 (&lt; 50 mΩ)</string>
+    <string name="smd_tol_eia96" formatted="false">±1% (E96 精密)</string>
+    <string name="smd_tol_r_notation" formatted="false">±1% 至 ±5%</string>
+    <string name="smd_tol_three_digit" formatted="false">±5% (标准)</string>
+    <string name="smd_tol_four_digit" formatted="false">±1% (精密)</string>
+    <string name="smd_exp_zero_ohm">用于 PCB 走线跨接的零欧姆贴片跳线。</string>
+    <string name="smd_exp_eia96">EIA-96 代码 %1$s = %2$d × %3$s</string>
+    <string name="smd_exp_r_notation">小数点标记 \'%1$s\' 表示 %2$s。</string>
+    <string name="smd_exp_digit">%1$d × 10^%2$d = %3$s</string>
+    <string name="filter_rc_low_pass">RC 低通</string>
+    <string name="filter_rc_high_pass">RC 高通</string>
+    <string name="filter_rl_low_pass">RL 低通</string>
+    <string name="filter_lc_resonant">LC 谐振</string>
+    <string name="timer_astable">无稳态 (振荡器)</string>
+    <string name="timer_monostable">单稳态 (单脉冲)</string>
+    <string name="advisor_topic_resistor">E系列代换</string>
+    <string name="advisor_topic_thermal">热与功率降额</string>
+    <string name="advisor_topic_timer_filter">555 与 RC 滤波调优</string>
+    <string name="advisor_topic_pcb_power">PCB 线宽与电池</string>
+    <string name="advisor_source_gemini">Gemini AI 逻辑</string>
+    <string name="advisor_source_offline">离线实验室启发式</string>
+    <string name="advisor_source_local_preview">本地预览启发式</string>
+    <string name="auth_provider_none">离线</string>
+    <string name="auth_provider_local_preview">预览会话</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">邮箱</string>
+    <string name="wattage_1_16">1/16 W (0402 贴片)</string>
+    <string name="wattage_1_10">1/10 W (0603 贴片)</string>
+    <string name="wattage_1_8">1/8 W (0805 贴片)</string>
+    <string name="wattage_1_4">1/4 W (直插 / 1206)</string>
+    <string name="wattage_1_2">1/2 W (直插)</string>
+    <string name="wattage_1">1 W (功率膜)</string>
+    <string name="wattage_2">2 W (金属氧化膜)</string>
+    <string name="wattage_5">5 W (线绕)</string>
+    <string name="wattage_10_plus">10 W+ (散热器)</string>
+    <string name="wattage_na">不适用</string>
+
+    <!-- Resistor Screen -->
+    <string name="resistor_onboarding_tip" formatted="false">点击电阻本体色环或下方色块即可即时解码。100% 离线，无广告。</string>
+    <string name="resistor_cd_dismiss_tip">关闭提示</string>
+    <string name="resistor_cd_save">保存计算到工作台</string>
+    <string name="resistor_ppm_suffix"> • %1$d ppm/°C</string>
+    <string name="resistor_band_chip_label">环%1$d: %2$s</string>
+    <string name="resistor_band_palette_title">第 %1$d 环 — %2$s</string>
+    <string name="resistor_reverse_title">阻值反查色环</string>
+    <string name="resistor_reverse_label">欧姆 (如 4.7k, 220, 1M)</string>
+    <string name="resistor_reverse_find">查找</string>
+    <string name="resistor_standard_series_title">最接近的 E 系列标准阻值</string>
+    <string name="resistor_series_pill_label">%1$s (%2$s)</string>
+    <string name="resistor_error_invalid">请输入有效阻值 (如 4.7k, 220, 1M)</string>
+    <string name="resistor_error_range">超出标准色环范围 (0.1 Ω – 999 GΩ)</string>
+    <string name="resistor_saved_banner">已保存 %1$s 到工作台</string>
+    <string name="resistor_canvas_cd">带有 %2$s 色环的交互式 %1$s 轴向电阻</string>
+
+    <!-- SMD Screen -->
+    <string name="smd_presets_title">常用 SMD 预设 (3位、4位、R标记、EIA-96)</string>
+    <string name="smd_input_label">SMD 丝印 (如 472, 4R7, 01C, 1002)</string>
+    <string name="smd_invalid_hint">请输入有效的 3位数码 (472)、4位数码 (1002)、R标记 (4R7) 或 EIA-96 (01C) 代码。</string>
+    <string name="smd_cd_save">保存 SMD 读数到工作台</string>
+    <string name="smd_metric_format">格式</string>
+    <string name="smd_metric_tolerance">精度</string>
+    <string name="smd_eia96_ref_title" formatted="false">EIA-96 1% 字母倍率表 (96项标准)</string>
+    <string name="smd_saved_banner">已保存 SMD %1$s 到工作台</string>
+    <string name="smd_canvas_cd">标有 %1$s 的 SMD 贴片电阻</string>
+
+    <!-- Calc Screen -->
+    <string name="calc_tool_ohms_law">欧姆定律</string>
+    <string name="calc_tool_series_parallel">串并联</string>
+    <string name="calc_tool_led">LED</string>
+    <string name="calc_tool_divider">分压</string>
+    <string name="calc_tool_pcb_battery">PCB 与电池</string>
+    <string name="calc_gate_divider_title">分压器 E 系列优化器</string>
+    <string name="calc_gate_divider_desc" formatted="false">查找按最小误差%和静态电流排序的精确 E12/E24/E96 双电阻组合。</string>
+    <string name="calc_gate_pcb_title">IPC-2221 PCB 线宽与电池续航</string>
+    <string name="calc_gate_pcb_desc">计算外层/内层覆铜走线宽度、过孔载流能力及占空比电池续航。</string>
+    <string name="ohms_title">欧姆定律与功率求解 (输入任意2项)</string>
+    <string name="ohms_label_voltage">电压 (V)</string>
+    <string name="ohms_label_current">电流 (mA)</string>
+    <string name="ohms_label_resistance">电阻 (Ω/k)</string>
+    <string name="ohms_label_power">功率 (W)</string>
+    <string name="ohms_hint_enter_two">输入任意两个正数以求解 V、I、R 和 P。</string>
+    <string name="ohms_metric_voltage">电压</string>
+    <string name="ohms_metric_current">电流</string>
+    <string name="ohms_metric_resistance">电阻</string>
+    <string name="ohms_metric_power">功率</string>
+    <string name="ohms_metric_recommended_rating">建议额定功率 (2倍余量)</string>
+    <string name="sp_title_capacitors">电容 (µF)</string>
+    <string name="sp_title_resistors">电阻 (Ω)</string>
+    <string name="sp_cap_mode">电容模式</string>
+    <string name="sp_values_label">数值 (如 1000, 2200, 4700)</string>
+    <string name="sp_metric_series">串联等效</string>
+    <string name="sp_metric_parallel">并联等效</string>
+    <string name="led_title">LED 限流电阻</string>
+    <string name="led_label_vs">电源 Vs (V)</string>
+    <string name="led_label_vf">压降 Vf (V)</string>
+    <string name="led_label_if">电流 If (mA)</string>
+    <string name="led_label_count">串联 LED 数量</string>
+    <string name="led_preset_red">红光 2.0V</string>
+    <string name="led_preset_green">绿光 2.2V</string>
+    <string name="led_preset_white">白光 3.2V</string>
+    <string name="led_metric_nearest_e24">最接近 E24</string>
+    <string name="led_metric_exact_r">精确阻值</string>
+    <string name="led_metric_actual_i">实际电流</string>
+    <string name="led_metric_wattage">建议功率</string>
+    <string name="led_save_button">保存 LED 规格</string>
+    <string name="led_warning_under_voltage">电源电压 (%1$s) 必须高于串联 LED 总正向压降 (%2$s)。</string>
+    <string name="led_warning_low_headroom">压差余量较小 (&lt; 0.5 V): LED 电流对电源波动较敏感。</string>
+    <string name="div_label_vin">输入 Vin (V)</string>
+    <string name="div_label_vout">目标 Vout (V)</string>
+    <string name="div_empty_hint">请输入 Vin &gt; 目标 Vout &gt; 0 以计算标准电阻对。</string>
+    <string name="div_match_vout_format">Vout: %1$s (误差 %2$s) • Iq: %3$s</string>
+    <string name="div_save_button">保存最佳配对</string>
+    <string name="pcb_card_title">IPC-2221 PCB 走线与过孔</string>
+    <string name="pcb_label_current">电流 (A)</string>
+    <string name="pcb_label_rise">温升 (°C)</string>
+    <string name="pcb_label_copper">铜厚 (oz)</string>
+    <string name="pcb_metric_external">外层走线</string>
+    <string name="pcb_metric_internal">内层走线</string>
+    <string name="pcb_metric_via">0.3 mm 镀通孔载流量</string>
+    <string name="pcb_save_button">保存 PCB 规格</string>
+    <string name="batt_card_title" formatted="false">电池续航估算器 (85% 可用)</string>
+    <string name="batt_label_cap">容量 (mAh)</string>
+    <string name="batt_label_active">工作 (mA)</string>
+    <string name="batt_label_sleep">休眠 (mA)</string>
+    <string name="batt_label_duty" formatted="false">占空比 (%)</string>
+    <string name="batt_metric_hours">续航 (小时)</string>
+    <string name="batt_metric_days">续航 (天)</string>
+    <string name="batt_save_button">保存电池规格</string>
+    <string name="calc_saved_banner">已保存 %1$s 计算到工作台</string>
+    <string name="calc_saved_battery_banner">已保存电池续航到工作台</string>
+
+    <!-- Lab Screen & Pinouts -->
+    <string name="lab_tab_pinouts">引脚图</string>
+    <string name="lab_tab_simulator">555 与滤波器</string>
+    <string name="lab_tab_ai_advisor">AI 顾问</string>
+    <string name="lab_gate_sim_title">555 定时器与 RC/RLC 示波器仿真</string>
+    <string name="lab_gate_sim_desc">实时无稳态/单稳态波形（输出与电容充放电曲线）及 RC/RL/LC 波特图幅频响应。</string>
+    <string name="lab_gate_ai_title">AI 电路与元器件顾问</string>
+    <string name="lab_gate_ai_desc">推荐 E 系列电阻代换、热降额及 555/RC 滤波器调优（Play 版用 Gemini，FOSS 版用本地算法）。</string>
+    <string name="pinout_search_label">筛选引脚图 (555, LM317, 7805, MOSFET, ESP32)</string>
+    <string name="pinout_empty_match">未找到匹配 \"%1$s\" 的引脚卡片。请尝试 555、LM317、MOSFET 或 ESP32。</string>
+    <string name="timer_555_title">555 定时器示波器</string>
+    <string name="timer_label_r1">R1 (Ω/k)</string>
+    <string name="timer_label_r2">R2 (Ω/k)</string>
+    <string name="timer_label_c">C (µF)</string>
+    <string name="timer_legend">绿: Pin 3 OUT  |  青: Pin 2/6 Vcap  |  金: 1/3 与 2/3 Vcc</string>
+    <string name="timer_metric_freq">频率</string>
+    <string name="timer_metric_duty">占空比</string>
+    <string name="timer_metric_thigh">高电平 T-High</string>
+    <string name="timer_metric_tlow">低电平 T-Low</string>
+    <string name="timer_save_button">保存 555 时序</string>
+    <string name="timer_canvas_cd">555 定时器输出方波与电容电压示波器</string>
+    <string name="filter_bode_title">RC / RL / LC 滤波器波特图</string>
+    <string name="filter_label_r">R (Ω/k)</string>
+    <string name="filter_label_c">C (nF)</string>
+    <string name="filter_label_l">L (mH)</string>
+    <string name="filter_metric_cutoff">截止频率 / f0</string>
+    <string name="filter_metric_tau">时间常数 (τ)</string>
+    <string name="filter_save_button">保存滤波器规格</string>
+    <string name="filter_canvas_cd">滤波器波特幅频响应图</string>
+    <string name="advisor_engine_cloud">引擎: Firebase AI Logic (Gemini) + 离线回退</string>
+    <string name="advisor_engine_offline" formatted="false">引擎: 100% 离线实验室启发式顾问 (无需云端)</string>
+    <string name="advisor_label_target">目标值 (如 3.75k, 220, 1kHz)</string>
+    <string name="advisor_label_notes">电路备注 (电源轨、封装、精度)</string>
+    <string name="advisor_btn_analyze">分析电路</string>
+    <string name="lab_saved_timer_banner">已保存 555 定时器结果到工作台</string>
+    <string name="lab_saved_filter_banner">已保存滤波器波特图结果到工作台</string>
+
+    <!-- Pinout Catalog -->
+    <string name="pinout_ne555_title">NE555 / LM555 定时器</string>
+    <string name="pinout_ne555_summary">精密无稳态振荡器与单稳态脉冲发生器。</string>
+    <string name="pinout_ne555_p1">接地参考 (0 V)</string>
+    <string name="pinout_ne555_p2">触发输入 (&lt; 1/3 Vcc 有效)</string>
+    <string name="pinout_ne555_p3">推挽输出级</string>
+    <string name="pinout_ne555_p4">低电平有效复位 (不用时接 Vcc)</string>
+    <string name="pinout_ne555_p5">控制电压 (通过 10 nF 电容退耦至 GND)</string>
+    <string name="pinout_ne555_p6">阈值输入 (&gt; 2/3 Vcc 复位)</string>
+    <string name="pinout_ne555_p7">开漏放电晶体管</string>
+    <string name="pinout_ne555_p8">正电源 (+4.5 V 至 +16 V)</string>
+    <string name="pinout_lm317_title">LM317 可调稳压器</string>
+    <string name="pinout_lm317_summary">1.25 V 至 37 V 线性正电压稳压器 (Vout = 1.25 × (1 + R2/R1))。</string>
+    <string name="pinout_lm317_p1">调整脚 (比 Vout 低 1.25 V)</string>
+    <string name="pinout_lm317_p2">稳压输出 (与金属散热片连通)</string>
+    <string name="pinout_lm317_p3">未稳压直流输入 (Vin &gt;= Vout + 2.5 V)</string>
+    <string name="pinout_78xx_title">7805 / 78xx 固定稳压器</string>
+    <string name="pinout_78xx_summary">固定正电压线性稳压器 (+5 V, +9 V, +12 V)。</string>
+    <string name="pinout_78xx_p1">输入电压 (接 0.33 µF 旁路电容至 GND)</string>
+    <string name="pinout_78xx_p2">接地参考 (与金属散热片连通)</string>
+    <string name="pinout_78xx_p3">固定稳压输出 (接 0.1 µF 电容至 GND)</string>
+    <string name="pinout_mosfet_title">N沟道 MOSFET (IRLZ44N / IRF540)</string>
+    <string name="pinout_mosfet_summary">逻辑电平或功率低边开关管 (G-D-S)。</string>
+    <string name="pinout_mosfet_p1">栅极 — 电压控制输入 (高阻抗)</string>
+    <string name="pinout_mosfet_p2">漏极 — 接负载低边 (散热片)</string>
+    <string name="pinout_mosfet_p3">源极 — 接系统 GND</string>
+    <string name="pinout_esp32_title">ESP32 DevKitC 常用引脚</string>
+    <string name="pinout_esp32_summary">3.3 V 逻辑 Wi-Fi/BLE MCU — 启动时避免占用 Strapping 引脚。</string>
+    <string name="pinout_esp32_p1">默认 I2C 数据 (4.7 kΩ 上拉至 3.3 V)</string>
+    <string name="pinout_esp32_p2">默认 I2C 时钟 (4.7 kΩ 上拉至 3.3 V)</string>
+    <string name="pinout_esp32_p3">VSPI 时钟</string>
+    <string name="pinout_esp32_p4">VSPI 主机输出</string>
+    <string name="pinout_esp32_p5">VSPI 主机输入</string>
+    <string name="pinout_esp32_p6">仅输入引脚 (无内部上拉)</string>
+    <string name="pinout_arduino_title">Arduino Uno / Nano 引脚</string>
+    <string name="pinout_arduino_summary">经典 5 V 原型开发引脚，支持 I2C、SPI、UART 与 PWM。</string>
+    <string name="pinout_arduino_p1">硬件串口 (USB 烧录时请断开)</string>
+    <string name="pinout_arduino_p2">8位定时器 PWM 输出 (~490 / 980 Hz)</string>
+    <string name="pinout_arduino_p3">SS(10), MOSI(11), MISO(12), SCK(13)</string>
+    <string name="pinout_arduino_p4">SDA (A4) 与 SCL (A5)</string>
+    <string name="pinout_arduino_p5">DC 插座 / 板载 5 V LDO 原始输入</string>
+
+    <!-- Bench Screen & ViewModel -->
+    <string name="bench_gate_bom_title">项目 BOM 清单与 CSV/PDF 导出</string>
+    <string name="bench_gate_bom_desc">管理元器件清单（位号、参数、封装、数量），并离线导出 CSV 或可打印原理图规格 PDF。</string>
+    <string name="bench_bom_title">项目 BOM 清单</string>
+    <string name="bench_bom_label_project">项目</string>
+    <string name="bench_bom_label_refdes">位号</string>
+    <string name="bench_bom_label_value">参数</string>
+    <string name="bench_bom_label_pkg">封装</string>
+    <string name="bench_bom_label_qty">数量</string>
+    <string name="bench_bom_btn_add">添加元件</string>
+    <string name="bench_bom_btn_csv">CSV</string>
+    <string name="bench_bom_btn_pdf">PDF</string>
+    <string name="bench_bom_empty">暂无 BOM 元件。点击“添加元件”记录物料以便导出 CSV/PDF。</string>
+    <string name="bench_bom_cd_delete">删除 BOM 项</string>
+    <string name="bench_saved_calcs_title">已保存的计算记录 (%1$d)</string>
+    <string name="bench_saved_calcs_empty">收藏任意色环、SMD、欧姆定律、LED 或 555 计算结果，建立离线工作台日志。</string>
+    <string name="bench_saved_calcs_cd_delete">删除计算记录</string>
+    <string name="bench_settings_card_title">工作台与账户</string>
+    <string name="bench_account_summary_foss" formatted="false">离线本地存储 (100% FOSS)</string>
+    <string name="bench_account_summary_play_offline">离线本地模式 • 可选云同步</string>
+    <string name="bench_btn_settings">设置</string>
+    <string name="bench_btn_pro_plan">Pro 方案</string>
+    <string name="bench_btn_plans">方案</string>
+    <string name="bench_status_pro_activated_live">OhmBench Pro (%1$s) 已激活。</string>
+    <string name="bench_status_pro_activated_preview">已解锁 OhmBench Pro (%1$s) 预览。Play 商店计费即将上线。</string>
+    <string name="bench_status_restore_success">OhmBench Pro 权益已恢复。</string>
+    <string name="bench_status_restore_none">此设备上未找到有效的 Play 商店购买记录。</string>
+    <string name="bench_export_bom_added">已将 %1$s (%2$s) 添加到 BOM</string>
+    <string name="bench_status_cleared">已清除此设备上保存的计算记录和 BOM 元件。</string>
+    <string name="bench_export_csv_done">已导出 CSV (%1$d 行): %2$s</string>
+    <string name="bench_export_csv_chooser">导出 BOM CSV</string>
+    <string name="bench_export_pdf_done">已生成原理图 PDF: %1$s</string>
+    <string name="bench_export_pdf_chooser">导出原理图规格 PDF</string>
+    <string name="bench_export_json_done">已导出本地备份: %1$s</string>
+    <string name="bench_export_json_chooser">导出 OhmBench 备份</string>
+    <string name="bench_auth_reset_sent">密码重置链接已发送至 %1$s，请查收邮件。</string>
+    <string name="bench_auth_reset_failed">无法发送重置邮件。</string>
+    <string name="bench_sync_up_to_date">云端备份已是最新。</string>
+    <string name="bench_sync_failed">暂时无法同步。</string>
+    <string name="bench_signout_done">已退出登录。您的本地工作台数据安全保存在本机上。</string>
+    <string name="bench_reauth_google_failed">Google 验证失败。</string>
+    <string name="bench_reauth_password_failed">密码验证失败。</string>
+    <string name="bench_delete_done_all">账户、云端备份和本地数据已永久删除。</string>
+    <string name="bench_delete_done_cloud">云端账户已删除。本地工作台项目安全保留在本机。</string>
+    <string name="bench_signin_success">已登录为 %1$s。</string>
+    <string name="bench_signin_failed">暂时无法登录。</string>
+    <string name="share_app_text">推荐欧姆工作台 (OhmBench) — 离线电阻与 SMD 解码、欧姆定律、555 定时器与 PCB 工作台: %1$s</string>
+    <string name="share_app_chooser">分享欧姆工作台</string>
+    <string name="feedback_email_subject">OhmBench 反馈 (v%1$s - %2$s)</string>
+
+    <!-- Settings & Dialogs -->
+    <string name="settings_title">设置与账户</string>
+    <string name="settings_account_title">账户与云同步</string>
+    <string name="settings_foss_title" formatted="false">100% 离线开源 FOSS 版</string>
+    <string name="settings_foss_desc">零网络权限、零云服务器。请使用下方本地 JSON/CSV/PDF 备份。</string>
+    <string name="settings_signed_out_desc">可选择使用 Google 或邮箱登录，将计算记录、BOM 清单和偏好备份到私有云空间。</string>
+    <string name="settings_btn_sign_in">登录 / 创建账户</string>
+    <string name="settings_btn_syncing">同步中...</string>
+    <string name="settings_btn_sync_now">立即同步</string>
+    <string name="settings_btn_log_out">退出登录</string>
+    <string name="settings_btn_delete_account">删除账户</string>
+    <string name="settings_sub_title">订阅与方案</string>
+    <string name="settings_sub_desc_pro">OhmBench Pro 已激活 — 解锁全部示波器仿真、分压优化、BOM 导出与 AI 顾问。</string>
+    <string name="settings_sub_desc_free">当前方案: 免费核心版 (无广告)。可体验 Pro 仿真器、BOM PDF/CSV 导出与价格方案。</string>
+    <string name="settings_btn_manage_plan">管理方案并对比功能</string>
+    <string name="settings_prefs_title">应用偏好</string>
+    <string name="settings_prefs_theme">主题</string>
+    <string name="settings_prefs_dynamic_title">Material You 动态配色</string>
+    <string name="settings_prefs_dynamic_desc">使用 Android 12+ 壁纸取色代替标志性阻焊绿/琥珀配色</string>
+    <string name="settings_prefs_haptics_title">触觉震动反馈</string>
+    <string name="settings_prefs_haptics_desc">点击轴向色环与色块时提供轻微震动反馈</string>
+    <string name="settings_prefs_defaults">默认电阻环数与 E 系列</string>
+    <string name="settings_data_title">数据与隐私</string>
+    <string name="settings_export_json_title">导出本地备份 (JSON)</string>
+    <string name="settings_export_json_desc">保存或分享所有计算记录与 BOM 元件</string>
+    <string name="settings_clear_data_title">清除本地计算与 BOM</string>
+    <string name="settings_clear_data_desc">移除设备上的历史记录和 BOM 项目</string>
+    <string name="settings_privacy_title">隐私政策</string>
+    <string name="settings_privacy_desc">了解 OhmBench 如何保护您的本地与可选云端数据</string>
+    <string name="settings_terms_title">服务条款</string>
+    <string name="settings_terms_desc">Apache 2.0 许可证与工程免责声明</string>
+    <string name="settings_about_title">关于与支持</string>
+    <string name="settings_star_github">在 GitHub 点亮 Star</string>
+    <string name="settings_rate_app">为 OhmBench 评分</string>
+    <string name="settings_star_github_desc">查看源代码与发布版本</string>
+    <string name="settings_rate_app_desc">支持独立开源电子工具</string>
+    <string name="settings_share_title">分享 OhmBench</string>
+    <string name="settings_share_desc">发送链接给同学、实验搭档或创客伙伴</string>
+    <string name="settings_feedback_title">发送反馈</string>
+    <string name="settings_feedback_desc">反馈漏洞或建议新的电子计算工具</string>
+    <string name="settings_version_title">版本 %1$s (%2$s)</string>
+    <string name="settings_version_desc">点击查看开源许可证</string>
+    <string name="settings_dev_title">开发者与预览</string>
+    <string name="settings_dev_desc">在 Play 计费上线前测试免费版与 Pro 功能</string>
+    <string name="settings_cd_collapse">收起</string>
+    <string name="settings_cd_expand">展开</string>
+    <string name="settings_pro_preview_title">Pro 预览模式</string>
+    <string name="settings_pro_preview_desc">切换免费 &lt;-&gt; Pro 预览以测试 555 仿真、分压、PCB、BOM 与 AI 顾问</string>
+    <string name="settings_channel_version_code">渠道: %1$s • 版本号: %2$d</string>
+    <string name="sync_status_syncing">同步中...</string>
+    <string name="sync_status_paused">同步已暂停</string>
+    <string name="sync_status_offline">仅离线</string>
+    <string name="sync_status_synced_time">已同步 %1$s</string>
+    <string name="sync_status_synced">已同步</string>
+    <string name="sync_status_ready">准备就绪</string>
+    <string name="dialog_logout_title">退出云同步？</string>
+    <string name="dialog_logout_body">您保存的计算与 BOM 元件仍安全保留在本机。重新登录前将暂停云同步。</string>
+    <string name="dialog_logout_confirm">退出登录</string>
+    <string name="dialog_clear_title">清除本地工作台数据？</string>
+    <string name="dialog_clear_body">这将永久删除本机存储的所有计算记录和 BOM 元件。如需留存请先导出 JSON 备份。</string>
+    <string name="dialog_clear_confirm">清除数据</string>
+    <string name="dialog_delete1_title">删除 OhmBench 账户？</string>
+    <string name="dialog_delete1_body">删除账户将永久移除您的登录凭据及 OhmBench 服务器上的全部云端备份和偏好。</string>
+    <string name="dialog_delete1_checkbox">同时清除本机保存的计算记录与 BOM</string>
+    <string name="dialog_delete_final_title">确认永久删除</string>
+    <string name="dialog_delete_final_body">此操作无法撤销。您的云端账户与同步备份将被永久擦除并返回离线模式。</string>
+    <string name="dialog_delete_final_busy">正在删除...</string>
+    <string name="dialog_delete_final_confirm">永久删除</string>
+    <string name="dialog_reauth_title">验证登录以删除</string>
+    <string name="dialog_reauth_prompt">为保障安全，删除前请验证您的账户 (%1$s)。</string>
+    <string name="dialog_reauth_password_label">当前密码</string>
+    <string name="dialog_reauth_google">通过 Google 验证</string>
+    <string name="dialog_reauth_email">验证并删除</string>
+    <string name="legal_privacy_policy">隐私政策</string>
+    <string name="legal_terms_of_service">服务条款</string>
+    <string name="legal_open_source_licenses">开源许可证</string>
+    <string name="legal_privacy_body_foss" formatted="false">OhmBench FOSS 100% 离线运行，无网络权限、无分析统计、无广告。所有解码、计算与 BOM 均仅存于本机 Room 和 DataStore 文件中。仅当您主动分享时才会导出 (JSON/CSV/PDF)。</string>
+    <string name="legal_privacy_body_play">OhmBench 坚持离线优先且无广告。核心计算器无需账户或网络连接即可使用。\n\n可选云同步：使用 Google 或邮箱登录后，您的计算、BOM 与偏好将存储在与用户 ID 隔离的数据库中。仅在点击“分析电路”时才会将提示发送至 Firebase AI Logic。\n\n数据删除：您可随时在 设置 -&gt; 账户与云同步 中导出 JSON 备份、退出或永久删除账户。</string>
+    <string name="legal_terms_body">OhmBench 依据 Apache 2.0 协议作为工程参考与计算辅助工具提供。生产硬件前请务必核实关键容差、热功耗、电气间隙及 IPC-2221 走线额定值。\n\n可选订阅由 Google Play 管理。</string>
+    <string name="legal_licenses_body">OhmBench 是基于 Apache License 2.0 授权的开源软件。\n\n• Jetpack Compose, Material 3, Room, DataStore &amp; Glance (Apache 2.0)\n• Kotlin &amp; Kotlinx Serialization / Coroutines (Apache 2.0)\n• Space Grotesk, IBM Plex Sans &amp; IBM Plex Mono 字体 (SIL Open Font License 1.1)</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">OhmBench 方案</string>
+    <string name="sub_status_pro">OhmBench Pro 已激活</string>
+    <string name="sub_status_free">OhmBench 免费版</string>
+    <string name="sub_status_pro_desc">全部 Pro 计算器、555/波特图示波器、BOM CSV/PDF 导出与 AI 顾问已解锁。</string>
+    <string name="sub_status_free_desc">色环、SMD/EIA-96、欧姆定律、LED 与引脚图工具永久免费且无广告。升级即可解锁精密仿真与 BOM 导出。</string>
+    <string name="sub_compare_title">免费版 vs OhmBench Pro</string>
+    <string name="sub_compare_free_header">免费核心版 (永久无广告)</string>
+    <string name="sub_compare_pro_header">OHMBENCH PRO</string>
+    <string name="sub_free_f1">4/5/6 色环轴向电阻解码 + 阻值反查</string>
+    <string name="sub_free_f2">SMD 3/4位、R标记及 96项 EIA-96 解码</string>
+    <string name="sub_free_f3">欧姆定律、串并联 R-C 与 LED 限流电阻求解</string>
+    <string name="sub_free_f4">离线引脚图参考卡 (555, LM317, MOSFET, ESP32)</string>
+    <string name="sub_pro_f1">分压器 E12/E24/E96 最优电阻对搜索</string>
+    <string name="sub_pro_f2">555 无稳态/单稳态 &amp; RC/RL/LC 波特图示波器</string>
+    <string name="sub_pro_f3">IPC-2221 PCB 线宽、过孔与电池续航估算</string>
+    <string name="sub_pro_f4">支持 CSV 与可打印原理图 PDF 导出的 BOM 笔记</string>
+    <string name="sub_pro_f5">AI 电路顾问 (Play 用 Gemini / FOSS 用本地算法)</string>
+    <string name="sub_choose_plan">选择您的方案</string>
+    <string name="sub_plan_monthly_title">月度实验室</string>
+    <string name="sub_plan_monthly_price">$2.99 / 月</string>
+    <string name="sub_plan_monthly_sub">按月灵活订阅</string>
+    <string name="sub_plan_yearly_title">年度工作台</string>
+    <string name="sub_plan_yearly_price">$19.99 / 年</string>
+    <string name="sub_plan_yearly_sub">完整 Pro 套件按年计费</string>
+    <string name="sub_plan_yearly_badge" formatted="false">立省 44%</string>
+    <string name="sub_plan_lifetime_title">终身授权</string>
+    <string name="sub_plan_lifetime_price">$39.99 买断</string>
+    <string name="sub_plan_lifetime_sub">永久解锁，无持续费用</string>
+    <string name="sub_plan_lifetime_badge">超值推荐</string>
+    <string name="sub_btn_unlocked">OhmBench Pro 已解锁</string>
+    <string name="sub_btn_continue_with">继续使用 %1$s</string>
+    <string name="sub_btn_restore">恢复购买</string>
+    <string name="sub_btn_manage_play">在 Play 管理</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_cloud">工作台云同步</string>
+    <string name="auth_title_offline">离线隐私</string>
+    <string name="auth_btn_continue_offline">离线继续 (无需账户)</string>
+    <string name="auth_btn_return_workbench">返回工作台</string>
+    <string name="auth_hero_title_cloud">同步您的计算与 BOM</string>
+    <string name="auth_hero_title_offline" formatted="false">100% 离线开源工作台</string>
+    <string name="auth_hero_desc_cloud">可选独立云备份可在 Android 设备间同步计算、BOM 与偏好设置。核心计算随时可离线使用。</string>
+    <string name="auth_hero_desc_offline">此开源版本无任何网络权限与云端账户，所有数据完全私密保存在您的设备上。</string>
+    <string name="auth_btn_create_cloud">创建云端账户</string>
+    <string name="auth_btn_sign_in_email">邮箱登录</string>
+    <string name="auth_btn_google">使用 Google 继续</string>
+    <string name="auth_divider_or_email">或使用邮箱</string>
+    <string name="auth_label_name">显示名称 (可选)</string>
+    <string name="auth_label_email">邮箱地址</string>
+    <string name="auth_label_password_create">密码 (至少 6 位)</string>
+    <string name="auth_label_password">密码</string>
+    <string name="auth_cd_hide_password">隐藏密码</string>
+    <string name="auth_cd_show_password">显示密码</string>
+    <string name="auth_btn_forgot_password">忘记密码？</string>
+    <string name="auth_tab_sign_in">登录</string>
+    <string name="auth_tab_create_account">创建账户</string>
+    <string name="auth_preview_env_note">预览环境：登录至本地会话以测试同步、退出和账户删除流程。</string>
+    <string name="auth_foss_card_title">零云端与零追踪</string>
+    <string name="auth_foss_card_desc">OhmBench FOSS 移除了所有云 SDK 和网络权限。需要迁移文件时，请在工作台与设置中使用本地 JSON 备份、BOM CSV 或原理图 PDF 导出。</string>
+    <string name="auth_reset_title">重置密码</string>
+    <string name="auth_reset_desc">输入您的账户邮箱地址以接收密码重置链接。</string>
+    <string name="auth_reset_send">发送重置链接</string>
+</resources>

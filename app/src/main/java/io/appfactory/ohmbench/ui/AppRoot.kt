@@ -1,6 +1,7 @@
 package io.appfactory.ohmbench.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
@@ -49,6 +51,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.ohmbench.AppContainer
 import io.appfactory.ohmbench.MainActivity
 import io.appfactory.ohmbench.OhmBenchApplication
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.platform.AppTier
 import io.appfactory.ohmbench.platform.DistributionInfo
 import io.appfactory.ohmbench.ui.components.ProBadgeChip
@@ -71,12 +74,12 @@ import io.appfactory.ohmbench.ui.screens.smd.SmdViewModel
 import io.appfactory.ohmbench.ui.screens.subscription.SubscriptionScreen
 import kotlinx.coroutines.launch
 
-private enum class OhmBenchDestination(val route: String, val label: String, val icon: ImageVector) {
-    RESISTOR(MainActivity.ROUTE_RESISTOR, "Resistor", Icons.Outlined.Tune),
-    SMD(MainActivity.ROUTE_SMD, "SMD", Icons.Outlined.Memory),
-    CALC(MainActivity.ROUTE_CALC, "Calc", Icons.Outlined.Calculate),
-    LAB(MainActivity.ROUTE_LAB, "Lab", Icons.Outlined.Science),
-    BENCH(MainActivity.ROUTE_BENCH, "Bench", Icons.Outlined.BookmarkBorder),
+private enum class OhmBenchDestination(val route: String, @StringRes val labelRes: Int, val icon: ImageVector) {
+    RESISTOR(MainActivity.ROUTE_RESISTOR, R.string.nav_resistor, Icons.Outlined.Tune),
+    SMD(MainActivity.ROUTE_SMD, R.string.nav_smd, Icons.Outlined.Memory),
+    CALC(MainActivity.ROUTE_CALC, R.string.nav_calc, Icons.Outlined.Calculate),
+    LAB(MainActivity.ROUTE_LAB, R.string.nav_lab, Icons.Outlined.Science),
+    BENCH(MainActivity.ROUTE_BENCH, R.string.nav_bench, Icons.Outlined.BookmarkBorder),
 }
 
 private enum class OverlayScreen {
@@ -333,7 +336,7 @@ private fun OhmBenchTopBar(isProUnlocked: Boolean, onOpenSubscription: () -> Uni
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = "OhmBench",
+                    text = stringResource(R.string.app_name),
                     style = MaterialTheme.typography.titleLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -351,7 +354,10 @@ private fun OhmBenchTopBar(isProUnlocked: Boolean, onOpenSubscription: () -> Uni
                 onClick = onOpenSettings,
                 modifier = Modifier.testTag("top_bar_settings_button"),
             ) {
-                Icon(Icons.Outlined.Settings, contentDescription = "Settings and Account")
+                Icon(
+                    Icons.Outlined.Settings,
+                    contentDescription = stringResource(R.string.cd_settings_and_account),
+                )
             }
         },
     )
@@ -361,12 +367,13 @@ private fun OhmBenchTopBar(isProUnlocked: Boolean, onOpenSubscription: () -> Uni
 private fun OhmBenchBottomBar(currentRoute: String, onSelectRoute: (String) -> Unit) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
         OhmBenchDestination.entries.forEach { dest ->
+            val label = stringResource(dest.labelRes)
             NavigationBarItem(
                 selected = currentRoute == dest.route,
                 onClick = { onSelectRoute(dest.route) },
                 modifier = Modifier.testTag("nav_${dest.route}"),
-                icon = { Icon(dest.icon, contentDescription = dest.label) },
-                label = { Text(dest.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                icon = { Icon(dest.icon, contentDescription = label) },
+                label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
     }

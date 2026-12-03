@@ -7,13 +7,14 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import io.appfactory.ohmbench.MainActivity
+import io.appfactory.ohmbench.R
 
 class ResistorDecoderTileService : TileService() {
     override fun onStartListening() {
         super.onStartListening()
         qsTile?.apply {
             state = Tile.STATE_INACTIVE
-            label = "Resistor Decoder"
+            label = getString(R.string.qs_tile_resistor)
             updateTile()
         }
     }

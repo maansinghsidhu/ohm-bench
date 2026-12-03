@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">أوم بنش</string>
+    <string name="qs_tile_resistor">مفكك المقاومات</string>
+    <string name="widget_description">مرجع سريع للمقاومات وقانون أوم</string>
+    <string name="shortcut_resistor_short">نطاقات المقاومة</string>
+    <string name="shortcut_resistor_long">فك ترميز مقاومة 4/5/6 نطاقات</string>
+    <string name="shortcut_smd_short">مفكك SMD</string>
+    <string name="shortcut_smd_long">فك ترميز مقاومات SMD و EIA-96</string>
+    <string name="shortcut_led_short">مقاومة LED</string>
+    <string name="shortcut_led_long">حاسبة تحديد تيار LED</string>
+
+    <!-- Widget -->
+    <string name="widget_header">مختبر أوم بنش</string>
+    <string name="widget_ohms_law">قانون أوم: V = I·R  |  P = V·I = I²R</string>
+    <string name="widget_btn_bands">[النطاقات]</string>
+    <string name="widget_btn_smd">[SMD]</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_resistor">المقاومة</string>
+    <string name="nav_smd">SMD</string>
+    <string name="nav_calc">الحساب</string>
+    <string name="nav_lab">المختبر</string>
+    <string name="nav_bench">المنضدة</string>
+    <string name="cd_settings_and_account">الإعدادات والحساب</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="action_back">رجوع</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_save_to_bench">حفظ في المنضدة</string>
+    <string name="pro_badge_unlocked">PRO</string>
+    <string name="pro_badge_locked">PRO مقفل</string>
+    <string name="pro_gate_try_pro">جرّب أوم بنش Pro</string>
+    <string name="pro_gate_compare_plans">مقارنة الخطط</string>
+    <string name="calc_tool_pro_suffix">%1$s • PRO</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_system">النظام</string>
+    <string name="theme_dark">قناع اللحام الداكن</string>
+    <string name="theme_light">الرق الفاتح</string>
+    <string name="language_system_default">افتراضي النظام</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+
+    <!-- Domain Models & Engines -->
+    <string name="band_count_4">4 نطاقات</string>
+    <string name="band_count_5">5 نطاقات</string>
+    <string name="band_count_6">6 نطاقات</string>
+    <string name="eseries_e12" formatted="false">E12 (±10%)</string>
+    <string name="eseries_e24" formatted="false">E24 (±5%)</string>
+    <string name="eseries_e96" formatted="false">E96 (±1%)</string>
+    <string name="color_black">أسود</string>
+    <string name="color_brown">بني</string>
+    <string name="color_red">أحمر</string>
+    <string name="color_orange">برتقالي</string>
+    <string name="color_yellow">أصفر</string>
+    <string name="color_green">أخضر</string>
+    <string name="color_blue">أزرق</string>
+    <string name="color_violet">بنفسجي</string>
+    <string name="color_grey">رمادي</string>
+    <string name="color_white">أبيض</string>
+    <string name="color_gold">ذهبي</string>
+    <string name="color_silver">فضي</string>
+    <string name="band_role_first_digit">الرقم الأول</string>
+    <string name="band_role_second_digit">الرقم الثاني</string>
+    <string name="band_role_third_digit">الرقم الثالث</string>
+    <string name="band_role_multiplier">المضاعف</string>
+    <string name="band_role_tolerance">التفاوت</string>
+    <string name="band_role_temp_co">المعامل الحراري</string>
+    <string name="smd_format_three_digit">3 أرقام</string>
+    <string name="smd_format_four_digit">4 أرقام</string>
+    <string name="smd_format_r_notation">ترميز R</string>
+    <string name="smd_format_eia_96" formatted="false">EIA-96 (1%)</string>
+    <string name="smd_format_zero_ohm">وصلة 0 Ω</string>
+    <string name="smd_tol_zero_ohm">وصلة (&lt; 50 mΩ)</string>
+    <string name="smd_tol_eia96" formatted="false">±1% (دقة E96)</string>
+    <string name="smd_tol_r_notation" formatted="false">±1% إلى ±5%</string>
+    <string name="smd_tol_three_digit" formatted="false">±5% (قياسي)</string>
+    <string name="smd_tol_four_digit" formatted="false">±1% (دقيق)</string>
+    <string name="smd_exp_zero_ohm">وصلة SMD صفر أوم لتمرير مسارات لوحة PCB.</string>
+    <string name="smd_exp_eia96">رمز EIA-96 %1$s = %2$d × %3$s</string>
+    <string name="smd_exp_r_notation">العلامة العشرية \'%1$s\' تشير إلى %2$s.</string>
+    <string name="smd_exp_digit">%1$d × 10^%2$d = %3$s</string>
+    <string name="filter_rc_low_pass">مرشح RC تمرير منخفض</string>
+    <string name="filter_rc_high_pass">مرشح RC تمرير عالي</string>
+    <string name="filter_rl_low_pass">مرشح RL تمرير منخفض</string>
+    <string name="filter_lc_resonant">مرشح LC رنيني</string>
+    <string name="timer_astable">غير مستقر (مذبذب)</string>
+    <string name="timer_monostable">أحادي الاستقرار (نبضة واحدة)</string>
+    <string name="advisor_topic_resistor">بدائل سلسلة E</string>
+    <string name="advisor_topic_thermal">تخفيض الحمل الحراري والقدرة</string>
+    <string name="advisor_topic_timer_filter">ضبط 555 ومرشح RC</string>
+    <string name="advisor_topic_pcb_power">مسارات PCB والبطارية</string>
+    <string name="advisor_source_gemini">منطق Gemini AI</string>
+    <string name="advisor_source_offline">استدلال مختبري دون اتصال</string>
+    <string name="advisor_source_local_preview">استدلال المعاينة المحلية</string>
+    <string name="auth_provider_none">دون اتصال</string>
+    <string name="auth_provider_local_preview">جلسة معاينة</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">البريد الإلكتروني</string>
+    <string name="wattage_1_16">1/16 W (0402 SMD)</string>
+    <string name="wattage_1_10">1/10 W (0603 SMD)</string>
+    <string name="wattage_1_8">1/8 W (0805 SMD)</string>
+    <string name="wattage_1_4">1/4 W (محوري / 1206)</string>
+    <string name="wattage_1_2">1/2 W (محوري)</string>
+    <string name="wattage_1">1 W (غشاء قدرة)</string>
+    <string name="wattage_2">2 W (أكسيد معدني)</string>
+    <string name="wattage_5">5 W (سلك ملفوف)</string>
+    <string name="wattage_10_plus">10 W+ (مبدد حراري)</string>
+    <string name="wattage_na">غير متاح</string>
+
+    <!-- Resistor Screen -->
+    <string name="resistor_onboarding_tip" formatted="false">انقر على أي نطاق على جسم المقاومة أو الشرائح أدناه لفك الترميز فورًا. يعمل 100% دون اتصال ودون إعلانات.</string>
+    <string name="resistor_cd_dismiss_tip">إغلاق التلميح</string>
+    <string name="resistor_cd_save">حفظ الحساب في المنضدة</string>
+    <string name="resistor_ppm_suffix"> • %1$d ppm/°C</string>
+    <string name="resistor_band_chip_label">ن%1$d: %2$s</string>
+    <string name="resistor_band_palette_title">النطاق %1$d — %2$s</string>
+    <string name="resistor_reverse_title">بحث عكسي من القيمة إلى الألوان</string>
+    <string name="resistor_reverse_label">أوم (مثال: 4.7k, 220, 1M)</string>
+    <string name="resistor_reverse_find">بحث</string>
+    <string name="resistor_standard_series_title">أقرب القيم القياسية في سلسلة E</string>
+    <string name="resistor_series_pill_label">%1$s (%2$s)</string>
+    <string name="resistor_error_invalid">أدخل قيمة مقاومة صالحة (مثال: 4.7k, 220, 1M)</string>
+    <string name="resistor_error_range">القيمة خارج نطاق الألوان القياسي (0.1 Ω – 999 GΩ)</string>
+    <string name="resistor_saved_banner">تم حفظ %1$s في المنضدة</string>
+    <string name="resistor_canvas_cd">مقاومة محورية تفاعلية %1$s بنطاقات %2$s</string>
+
+    <!-- SMD Screen -->
+    <string name="smd_presets_title">إعدادات SMD سريعة (3 أرقام، 4 أرقام، ترميز R، EIA-96)</string>
+    <string name="smd_input_label">علامة SMD (مثال: 472, 4R7, 01C, 1002)</string>
+    <string name="smd_invalid_hint">أدخل رمزًا صالحًا من 3 أرقام (472) أو 4 أرقام (1002) أو ترميز R (4R7) أو EIA-96 (01C).</string>
+    <string name="smd_cd_save">حفظ قراءة SMD في المنضدة</string>
+    <string name="smd_metric_format">التنسيق</string>
+    <string name="smd_metric_tolerance">التفاوت</string>
+    <string name="smd_eia96_ref_title" formatted="false">مضاعفات حروف EIA-96 1% (جدول 96 مدخلاً)</string>
+    <string name="smd_saved_banner">تم حفظ SMD %1$s في المنضدة</string>
+    <string name="smd_canvas_cd">مقاومة سطحية SMD موسومة بـ %1$s</string>
+
+    <!-- Calc Screen -->
+    <string name="calc_tool_ohms_law">قانون أوم</string>
+    <string name="calc_tool_series_parallel">توالي/توازي</string>
+    <string name="calc_tool_led">LED</string>
+    <string name="calc_tool_divider">مقسم الجهد</string>
+    <string name="calc_tool_pcb_battery">PCB والبطارية</string>
+    <string name="calc_gate_divider_title">محسّن مقسم الجهد لسلسلة E</string>
+    <string name="calc_gate_divider_desc" formatted="false">يعثر على أدق أزواج مقاومات E12/E24/E96 مرتبة حسب أقل نسبة % خطأ وتيار سكون.</string>
+    <string name="calc_gate_pcb_title">عرض مسار PCB IPC-2221 وعمر البطارية</string>
+    <string name="calc_gate_pcb_desc">يحسب عرض مسارات النحاس الخارجية/الداخلية، وسعة تيار الثقوب، وزمن تشغيل البطارية.</string>
+    <string name="ohms_title">حاسبة قانون أوم والقدرة (أدخل قيمتين)</string>
+    <string name="ohms_label_voltage">الجهد (V)</string>
+    <string name="ohms_label_current">التيار (mA)</string>
+    <string name="ohms_label_resistance">المقاومة (Ω/k)</string>
+    <string name="ohms_label_power">القدرة (W)</string>
+    <string name="ohms_hint_enter_two">أدخل أي قيمتين موجبتين لحساب V و I و R و P.</string>
+    <string name="ohms_metric_voltage">الجهد</string>
+    <string name="ohms_metric_current">التيار</string>
+    <string name="ohms_metric_resistance">المقاومة</string>
+    <string name="ohms_metric_power">القدرة</string>
+    <string name="ohms_metric_recommended_rating">القدرة الموصى بها (هامش 2×)</string>
+    <string name="sp_title_capacitors">المكثفات (µF)</string>
+    <string name="sp_title_resistors">المقاومات (Ω)</string>
+    <string name="sp_cap_mode">وضع المكثف</string>
+    <string name="sp_values_label">القيم (مثال: 1000, 2200, 4700)</string>
+    <string name="sp_metric_series">المكافئ على التوالي</string>
+    <string name="sp_metric_parallel">المكافئ على التوازي</string>
+    <string name="led_title">مقاومة تحديد تيار LED</string>
+    <string name="led_label_vs">Vs (V)</string>
+    <string name="led_label_vf">Vf (V)</string>
+    <string name="led_label_if">If (mA)</string>
+    <string name="led_label_count">عدد LED على التوالي</string>
+    <string name="led_preset_red">أحمر 2.0V</string>
+    <string name="led_preset_green">أخضر 2.2V</string>
+    <string name="led_preset_white">أبيض 3.2V</string>
+    <string name="led_metric_nearest_e24">أقرب E24</string>
+    <string name="led_metric_exact_r">R الدقيقة</string>
+    <string name="led_metric_actual_i">التيار الفعلي I</string>
+    <string name="led_metric_wattage">القدرة</string>
+    <string name="led_save_button">حفظ مواصفات LED</string>
+    <string name="led_warning_under_voltage">يجب أن يتجاوز جهد المصدر (%1$s) إجمالي هبوط الجهد الأمامي لـ LED (%2$s).</string>
+    <string name="led_warning_low_headroom">هامش جهد صغير (&lt; 0.5 V): سيكون تيار LED حساسًا لتغيرات المصدر.</string>
+    <string name="div_label_vin">Vin (V)</string>
+    <string name="div_label_vout">Vout المطلوب (V)</string>
+    <string name="div_empty_hint">أدخل Vin &gt; Vout المطلوب &gt; 0 لحساب أزواج المقاومات القياسية.</string>
+    <string name="div_match_vout_format">Vout: %1$s (خطأ %2$s) • Iq: %3$s</string>
+    <string name="div_save_button">حفظ أفضل زوج</string>
+    <string name="pcb_card_title">مسار PCB IPC-2221 والثقب</string>
+    <string name="pcb_label_current">التيار (A)</string>
+    <string name="pcb_label_rise">الارتفاع (°C)</string>
+    <string name="pcb_label_copper">النحاس (oz)</string>
+    <string name="pcb_metric_external">المسار الخارجي</string>
+    <string name="pcb_metric_internal">المسار الداخلي</string>
+    <string name="pcb_metric_via">سعة ثقب مطلي 0.3 mm</string>
+    <string name="pcb_save_button">حفظ مواصفات PCB</string>
+    <string name="batt_card_title" formatted="false">مقدّر عمر البطارية (85% قابل للاستخدام)</string>
+    <string name="batt_label_cap">السعة (mAh)</string>
+    <string name="batt_label_active">النشط (mA)</string>
+    <string name="batt_label_sleep">السكون (mA)</string>
+    <string name="batt_label_duty" formatted="false">الدورة (%)</string>
+    <string name="batt_metric_hours">التشغيل (ساعات)</string>
+    <string name="batt_metric_days">التشغيل (أيام)</string>
+    <string name="batt_save_button">حفظ مواصفات البطارية</string>
+    <string name="calc_saved_banner">تم حفظ حساب %1$s في المنضدة</string>
+    <string name="calc_saved_battery_banner">تم حفظ زمن البطارية في المنضدة</string>
+
+    <!-- Lab Screen & Pinouts -->
+    <string name="lab_tab_pinouts">الأطراف</string>
+    <string name="lab_tab_simulator">555 والمرشحات</string>
+    <string name="lab_tab_ai_advisor">مستشار الذكاء</string>
+    <string name="lab_gate_sim_title">محاكي راسم الإشارة 555 ومرشحات RC/RLC</string>
+    <string name="lab_gate_sim_desc">رسم موجة مباشر (الخرج + منحنى المكثف) ومخطط استجابة التردد Bode لـ RC/RL/LC.</string>
+    <string name="lab_gate_ai_title">مستشار الدوائر والمكونات بالذكاء الاصطناعي</string>
+    <string name="lab_gate_ai_desc">يقترح بدائل سلسلة E، وتخفيض الحمل الحراري، وضبط 555/RC (Gemini في Play، واستدلال محلي في FOSS).</string>
+    <string name="pinout_search_label">تصفية مخططات الأطراف (555, LM317, 7805, MOSFET, ESP32)</string>
+    <string name="pinout_empty_match">لا توجد بطاقات مطابقة لـ \"%1$s\". جرّب 555 أو LM317 أو MOSFET أو ESP32.</string>
+    <string name="timer_555_title">راسم إشارة مؤقت 555</string>
+    <string name="timer_label_r1">R1 (Ω/k)</string>
+    <string name="timer_label_r2">R2 (Ω/k)</string>
+    <string name="timer_label_c">C (µF)</string>
+    <string name="timer_legend">أخضر: الطرف 3 OUT  |  سماوي: الطرف 2/6 Vcap  |  ذهبي: 1/3 و 2/3 Vcc</string>
+    <string name="timer_metric_freq">التردد</string>
+    <string name="timer_metric_duty">نسبة التشغيل</string>
+    <string name="timer_metric_thigh">T-High</string>
+    <string name="timer_metric_tlow">T-Low</string>
+    <string name="timer_save_button">حفظ توقيت 555</string>
+    <string name="timer_canvas_cd">راسم إشارة الموجة المربعة لخرج 555 وجهد المكثف</string>
+    <string name="filter_bode_title">مخطط Bode لمرشح RC / RL / LC</string>
+    <string name="filter_label_r">R (Ω/k)</string>
+    <string name="filter_label_c">C (nF)</string>
+    <string name="filter_label_l">L (mH)</string>
+    <string name="filter_metric_cutoff">تردد القطع / f0</string>
+    <string name="filter_metric_tau">الثابت الزمني (τ)</string>
+    <string name="filter_save_button">حفظ مواصفات المرشح</string>
+    <string name="filter_canvas_cd">مخطط استجابة الكسب Bode للمرشح</string>
+    <string name="advisor_engine_cloud">المحرك: Firebase AI Logic (Gemini) مع بديل دون اتصال</string>
+    <string name="advisor_engine_offline" formatted="false">المحرك: مستشار مختبري استدلالي 100% دون اتصال (لا يتطلب سحابة)</string>
+    <string name="advisor_label_target">القيمة المستهدفة (مثال: 3.75k, 220, 1kHz)</string>
+    <string name="advisor_label_notes">ملاحظات الدائرة (الجهد، الحزمة، التفاوت)</string>
+    <string name="advisor_btn_analyze">تحليل الدائرة</string>
+    <string name="lab_saved_timer_banner">تم حفظ نتيجة مؤقت 555 في المنضدة</string>
+    <string name="lab_saved_filter_banner">تم حفظ نتيجة مرشح Bode في المنضدة</string>
+
+    <!-- Pinout Catalog -->
+    <string name="pinout_ne555_title">مؤقت NE555 / LM555</string>
+    <string name="pinout_ne555_summary">مذبذب غير مستقر دقيق ومولد نبضات أحادي الاستقرار.</string>
+    <string name="pinout_ne555_p1">مرجع الأرضي (0 V)</string>
+    <string name="pinout_ne555_p2">دخل القدح (نشط عند &lt; 1/3 Vcc)</string>
+    <string name="pinout_ne555_p3">مرحلة الخرج دفع-سحب</string>
+    <string name="pinout_ne555_p4">إعادة ضبط نشط منخفض (اربطه بـ Vcc عند عدم الاستخدام)</string>
+    <string name="pinout_ne555_p5">جهد التحكم (افصل بمكثف 10 nF إلى GND)</string>
+    <string name="pinout_ne555_p6">دخل العتبة (يعيد الضبط عند &gt; 2/3 Vcc)</string>
+    <string name="pinout_ne555_p7">ترانزستور تفريغ بمجمع مفتوح</string>
+    <string name="pinout_ne555_p8">مصدر التغذية الموجب (+4.5 V إلى +16 V)</string>
+    <string name="pinout_lm317_title">منظم جهد قابل للضبط LM317</string>
+    <string name="pinout_lm317_summary">منظم جهد خطي موجب من 1.25 V إلى 37 V (Vout = 1.25 × (1 + R2/R1)).</string>
+    <string name="pinout_lm317_p1">طرف الضبط (أقل بـ 1.25 V من Vout)</string>
+    <string name="pinout_lm317_p2">الخرج المنظم (متصل باللسان المعدني)</string>
+    <string name="pinout_lm317_p3">دخل مستمر غير منظم (Vin &gt;= Vout + 2.5 V)</string>
+    <string name="pinout_78xx_title">منظم جهد ثابت 7805 / 78xx</string>
+    <string name="pinout_78xx_summary">منظم خطي موجب ثابت (+5 V, +9 V, +12 V).</string>
+    <string name="pinout_78xx_p1">جهد الدخل (مكثف تمرير 0.33 µF إلى GND)</string>
+    <string name="pinout_78xx_p2">مرجع الأرضي (متصل باللسان المعدني)</string>
+    <string name="pinout_78xx_p3">خرج منظم ثابت (مكثف 0.1 µF إلى GND)</string>
+    <string name="pinout_mosfet_title">موسفت قناة N (IRLZ44N / IRF540)</string>
+    <string name="pinout_mosfet_summary">ترانزستور تبديل للجانب المنخفض بمستوى منطقي أو قدرة (G-D-S).</string>
+    <string name="pinout_mosfet_p1">البوابة — دخل متحكم بالجهد (ممانعة عالية)</string>
+    <string name="pinout_mosfet_p2">المصرف — يتصل بالجانب المنخفض للحمل (اللسان)</string>
+    <string name="pinout_mosfet_p3">المصدر — يتصل بأرضي النظام GND</string>
+    <string name="pinout_esp32_title">توصيلات ESP32 DevKitC السريعة</string>
+    <string name="pinout_esp32_summary">متحكم Wi-Fi/BLE بمنطق 3.3 V — تجنب أطراف الإقلاع الخاصة.</string>
+    <string name="pinout_esp32_p1">بيانات I2C الافتراضية (مقاومة رفع 4.7 kΩ إلى 3.3 V)</string>
+    <string name="pinout_esp32_p2">ساعة I2C الافتراضية (مقاومة رفع 4.7 kΩ إلى 3.3 V)</string>
+    <string name="pinout_esp32_p3">ساعة VSPI</string>
+    <string name="pinout_esp32_p4">خرج الرئيسي VSPI</string>
+    <string name="pinout_esp32_p5">دخل الرئيسي VSPI</string>
+    <string name="pinout_esp32_p6">أطراف دخل فقط (دون مقاومة رفع داخلية)</string>
+    <string name="pinout_arduino_title">توصيلات Arduino Uno / Nano</string>
+    <string name="pinout_arduino_summary">رأس نماذج أولية 5 V كلاسيكي لـ I2C و SPI و UART و PWM.</string>
+    <string name="pinout_arduino_p1">منفذ UART عتادي (افصله أثناء البرمجة عبر USB)</string>
+    <string name="pinout_arduino_p2">مخارج PWM بدقة 8 بت (~490 / 980 Hz)</string>
+    <string name="pinout_arduino_p3">SS(10), MOSI(11), MISO(12), SCK(13)</string>
+    <string name="pinout_arduino_p4">SDA (A4) و SCL (A5)</string>
+    <string name="pinout_arduino_p5">مقبس الطاقة / دخل خام إلى منظم 5 V الداخلي</string>
+
+    <!-- Bench Screen & ViewModel -->
+    <string name="bench_gate_bom_title">دفتر قائمة المواد (BOM) وتصدير CSV/PDF</string>
+    <string name="bench_gate_bom_desc">تتبّع قوائم مكونات المشروع (المرجع، القيمة، الحزمة، الكمية) وصدّر CSV أو ملفات PDF تخطيطية للطباعة دون اتصال.</string>
+    <string name="bench_bom_title">دفتر BOM للمشروع</string>
+    <string name="bench_bom_label_project">المشروع</string>
+    <string name="bench_bom_label_refdes">المرجع</string>
+    <string name="bench_bom_label_value">القيمة</string>
+    <string name="bench_bom_label_pkg">الحزمة</string>
+    <string name="bench_bom_label_qty">الكمية</string>
+    <string name="bench_bom_btn_add">إضافة قطعة</string>
+    <string name="bench_bom_btn_csv">CSV</string>
+    <string name="bench_bom_btn_pdf">PDF</string>
+    <string name="bench_bom_empty">لا توجد قطع BOM بعد. انقر على إضافة قطعة لتسجيل المكونات لتصدير CSV/PDF.</string>
+    <string name="bench_bom_cd_delete">حذف عنصر BOM</string>
+    <string name="bench_saved_calcs_title">حسابات المنضدة المحفوظة (%1$d)</string>
+    <string name="bench_saved_calcs_empty">احفظ أي حساب للمقاومات أو SMD أو قانون أوم أو LED أو 555 لبناء سجلك دون اتصال.</string>
+    <string name="bench_saved_calcs_cd_delete">حذف الحساب</string>
+    <string name="bench_settings_card_title">المنضدة والحساب</string>
+    <string name="bench_account_summary_foss" formatted="false">تخزين محلي دون اتصال (100% FOSS)</string>
+    <string name="bench_account_summary_play_offline">الوضع المحلي دون اتصال • مزامنة سحابية اختيارية</string>
+    <string name="bench_btn_settings">الإعدادات</string>
+    <string name="bench_btn_pro_plan">خطة Pro</string>
+    <string name="bench_btn_plans">الخطط</string>
+    <string name="bench_status_pro_activated_live">تم تفعيل أوم بنش Pro (%1$s).</string>
+    <string name="bench_status_pro_activated_preview">تم فتح معاينة أوم بنش Pro (%1$s). ستتوفر فوترة Play Store قريبًا.</string>
+    <string name="bench_status_restore_success">تمت استعادة ترخيص أوم بنش Pro.</string>
+    <string name="bench_status_restore_none">لم يتم العثور على مشتريات Play Store نشطة على هذا الجهاز.</string>
+    <string name="bench_export_bom_added">تمت إضافة %1$s (%2$s) إلى BOM</string>
+    <string name="bench_status_cleared">تم مسح الحسابات المحفوظة وعناصر BOM على هذا الجهاز.</string>
+    <string name="bench_export_csv_done">تم تصدير CSV (%1$d أسطر): %2$s</string>
+    <string name="bench_export_csv_chooser">تصدير BOM CSV</string>
+    <string name="bench_export_pdf_done">تم إنشاء PDF المخطط: %1$s</string>
+    <string name="bench_export_pdf_chooser">تصدير PDF المخطط</string>
+    <string name="bench_export_json_done">تم تصدير النسخ الاحتياطي المحلي: %1$s</string>
+    <string name="bench_export_json_chooser">تصدير نسخ أوم بنش الاحتياطي</string>
+    <string name="bench_auth_reset_sent">تم إرسال رابط إعادة تعيين كلمة المرور إلى %1$s. تحقق من بريدك.</string>
+    <string name="bench_auth_reset_failed">تعذر إرسال رسالة إعادة التعيين.</string>
+    <string name="bench_sync_up_to_date">النسخ الاحتياطي السحابي محدّث.</string>
+    <string name="bench_sync_failed">تعذرت المزامنة الآن.</string>
+    <string name="bench_signout_done">تم تسجيل الخروج. تبقى بياناتك المحلية بأمان على هذا الجهاز.</string>
+    <string name="bench_reauth_google_failed">فشل التحقق عبر Google.</string>
+    <string name="bench_reauth_password_failed">فشل التحقق من كلمة المرور.</string>
+    <string name="bench_delete_done_all">تم حذف الحساب والنسخ الاحتياطي السحابي والبيانات المحلية نهائيًا.</string>
+    <string name="bench_delete_done_cloud">تم حذف الحساب السحابي. تبقى عناصر المنضدة المحلية بأمان على هذا الجهاز.</string>
+    <string name="bench_signin_success">تم تسجيل الدخول باسم %1$s.</string>
+    <string name="bench_signin_failed">تعذر تسجيل الدخول الآن.</string>
+    <string name="share_app_text">جرّب أوم بنش — مفكك المقاومات و SMD دون اتصال، قانون أوم، مؤقت 555 ومنضدة PCB: %1$s</string>
+    <string name="share_app_chooser">مشاركة أوم بنش</string>
+    <string name="feedback_email_subject">ملاحظات أوم بنش (v%1$s - %2$s)</string>
+
+    <!-- Settings & Dialogs -->
+    <string name="settings_title">الإعدادات والحساب</string>
+    <string name="settings_account_title">الحساب والمزامنة السحابية</string>
+    <string name="settings_foss_title" formatted="false">إصدار FOSS دون اتصال 100%</string>
+    <string name="settings_foss_desc">صفر أذونات إنترنت وصفر خوادم سحابية. استخدم النسخ الاحتياطي المحلي JSON/CSV/PDF أدناه.</string>
+    <string name="settings_signed_out_desc">سجّل الدخول اختياريًا عبر Google أو البريد لنسخ حساباتك وقوائم BOM وتفضيلاتك احتياطيًا إلى خزنتك السحابية الخاصة.</string>
+    <string name="settings_btn_sign_in">تسجيل الدخول / إنشاء حساب</string>
+    <string name="settings_btn_syncing">جارٍ المزامنة...</string>
+    <string name="settings_btn_sync_now">مزامنة الآن</string>
+    <string name="settings_btn_log_out">تسجيل الخروج</string>
+    <string name="settings_btn_delete_account">حذف الحساب</string>
+    <string name="settings_sub_title">الاشتراك والخطة</string>
+    <string name="settings_sub_desc_pro">أوم بنش Pro نشط — جميع محاكيات راسم الإشارة، محسّن المقسم، تصدير BOM ومستشار الذكاء الاصطناعي.</string>
+    <string name="settings_sub_desc_free">الخطة الحالية: Free Core (بدون إعلانات). استكشف محاكيات Pro وتصدير BOM PDF/CSV والأسعار.</string>
+    <string name="settings_btn_manage_plan">إدارة الخطة ومقارنة الميزات</string>
+    <string name="settings_prefs_title">تفضيلات التطبيق</string>
+    <string name="settings_prefs_theme">المظهر</string>
+    <string name="settings_prefs_dynamic_title">ألوان Material You الديناميكية</string>
+    <string name="settings_prefs_dynamic_desc">استخدام لوحة ألوان خلفية Android 12+ بدلاً من ألوان Solder-Mask المميزة</string>
+    <string name="settings_prefs_haptics_title">الاهتزاز اللمسي التفاعلي</string>
+    <string name="settings_prefs_haptics_desc">اهتزاز خفيف عند النقر على نطاقات المقاومة وعينات الألوان</string>
+    <string name="settings_prefs_defaults">نطاقات المقاومة وسلسلة E الافتراضية</string>
+    <string name="settings_data_title">البيانات والخصوصية</string>
+    <string name="settings_export_json_title">تصدير نسخ احتياطي محلي (JSON)</string>
+    <string name="settings_export_json_desc">حفظ أو مشاركة جميع الحسابات وعناصر BOM</string>
+    <string name="settings_clear_data_title">مسح الحسابات و BOM المحلية</string>
+    <string name="settings_clear_data_desc">إزالة السجل المحفوظ وعناصر BOM من الجهاز</string>
+    <string name="settings_privacy_title">سياسة الخصوصية</string>
+    <string name="settings_privacy_desc">كيف يحمي أوم بنش بياناتك المحلية والسحابية الاختيارية</string>
+    <string name="settings_terms_title">شروط الخدمة</string>
+    <string name="settings_terms_desc">ترخيص Apache 2.0 وإخلاء المسؤولية الهندسية</string>
+    <string name="settings_about_title">حول التطبيق والدعم</string>
+    <string name="settings_star_github">ضع نجمة على GitHub</string>
+    <string name="settings_rate_app">قيّم أوم بنش</string>
+    <string name="settings_star_github_desc">عرض الكود المصدري والإصدارات</string>
+    <string name="settings_rate_app_desc">ادعم الأدوات المستقلة مفتوحة المصدر</string>
+    <string name="settings_share_title">مشاركة أوم بنش</string>
+    <string name="settings_share_desc">أرسل الرابط إلى الزملاء أو شركاء المختبر أو الصنّاع</string>
+    <string name="settings_feedback_title">إرسال ملاحظات</string>
+    <string name="settings_feedback_desc">أبلغ عن خطأ أو اقترح حاسبة إلكترونيات جديدة</string>
+    <string name="settings_version_title">الإصدار %1$s (%2$s)</string>
+    <string name="settings_version_desc">انقر لعرض تراخيص المصادر المفتوحة</string>
+    <string name="settings_dev_title">المطور والمعاينة</string>
+    <string name="settings_dev_desc">اختبر ميزات Free و Pro قبل تفعيل فوترة Play</string>
+    <string name="settings_cd_collapse">طي</string>
+    <string name="settings_cd_expand">توسيع</string>
+    <string name="settings_pro_preview_title">وضع معاينة Pro</string>
+    <string name="settings_pro_preview_desc">بدّل بين Free &lt;-&gt; Pro Preview لاختبار محاكي 555 والمقسم و PCB و BOM والمستشار الذكي</string>
+    <string name="settings_channel_version_code">القناة: %1$s • رمز الإصدار: %2$d</string>
+    <string name="sync_status_syncing">جارٍ المزامنة...</string>
+    <string name="sync_status_paused">المزامنة متوقفة</string>
+    <string name="sync_status_offline">دون اتصال فقط</string>
+    <string name="sync_status_synced_time">تمت المزامنة %1$s</string>
+    <string name="sync_status_synced">تمت المزامنة</string>
+    <string name="sync_status_ready">جاهز للمزامنة</string>
+    <string name="dialog_logout_title">تسجيل الخروج من المزامنة السحابية؟</string>
+    <string name="dialog_logout_body">تبقى حساباتك المحفوظة وعناصر BOM بأمان على هذا الجهاز. ستتوقف المزامنة السحابية حتى تسجل الدخول مجددًا.</string>
+    <string name="dialog_logout_confirm">تسجيل الخروج</string>
+    <string name="dialog_clear_title">مسح بيانات المنضدة المحلية؟</string>
+    <string name="dialog_clear_body">يؤدي هذا إلى حذف جميع الحسابات المحفوظة وأجزاء BOM المخزنة محليًا نهائيًا. صدّر نسخة JSON أولاً إذا أردت الاحتفاظ بنسخة.</string>
+    <string name="dialog_clear_confirm">مسح البيانات</string>
+    <string name="dialog_delete1_title">حذف حساب أوم بنش؟</string>
+    <string name="dialog_delete1_body">حذف حسابك يزيل بيانات تسجيل الدخول وجميع النسخ السحابية والتفضيلات المتزامنة من خوادم أوم بنش نهائيًا.</string>
+    <string name="dialog_delete1_checkbox">امسح أيضًا الحسابات وقوائم BOM المحفوظة على هذا الجهاز</string>
+    <string name="dialog_delete_final_title">تأكيد الحذف النهائي</string>
+    <string name="dialog_delete_final_body">لا يمكن التراجع عن هذا الإجراء. سيتم مسح حسابك السحابي ونسخك الاحتياطية نهائيًا والعودة للوضع دون اتصال.</string>
+    <string name="dialog_delete_final_busy">جارٍ الحذف...</string>
+    <string name="dialog_delete_final_confirm">حذف نهائي</string>
+    <string name="dialog_reauth_title">تحقق من الدخول للحذف</string>
+    <string name="dialog_reauth_prompt">للأمان، تحقق من حسابك (%1$s) قبل الحذف.</string>
+    <string name="dialog_reauth_password_label">كلمة المرور الحالية</string>
+    <string name="dialog_reauth_google">التحقق عبر Google</string>
+    <string name="dialog_reauth_email">تحقق واحذف</string>
+    <string name="legal_privacy_policy">سياسة الخصوصية</string>
+    <string name="legal_terms_of_service">شروط الخدمة</string>
+    <string name="legal_open_source_licenses">تراخيص المصادر المفتوحة</string>
+    <string name="legal_privacy_body_foss" formatted="false">يعمل أوم بنش FOSS بنسبة 100% دون اتصال ودون أي أذونات إنترنت أو تحليلات أو إعلانات. تُخزن جميع البيانات محليًا في ملفات Room و DataStore على جهازك فقط. تتم عمليات التصدير (JSON, CSV, PDF) فقط عند مبادرتك بالمشاركة.</string>
+    <string name="legal_privacy_body_play">أوم بنش يعتمد على العمل دون اتصال أولاً وخالٍ من الإعلانات. تعمل الحاسبات الأساسية دون حساب أو اتصال بالإنترنت.\n\nالمزامنة السحابية الاختيارية: إذا سجلت الدخول عبر Google أو البريد، تُخزن حساباتك وقوائم BOM وتفضيلاتك في قاعدة بيانات معزولة مرتبطة بمعرّفك. تُرسل استفسارات مستشار الذكاء إلى Firebase AI Logic فقط عند النقر على تحليل.\n\nحذف البيانات: يمكنك تصدير نسخة JSON أو تسجيل الخروج أو حذف حسابك نهائيًا من الإعدادات -&gt; الحساب والمزامنة السحابية.</string>
+    <string name="legal_terms_body">يُقدَّم أوم بنش كمرجع هندسي ومساعد حسابي بموجب ترخيص Apache 2.0. تحقق دائمًا من التفاوتات الحرجة وتبديد الحرارة وتصنيفات IPC-2221 قبل تصنيع الأجهزة.\n\nتُدار الاشتراكات الاختيارية عبر Google Play.</string>
+    <string name="legal_licenses_body">أوم بنش برنامج مفتوح المصدر مرخص بموجب Apache License 2.0.\n\n• Jetpack Compose و Material 3 و Room و DataStore و Glance (Apache 2.0)\n• Kotlin و Kotlinx Serialization / Coroutines (Apache 2.0)\n• خطوط Space Grotesk و IBM Plex Sans و IBM Plex Mono (SIL Open Font License 1.1)</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">خطط أوم بنش</string>
+    <string name="sub_status_pro">أوم بنش Pro نشط</string>
+    <string name="sub_status_free">أوم بنش المجاني</string>
+    <string name="sub_status_pro_desc">تم فتح جميع حاسبات Pro ومحاكيات راسم الإشارة 555/Bode وتصدير BOM CSV/PDF ومستشار الدوائر الذكي.</string>
+    <string name="sub_status_free_desc">أدوات المقاومات و SMD/EIA-96 وقانون أوم و LED والأطراف مجانية للأبد دون إعلانات. قم بالترقية لمحاكيات الهندسة الدقيقة وتصدير BOM.</string>
+    <string name="sub_compare_title">المجاني مقابل أوم بنش Pro</string>
+    <string name="sub_compare_free_header">الأساس المجاني (بدون إعلانات دائمًا)</string>
+    <string name="sub_compare_pro_header">أوم بنش PRO</string>
+    <string name="sub_free_f1">مفكك مقاومات محورية 4 و 5 و 6 نطاقات + بحث عكسي</string>
+    <string name="sub_free_f2">مفكك SMD 3/4 أرقام وترميز R وجدول EIA-96 ذو 96 مدخلاً</string>
+    <string name="sub_free_f3">قانون أوم والتوالي/التوازي R-C وحاسبة مقاومة LED</string>
+    <string name="sub_free_f4">بطاقات مرجعية للأطراف دون اتصال (555, LM317, MOSFET, ESP32)</string>
+    <string name="sub_pro_f1">باحث أزواج المقاومات المثلى E12/E24/E96 لمقسم الجهد</string>
+    <string name="sub_pro_f2">راسم إشارة مؤقت 555 غير مستقر/أحادي الاستقرار و Bode RC/RL/LC</string>
+    <string name="sub_pro_f3">مقدّر عرض مسار PCB IPC-2221 والثقوب وعمر البطارية</string>
+    <string name="sub_pro_f4">دفتر BOM للمشروع مع تصدير CSV و PDF تخطيطي قابل للطباعة</string>
+    <string name="sub_pro_f5">مستشار الدوائر بالذكاء الاصطناعي (Gemini في Play / استدلال محلي في FOSS)</string>
+    <string name="sub_choose_plan">اختر خطتك</string>
+    <string name="sub_plan_monthly_title">المختبر الشهري</string>
+    <string name="sub_plan_monthly_price">$2.99 / شهر</string>
+    <string name="sub_plan_monthly_sub">وصول مرن شهرًا بشهر</string>
+    <string name="sub_plan_yearly_title">المنضدة السنوية</string>
+    <string name="sub_plan_yearly_price">$19.99 / سنة</string>
+    <string name="sub_plan_yearly_sub">حزمة Pro الكاملة بفوترة سنوية</string>
+    <string name="sub_plan_yearly_badge" formatted="false">وفر 44%</string>
+    <string name="sub_plan_lifetime_title">ترخيص مدى الحياة</string>
+    <string name="sub_plan_lifetime_price">$39.99 مرة واحدة</string>
+    <string name="sub_plan_lifetime_sub">فتح دائم دون رسوم متكررة</string>
+    <string name="sub_plan_lifetime_badge">أفضل قيمة</string>
+    <string name="sub_btn_unlocked">تم فتح أوم بنش Pro</string>
+    <string name="sub_btn_continue_with">المتابعة مع %1$s</string>
+    <string name="sub_btn_restore">استعادة المشتريات</string>
+    <string name="sub_btn_manage_play">الإدارة في Play</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_cloud">المزامنة السحابية للمنضدة</string>
+    <string name="auth_title_offline">الخصوصية دون اتصال</string>
+    <string name="auth_btn_continue_offline">المتابعة دون اتصال (لا يلزم حساب)</string>
+    <string name="auth_btn_return_workbench">العودة إلى المنضدة</string>
+    <string name="auth_hero_title_cloud">زامن حساباتك وقوائم BOM</string>
+    <string name="auth_hero_title_offline" formatted="false">منضدة FOSS دون اتصال 100%</string>
+    <string name="auth_hero_desc_cloud">النسخ الاحتياطي السحابي المعزول الاختياري يبقي حسابات المقاومات المحفوظة وأجزاء BOM والتفضيلات متزامنة عبر أجهزة Android. تعمل جميع الحاسبات الأساسية دون اتصال دائمًا.</string>
+    <string name="auth_hero_desc_offline">يعمل هذا الإصدار مفتوح المصدر دون أذونات شبكة ودون حسابات سحابية. تبقى حساباتك وقوائم BOM خاصة على جهازك.</string>
+    <string name="auth_btn_create_cloud">إنشاء حساب سحابي</string>
+    <string name="auth_btn_sign_in_email">تسجيل الدخول بالبريد</string>
+    <string name="auth_btn_google">المتابعة عبر Google</string>
+    <string name="auth_divider_or_email">أو استخدم البريد الإلكتروني</string>
+    <string name="auth_label_name">الاسم المعروض (اختياري)</string>
+    <string name="auth_label_email">عنوان البريد الإلكتروني</string>
+    <string name="auth_label_password_create">كلمة المرور (6+ أحرف)</string>
+    <string name="auth_label_password">كلمة المرور</string>
+    <string name="auth_cd_hide_password">إخفاء كلمة المرور</string>
+    <string name="auth_cd_show_password">إظهار كلمة المرور</string>
+    <string name="auth_btn_forgot_password">نسيت كلمة المرور؟</string>
+    <string name="auth_tab_sign_in">تسجيل الدخول</string>
+    <string name="auth_tab_create_account">إنشاء حساب</string>
+    <string name="auth_preview_env_note">بيئة المعاينة: تسجل الدخول إلى جلسة محلية لاختبار تدفقات المزامنة والخروج والحساب.</string>
+    <string name="auth_foss_card_title">صفر سحابة وصفر متتبعات</string>
+    <string name="auth_foss_card_desc">يزيل أوم بنش FOSS جميع حزم السحابة وأذونات الإنترنت. استخدم النسخ الاحتياطي المحلي JSON أو BOM CSV أو تصدير PDF التخطيطي في المنضدة والإعدادات.</string>
+    <string name="auth_reset_title">إعادة تعيين كلمة المرور</string>
+    <string name="auth_reset_desc">أدخل عنوان البريد الإلكتروني لحسابك لتلقي رابط إعادة تعيين كلمة المرور.</string>
+    <string name="auth_reset_send">إرسال رابط التعيين</string>
+</resources>

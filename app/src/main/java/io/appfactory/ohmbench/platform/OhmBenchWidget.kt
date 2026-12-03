@@ -26,6 +26,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.ohmbench.MainActivity
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.data.local.UserPrefsRepository
 import kotlinx.coroutines.flow.first
 
@@ -64,7 +65,7 @@ private fun OhmBenchWidgetContent(context: Context, lastReading: String, lastBan
             .clickable(actionStartActivity(openResistor)),
     ) {
         Text(
-            text = "OHMBENCH LAB",
+            text = context.getString(R.string.widget_header),
             style =
             TextStyle(
                 color = ColorProvider(Color(0xFFF59E0B)),
@@ -89,14 +90,14 @@ private fun OhmBenchWidgetContent(context: Context, lastReading: String, lastBan
         )
         Spacer(modifier = GlanceModifier.height(6.dp))
         Text(
-            text = "Ohm's Law: V = I·R  |  P = V·I = I²R",
+            text = context.getString(R.string.widget_ohms_law),
             style = TextStyle(color = ColorProvider(Color(0xFF9AB5AA)), fontSize = 11.sp),
             maxLines = 1,
         )
         Spacer(modifier = GlanceModifier.height(8.dp))
         Row(modifier = GlanceModifier.fillMaxWidth()) {
             Text(
-                text = "[Bands]",
+                text = context.getString(R.string.widget_btn_bands),
                 style =
                 TextStyle(
                     color = ColorProvider(Color(0xFFFDE68A)),
@@ -106,7 +107,7 @@ private fun OhmBenchWidgetContent(context: Context, lastReading: String, lastBan
                 modifier = GlanceModifier.clickable(actionStartActivity(openResistor)).padding(end = 12.dp),
             )
             Text(
-                text = "[SMD]",
+                text = context.getString(R.string.widget_btn_smd),
                 style =
                 TextStyle(
                     color = ColorProvider(Color(0xFFBBF7D0)),

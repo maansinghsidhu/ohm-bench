@@ -1,0 +1,1 @@
+Decodificador de resistores e SMD, lei de Ohm, 555 e PCB offline. Sem ads.

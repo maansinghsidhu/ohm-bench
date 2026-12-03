@@ -1,7 +1,9 @@
 package io.appfactory.ohmbench.ui.screens.calc
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.data.repository.BenchRepository
 import io.appfactory.ohmbench.domain.engine.EngineeringFormat
 import io.appfactory.ohmbench.domain.engine.OhmsLawLedEngine
@@ -14,6 +16,7 @@ import io.appfactory.ohmbench.domain.model.OhmsLawResult
 import io.appfactory.ohmbench.domain.model.PcbTraceResult
 import io.appfactory.ohmbench.domain.model.SeriesParallelResult
 import io.appfactory.ohmbench.domain.model.VoltageDividerMatch
+import io.appfactory.ohmbench.ui.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,6 +29,18 @@ enum class CalcTool(val label: String, val isPro: Boolean) {
     LED_RESISTOR("LED", false),
     VOLTAGE_DIVIDER("Divider", true),
     PCB_BATTERY("PCB & Battery", true),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                OHMS_LAW -> R.string.calc_tool_ohms_law
+                SERIES_PARALLEL -> R.string.calc_tool_series_parallel
+                LED_RESISTOR -> R.string.calc_tool_led
+                VOLTAGE_DIVIDER -> R.string.calc_tool_divider
+                PCB_BATTERY -> R.string.calc_tool_pcb_battery
+            }
 }
 
 data class CalcUiState(
@@ -56,7 +71,7 @@ data class CalcUiState(
     val battSleepMaInput: String = "0.5",
     val battDutyInput: String = "20",
     val battResult: BatteryLifeResult? = PcbBatteryEngine.solveBatteryLife(2000.0, 45.0, 0.5, 20.0),
-    val savedBanner: String? = null,
+    val savedBanner: UiText? = null,
 )
 
 class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() {
@@ -242,7 +257,7 @@ class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() 
                 title = entry.second,
                 summary = entry.third,
             )
-            _uiState.update { it.copy(savedBanner = "Saved ${entry.first} calculation to Bench") }
+            _uiState.update { it.copy(savedBanner = UiText.Resource(R.string.calc_saved_banner, entry.first)) }
         }
     }
 
@@ -258,7 +273,7 @@ class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() 
                 "Active ${_uiState.value.battActiveMaInput} mA • Sleep ${_uiState.value.battSleepMaInput} mA • " +
                     "${_uiState.value.battDutyInput}% duty",
             )
-            _uiState.update { it.copy(savedBanner = "Saved Battery runtime to Bench") }
+            _uiState.update { it.copy(savedBanner = UiText.Resource(R.string.calc_saved_battery_banner)) }
         }
     }
 }

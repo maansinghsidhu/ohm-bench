@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ओमबेंच</string>
+    <string name="qs_tile_resistor">रेसिस्टर डिकोडर</string>
+    <string name="widget_description">त्वरित रेसिस्टर और ओम का नियम संदर्भ</string>
+    <string name="shortcut_resistor_short">रंग बैंड</string>
+    <string name="shortcut_resistor_long">4/5/6-बैंड रेसिस्टर डिकोड करें</string>
+    <string name="shortcut_smd_short">SMD डिकोडर</string>
+    <string name="shortcut_smd_long">SMD और EIA-96 रेसिस्टर डिकोड करें</string>
+    <string name="shortcut_led_short">LED रेसिस्टर</string>
+    <string name="shortcut_led_long">LED करंट-लिमिटिंग कैलकुलेटर</string>
+
+    <!-- Widget -->
+    <string name="widget_header">ओमबेंच लैब</string>
+    <string name="widget_ohms_law">ओम का नियम: V = I·R  |  P = V·I = I²R</string>
+    <string name="widget_btn_bands">[बैंड]</string>
+    <string name="widget_btn_smd">[SMD]</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_resistor">रेसिस्टर</string>
+    <string name="nav_smd">SMD</string>
+    <string name="nav_calc">गणना</string>
+    <string name="nav_lab">लैब</string>
+    <string name="nav_bench">बेंच</string>
+    <string name="cd_settings_and_account">सेटिंग्स और खाता</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="action_back">वापस</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_save_to_bench">बेंच में सहेजें</string>
+    <string name="pro_badge_unlocked">PRO</string>
+    <string name="pro_badge_locked">PRO लॉक</string>
+    <string name="pro_gate_try_pro">OhmBench Pro आज़माएं</string>
+    <string name="pro_gate_compare_plans">प्लान की तुलना करें</string>
+    <string name="calc_tool_pro_suffix">%1$s • PRO</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_dark">सोल्डर-मास्क डार्क</string>
+    <string name="theme_light">वेलम लाइट</string>
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">भाषा चुनें</string>
+
+    <!-- Domain Models & Engines -->
+    <string name="band_count_4">4-बैंड</string>
+    <string name="band_count_5">5-बैंड</string>
+    <string name="band_count_6">6-बैंड</string>
+    <string name="eseries_e12" formatted="false">E12 (±10%)</string>
+    <string name="eseries_e24" formatted="false">E24 (±5%)</string>
+    <string name="eseries_e96" formatted="false">E96 (±1%)</string>
+    <string name="color_black">काला</string>
+    <string name="color_brown">भूरा</string>
+    <string name="color_red">लाल</string>
+    <string name="color_orange">नारंगी</string>
+    <string name="color_yellow">पीला</string>
+    <string name="color_green">हरा</string>
+    <string name="color_blue">नीला</string>
+    <string name="color_violet">बैंगनी</string>
+    <string name="color_grey">सलेटी</string>
+    <string name="color_white">सफ़ेद</string>
+    <string name="color_gold">सुनहरा</string>
+    <string name="color_silver">चांदी</string>
+    <string name="band_role_first_digit">पहला अंक</string>
+    <string name="band_role_second_digit">दूसरा अंक</string>
+    <string name="band_role_third_digit">तीसरा अंक</string>
+    <string name="band_role_multiplier">गुणक</string>
+    <string name="band_role_tolerance">सहनशीलता</string>
+    <string name="band_role_temp_co">ताप गुणांक</string>
+    <string name="smd_format_three_digit">3-अंक</string>
+    <string name="smd_format_four_digit">4-अंक</string>
+    <string name="smd_format_r_notation">R-नोटेशन</string>
+    <string name="smd_format_eia_96" formatted="false">EIA-96 (1%)</string>
+    <string name="smd_format_zero_ohm">0 Ω जम्पर</string>
+    <string name="smd_tol_zero_ohm">जम्पर (&lt; 50 mΩ)</string>
+    <string name="smd_tol_eia96" formatted="false">±1% (E96 सटीक)</string>
+    <string name="smd_tol_r_notation" formatted="false">±1% से ±5%</string>
+    <string name="smd_tol_three_digit" formatted="false">±5% (मानक)</string>
+    <string name="smd_tol_four_digit" formatted="false">±1% (सटीक)</string>
+    <string name="smd_exp_zero_ohm">PCB रूटिंग ब्रिज के लिए शून्य-ओम SMD जम्पर लिंक।</string>
+    <string name="smd_exp_eia96">EIA-96 कोड %1$s = %2$d × %3$s</string>
+    <string name="smd_exp_r_notation">दशमलव चिह्न \'%1$s\' का अर्थ %2$s है।</string>
+    <string name="smd_exp_digit">%1$d × 10^%2$d = %3$s</string>
+    <string name="filter_rc_low_pass">RC लो-पास</string>
+    <string name="filter_rc_high_pass">RC हाई-पास</string>
+    <string name="filter_rl_low_pass">RL लो-पास</string>
+    <string name="filter_lc_resonant">LC रेज़ोनेंट</string>
+    <string name="timer_astable">एस्टेबल (ऑसिलेटर)</string>
+    <string name="timer_monostable">मोनोस्टेबल (वन-शॉट)</string>
+    <string name="advisor_topic_resistor">E-सीरीज़ प्रतिस्थापन</string>
+    <string name="advisor_topic_thermal">थर्मल और पावर डीरेटिंग</string>
+    <string name="advisor_topic_timer_filter">555 और RC फ़िल्टर ट्यूनिंग</string>
+    <string name="advisor_topic_pcb_power">PCB ट्रेस और बैटरी</string>
+    <string name="advisor_source_gemini">Gemini AI लॉजिक</string>
+    <string name="advisor_source_offline">ऑफ़लाइन लैब ह्यूरिस्टिक</string>
+    <string name="advisor_source_local_preview">स्थानीय प्रीव्यू ह्यूरिस्टिक</string>
+    <string name="auth_provider_none">ऑफ़लाइन</string>
+    <string name="auth_provider_local_preview">प्रीव्यू सत्र</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">ईमेल</string>
+    <string name="wattage_1_16">1/16 W (0402 SMD)</string>
+    <string name="wattage_1_10">1/10 W (0603 SMD)</string>
+    <string name="wattage_1_8">1/8 W (0805 SMD)</string>
+    <string name="wattage_1_4">1/4 W (एक्सियल / 1206)</string>
+    <string name="wattage_1_2">1/2 W (एक्सियल)</string>
+    <string name="wattage_1">1 W (पावर फ़िल्म)</string>
+    <string name="wattage_2">2 W (मेटल ऑक्साइड)</string>
+    <string name="wattage_5">5 W (वायरवाउंड)</string>
+    <string name="wattage_10_plus">10 W+ (हीटसिंक पावर)</string>
+    <string name="wattage_na">लागू नहीं</string>
+
+    <!-- Resistor Screen -->
+    <string name="resistor_onboarding_tip" formatted="false">तुरंत डिकोड करने के लिए रेसिस्टर बॉडी या नीचे दिए चिप्स पर किसी भी बैंड को टैप करें। 100% ऑफ़लाइन, शून्य विज्ञापन।</string>
+    <string name="resistor_cd_dismiss_tip">सुझाव बंद करें</string>
+    <string name="resistor_cd_save">गणना को बेंच में सहेजें</string>
+    <string name="resistor_ppm_suffix"> • %1$d ppm/°C</string>
+    <string name="resistor_band_chip_label">B%1$d: %2$s</string>
+    <string name="resistor_band_palette_title">बैंड %1$d — %2$s</string>
+    <string name="resistor_reverse_title">मान से रंग रिवर्स खोज</string>
+    <string name="resistor_reverse_label">ओम (जैसे 4.7k, 220, 1M)</string>
+    <string name="resistor_reverse_find">खोजें</string>
+    <string name="resistor_standard_series_title">निकटतम E-सीरीज़ मानक मान</string>
+    <string name="resistor_series_pill_label">%1$s (%2$s)</string>
+    <string name="resistor_error_invalid">मान्य प्रतिरोध दर्ज करें (जैसे 4.7k, 220, 1M)</string>
+    <string name="resistor_error_range">मानक रंग-बैंड सीमा से बाहर (0.1 Ω – 999 GΩ)</string>
+    <string name="resistor_saved_banner">%1$s को बेंच में सहेजा गया</string>
+    <string name="resistor_canvas_cd">%2$s बैंड के साथ इंटरैक्टिव %1$s एक्सियल रेसिस्टर</string>
+
+    <!-- SMD Screen -->
+    <string name="smd_presets_title">त्वरित SMD प्रीसेट (3-अंक, 4-अंक, R-नोटेशन, EIA-96)</string>
+    <string name="smd_input_label">SMD मार्किंग (जैसे 472, 4R7, 01C, 1002)</string>
+    <string name="smd_invalid_hint">मान्य 3-अंक (472), 4-अंक (1002), R-नोटेशन (4R7), या EIA-96 (01C) कोड दर्ज करें।</string>
+    <string name="smd_cd_save">SMD मान बेंच में सहेजें</string>
+    <string name="smd_metric_format">प्रारूप</string>
+    <string name="smd_metric_tolerance">सहनशीलता</string>
+    <string name="smd_eia96_ref_title" formatted="false">EIA-96 1% अक्षर गुणक (96-प्रविष्टि तालिका)</string>
+    <string name="smd_saved_banner">SMD %1$s को बेंच में सहेजा गया</string>
+    <string name="smd_canvas_cd">%1$s अंकित SMD चिप रेसिस्टर</string>
+
+    <!-- Calc Screen -->
+    <string name="calc_tool_ohms_law">ओम का नियम</string>
+    <string name="calc_tool_series_parallel">सीरीज़/पैरेलल</string>
+    <string name="calc_tool_led">LED</string>
+    <string name="calc_tool_divider">डिवाइडर</string>
+    <string name="calc_tool_pcb_battery">PCB और बैटरी</string>
+    <string name="calc_gate_divider_title">वोल्टेज डिवाइडर E-सीरीज़ ऑप्टिमाइज़र</string>
+    <string name="calc_gate_divider_desc" formatted="false">न्यूनतम % त्रुटि और शांत करंट के अनुसार सटीक 2-रेसिस्टर E12/E24/E96 जोड़े खोजता है।</string>
+    <string name="calc_gate_pcb_title">IPC-2221 PCB ट्रेस और बैटरी रनटाइम</string>
+    <string name="calc_gate_pcb_desc">बाहरी/आंतरिक कॉपर ट्रेस चौड़ाई, वाया करंट क्षमता और ड्यूटी-साइकिल बैटरी समय की गणना करता है।</string>
+    <string name="ohms_title">ओम का नियम और पावर सॉल्वर (कोई 2 दर्ज करें)</string>
+    <string name="ohms_label_voltage">वोल्टेज (V)</string>
+    <string name="ohms_label_current">करंट (mA)</string>
+    <string name="ohms_label_resistance">प्रतिरोध (Ω/k)</string>
+    <string name="ohms_label_power">पावर (W)</string>
+    <string name="ohms_hint_enter_two">V, I, R और P हल करने के लिए कोई भी दो धनात्मक मान दर्ज करें।</string>
+    <string name="ohms_metric_voltage">वोल्टेज</string>
+    <string name="ohms_metric_current">करंट</string>
+    <string name="ohms_metric_resistance">प्रतिरोध</string>
+    <string name="ohms_metric_power">पावर</string>
+    <string name="ohms_metric_recommended_rating">अनुशंसित रेटिंग (2× मार्जिन)</string>
+    <string name="sp_title_capacitors">कैपेसिटर (µF)</string>
+    <string name="sp_title_resistors">रेसिस्टर (Ω)</string>
+    <string name="sp_cap_mode">कैप मोड</string>
+    <string name="sp_values_label">मान (जैसे 1000, 2200, 4700)</string>
+    <string name="sp_metric_series">सीरीज़ समतुल्य</string>
+    <string name="sp_metric_parallel">पैरेलल समतुल्य</string>
+    <string name="led_title">LED करंट-लिमिटिंग रेसिस्टर</string>
+    <string name="led_label_vs">Vs (V)</string>
+    <string name="led_label_vf">Vf (V)</string>
+    <string name="led_label_if">If (mA)</string>
+    <string name="led_label_count">सीरीज़ में LED</string>
+    <string name="led_preset_red">लाल 2.0V</string>
+    <string name="led_preset_green">हरा 2.2V</string>
+    <string name="led_preset_white">सफ़ेद 3.2V</string>
+    <string name="led_metric_nearest_e24">निकटतम E24</string>
+    <string name="led_metric_exact_r">सटीक R</string>
+    <string name="led_metric_actual_i">वास्तविक I</string>
+    <string name="led_metric_wattage">वाटेज</string>
+    <string name="led_save_button">LED स्पेसिफिकेशन सहेजें</string>
+    <string name="led_warning_under_voltage">सप्लाई वोल्टेज (%1$s) कुल LED फॉरवर्ड ड्रॉप (%2$s) से अधिक होना चाहिए।</string>
+    <string name="led_warning_low_headroom">कम हेडरूम (&lt; 0.5 V): सप्लाई बदलाव के प्रति LED करंट संवेदनशील होगा।</string>
+    <string name="div_label_vin">Vin (V)</string>
+    <string name="div_label_vout">लक्ष्य Vout (V)</string>
+    <string name="div_empty_hint">मानक जोड़े निकालने के लिए Vin &gt; लक्ष्य Vout &gt; 0 दर्ज करें।</string>
+    <string name="div_match_vout_format">Vout: %1$s (त्रुटि %2$s) • Iq: %3$s</string>
+    <string name="div_save_button">शीर्ष जोड़ा सहेजें</string>
+    <string name="pcb_card_title">IPC-2221 PCB ट्रेस और वाया</string>
+    <string name="pcb_label_current">करंट (A)</string>
+    <string name="pcb_label_rise">ताप वृद्धि (°C)</string>
+    <string name="pcb_label_copper">Cu (oz)</string>
+    <string name="pcb_metric_external">बाहरी ट्रेस</string>
+    <string name="pcb_metric_internal">आंतरिक ट्रेस</string>
+    <string name="pcb_metric_via">0.3 mm प्लेटेड वाया क्षमता</string>
+    <string name="pcb_save_button">PCB स्पेसिफिकेशन सहेजें</string>
+    <string name="batt_card_title" formatted="false">बैटरी रनटाइम अनुमानक (85% उपयोगी)</string>
+    <string name="batt_label_cap">क्षमता (mAh)</string>
+    <string name="batt_label_active">सक्रिय (mA)</string>
+    <string name="batt_label_sleep">स्लीप (mA)</string>
+    <string name="batt_label_duty" formatted="false">ड्यूटी (%)</string>
+    <string name="batt_metric_hours">रनटाइम (घंटे)</string>
+    <string name="batt_metric_days">रनटाइम (दिन)</string>
+    <string name="batt_save_button">बैटरी स्पेसिफिकेशन सहेजें</string>
+    <string name="calc_saved_banner">%1$s गणना बेंच में सहेजी गई</string>
+    <string name="calc_saved_battery_banner">बैटरी रनटाइम बेंच में सहेजा गया</string>
+
+    <!-- Lab Screen & Pinouts -->
+    <string name="lab_tab_pinouts">पिनआउट</string>
+    <string name="lab_tab_simulator">555 और फ़िल्टर</string>
+    <string name="lab_tab_ai_advisor">AI सलाहकार</string>
+    <string name="lab_gate_sim_title">555 टाइमर और RC/RLC ऑसिलोस्कोप सिम्युलेटर</string>
+    <string name="lab_gate_sim_desc">लाइव एस्टेबल/मोनोस्टेबल वेवफ़ॉर्म ट्रेस (आउटपुट + कैपेसिटर वक्र) और RC/RL/LC बोडे-प्लॉट विज़ुअलाइज़र।</string>
+    <string name="lab_gate_ai_title">AI सर्किट और कंपोनेंट सलाहकार</string>
+    <string name="lab_gate_ai_desc">E-सीरीज़ विकल्प, थर्मल डीरेटिंग और 555/RC ट्यूनिंग सुझाता है (Play में Gemini, FOSS में ऑफ़लाइन)।</string>
+    <string name="pinout_search_label">पिनआउट खोजें (555, LM317, 7805, MOSFET, ESP32)</string>
+    <string name="pinout_empty_match">\"%1$s\" के लिए कोई पिनआउट कार्ड नहीं मिला। 555, LM317, MOSFET या ESP32 आज़माएं।</string>
+    <string name="timer_555_title">555 टाइमर ऑसिलोस्कोप</string>
+    <string name="timer_label_r1">R1 (Ω/k)</string>
+    <string name="timer_label_r2">R2 (Ω/k)</string>
+    <string name="timer_label_c">C (µF)</string>
+    <string name="timer_legend">हरा: Pin 3 OUT  |  सियान: Pin 2/6 Vcap  |  गोल्ड: 1/3 और 2/3 Vcc</string>
+    <string name="timer_metric_freq">आवृत्ति</string>
+    <string name="timer_metric_duty">ड्यूटी</string>
+    <string name="timer_metric_thigh">T-High</string>
+    <string name="timer_metric_tlow">T-Low</string>
+    <string name="timer_save_button">555 टाइमिंग सहेजें</string>
+    <string name="timer_canvas_cd">555 टाइमर आउटपुट स्क्वायर वेव और कैपेसिटर वोल्टेज ऑसिलोस्कोप</string>
+    <string name="filter_bode_title">RC / RL / LC फ़िल्टर बोडे प्लॉट</string>
+    <string name="filter_label_r">R (Ω/k)</string>
+    <string name="filter_label_c">C (nF)</string>
+    <string name="filter_label_l">L (mH)</string>
+    <string name="filter_metric_cutoff">कटऑफ़ / f0</string>
+    <string name="filter_metric_tau">टाऊ (τ)</string>
+    <string name="filter_save_button">फ़िल्टर स्पेसिफिकेशन सहेजें</string>
+    <string name="filter_canvas_cd">फ़िल्टर बोडे मैग्नीट्यूड रिस्पॉन्स प्लॉट</string>
+    <string name="advisor_engine_cloud">इंजन: Firebase AI Logic (Gemini) ऑफ़लाइन फ़ॉलबैक के साथ</string>
+    <string name="advisor_engine_offline" formatted="false">इंजन: 100% ऑफ़लाइन लैब ह्यूरिस्टिक सलाहकार (क्लाउड आवश्यक नहीं)</string>
+    <string name="advisor_label_target">लक्ष्य मान (जैसे 3.75k, 220, 1kHz)</string>
+    <string name="advisor_label_notes">सर्किट नोट्स (रेल, पैकेज, सहनशीलता)</string>
+    <string name="advisor_btn_analyze">सर्किट विश्लेषण करें</string>
+    <string name="lab_saved_timer_banner">555 टाइमर परिणाम बेंच में सहेजा गया</string>
+    <string name="lab_saved_filter_banner">फ़िल्टर बोडे परिणाम बेंच में सहेजा गया</string>
+
+    <!-- Pinout Catalog -->
+    <string name="pinout_ne555_title">NE555 / LM555 टाइमर</string>
+    <string name="pinout_ne555_summary">सटीक एस्टेबल ऑसिलेटर और मोनोस्टेबल पल्स जनरेटर।</string>
+    <string name="pinout_ne555_p1">ग्राउंड संदर्भ (0 V)</string>
+    <string name="pinout_ne555_p2">ट्रिगर इनपुट (&lt; 1/3 Vcc पर सक्रिय)</string>
+    <string name="pinout_ne555_p3">पुश-पुल आउटपुट स्टेज</string>
+    <string name="pinout_ne555_p4">एक्टिव-लो रीसेट (उपयोग न होने पर Vcc से जोड़ें)</string>
+    <string name="pinout_ne555_p5">कंट्रोल वोल्टेज (GND पर 10 nF से डीकपल करें)</string>
+    <string name="pinout_ne555_p6">थ्रेशोल्ड इनपुट (&gt; 2/3 Vcc पर रीसेट)</string>
+    <string name="pinout_ne555_p7">ओपन-कलेक्टर डिस्चार्ज ट्रांजिस्टर</string>
+    <string name="pinout_ne555_p8">पॉजिटिव सप्लाई रेल (+4.5 V से +16 V)</string>
+    <string name="pinout_lm317_title">LM317 एडजस्टेबल रेगुलेटर</string>
+    <string name="pinout_lm317_summary">1.25 V से 37 V लीनियर पॉजिटिव वोल्टेज रेगुलेटर (Vout = 1.25 × (1 + R2/R1))।</string>
+    <string name="pinout_lm317_p1">एडजस्टमेंट पिन (Vout से 1.25 V नीचे)</string>
+    <string name="pinout_lm317_p2">रेगुलेटेड आउटपुट (मेटल टैब से जुड़ा)</string>
+    <string name="pinout_lm317_p3">अनरेगुलेटेड DC इनपुट (Vin &gt;= Vout + 2.5 V)</string>
+    <string name="pinout_78xx_title">7805 / 78xx फिक्स्ड रेगुलेटर</string>
+    <string name="pinout_78xx_summary">निश्चित पॉजिटिव लीनियर रेगुलेटर (+5 V, +9 V, +12 V रेल)।</string>
+    <string name="pinout_78xx_p1">इनपुट वोल्टेज (GND पर 0.33 µF बाईपास कैप)</string>
+    <string name="pinout_78xx_p2">ग्राउंड संदर्भ (मेटल टैब से जुड़ा)</string>
+    <string name="pinout_78xx_p3">निश्चित रेगुलेटेड आउटपुट (GND पर 0.1 µF कैप)</string>
+    <string name="pinout_mosfet_title">N-चैनल MOSFET (IRLZ44N / IRF540)</string>
+    <string name="pinout_mosfet_summary">लो-साइड लॉजिक-लेवल या पावर स्विचिंग ट्रांजिस्टर (G-D-S)।</string>
+    <string name="pinout_mosfet_p1">गेट — वोल्टेज-नियंत्रित इनपुट (हाई-Z)</string>
+    <string name="pinout_mosfet_p2">ड्रेन — लोड लो-साइड से जोड़ें (टैब)</string>
+    <string name="pinout_mosfet_p3">सोर्स — सिस्टम GND से जोड़ें</string>
+    <string name="pinout_esp32_title">ESP32 DevKitC त्वरित हेडर</string>
+    <string name="pinout_esp32_summary">3.3 V लॉजिक Wi-Fi/BLE MCU — बूट पर स्ट्रैपिंग पिन से बचें।</string>
+    <string name="pinout_esp32_p1">डिफ़ॉल्ट I2C डेटा (3.3 V पर 4.7 kΩ पुल-अप)</string>
+    <string name="pinout_esp32_p2">डिफ़ॉल्ट I2C क्लॉक (3.3 V पर 4.7 kΩ पुल-अप)</string>
+    <string name="pinout_esp32_p3">VSPI क्लॉक</string>
+    <string name="pinout_esp32_p4">VSPI मास्टर आउट</string>
+    <string name="pinout_esp32_p5">VSPI मास्टर इन</string>
+    <string name="pinout_esp32_p6">केवल-इनपुट पिन (आंतरिक पुल-अप नहीं)</string>
+    <string name="pinout_arduino_title">Arduino Uno / Nano हेडर</string>
+    <string name="pinout_arduino_summary">I2C, SPI, UART और PWM के लिए क्लासिक 5 V प्रोटोटाइपिंग हेडर।</string>
+    <string name="pinout_arduino_p1">हार्डवेयर UART (USB फ़्लैश के दौरान हटा दें)</string>
+    <string name="pinout_arduino_p2">8-बिट टाइमर PWM आउटपुट (~490 / 980 Hz)</string>
+    <string name="pinout_arduino_p3">SS(10), MOSI(11), MISO(12), SCK(13)</string>
+    <string name="pinout_arduino_p4">SDA (A4) और SCL (A5)</string>
+    <string name="pinout_arduino_p5">ऑनबोर्ड 5 V LDO के लिए बैरल जैक / रॉ इनपुट</string>
+
+    <!-- Bench Screen & ViewModel -->
+    <string name="bench_gate_bom_title">प्रोजेक्ट BOM नोटबुक और CSV/PDF निर्यात</string>
+    <string name="bench_gate_bom_desc">प्रोजेक्ट कंपोनेंट सूची (RefDes, मान, पैकेज, मात्रा) ट्रैक करें और ऑफ़लाइन CSV या प्रिंट करने योग्य स्कीमैटिक PDF निर्यात करें।</string>
+    <string name="bench_bom_title">प्रोजेक्ट BOM नोटबुक</string>
+    <string name="bench_bom_label_project">प्रोजेक्ट</string>
+    <string name="bench_bom_label_refdes">RefDes</string>
+    <string name="bench_bom_label_value">मान</string>
+    <string name="bench_bom_label_pkg">पैकेज</string>
+    <string name="bench_bom_label_qty">मात्रा</string>
+    <string name="bench_bom_btn_add">भाग जोड़ें</string>
+    <string name="bench_bom_btn_csv">CSV</string>
+    <string name="bench_bom_btn_pdf">PDF</string>
+    <string name="bench_bom_empty">अभी कोई BOM भाग नहीं। CSV/PDF निर्यात के लिए घटक जोड़ने हेतु भाग जोड़ें दबाएं।</string>
+    <string name="bench_bom_cd_delete">BOM आइटम हटाएं</string>
+    <string name="bench_saved_calcs_title">सहेजी गई बेंच गणनाएं (%1$d)</string>
+    <string name="bench_saved_calcs_empty">अपना ऑफ़लाइन बेंच लॉग बनाने के लिए किसी भी रेसिस्टर, SMD, ओम का नियम, LED या 555 गणना को बुकमार्क करें।</string>
+    <string name="bench_saved_calcs_cd_delete">गणना हटाएं</string>
+    <string name="bench_settings_card_title">वर्कबेंच और खाता</string>
+    <string name="bench_account_summary_foss" formatted="false">ऑफ़लाइन स्थानीय संग्रहण (100% FOSS)</string>
+    <string name="bench_account_summary_play_offline">ऑफ़लाइन स्थानीय मोड • वैकल्पिक क्लाउड सिंक</string>
+    <string name="bench_btn_settings">सेटिंग्स</string>
+    <string name="bench_btn_pro_plan">Pro प्लान</string>
+    <string name="bench_btn_plans">प्लान</string>
+    <string name="bench_status_pro_activated_live">OhmBench Pro (%1$s) सक्रिय हो गया।</string>
+    <string name="bench_status_pro_activated_preview">OhmBench Pro (%1$s) प्रीव्यू अनलॉक हो गया। Play Store बिलिंग जल्द शुरू होगी।</string>
+    <string name="bench_status_restore_success">OhmBench Pro अधिकार पुनर्स्थापित हो गया।</string>
+    <string name="bench_status_restore_none">इस डिवाइस पर कोई सक्रिय Play Store खरीदारी नहीं मिली।</string>
+    <string name="bench_export_bom_added">%1$s (%2$s) को BOM में जोड़ा गया</string>
+    <string name="bench_status_cleared">इस डिवाइस से सहेजी गई गणनाएं और BOM आइटम साफ़ किए गए।</string>
+    <string name="bench_export_csv_done">CSV निर्यात किया गया (%1$d पंक्तियां): %2$s</string>
+    <string name="bench_export_csv_chooser">BOM CSV निर्यात करें</string>
+    <string name="bench_export_pdf_done">स्कीमैटिक PDF बनाया गया: %1$s</string>
+    <string name="bench_export_pdf_chooser">स्कीमैटिक PDF निर्यात करें</string>
+    <string name="bench_export_json_done">स्थानीय बैकअप निर्यात किया गया: %1$s</string>
+    <string name="bench_export_json_chooser">OhmBench बैकअप निर्यात करें</string>
+    <string name="bench_auth_reset_sent">%1$s पर पासवर्ड रीसेट लिंक भेजा गया। अपना इनबॉक्स जांचें।</string>
+    <string name="bench_auth_reset_failed">रीसेट ईमेल भेजने में असमर्थ।</string>
+    <string name="bench_sync_up_to_date">क्लाउड बैकअप अप टू डेट है।</string>
+    <string name="bench_sync_failed">अभी सिंक करने में असमर्थ।</string>
+    <string name="bench_signout_done">साइन आउट हो गया। आपका स्थानीय डेटा इस डिवाइस पर सुरक्षित है।</string>
+    <string name="bench_reauth_google_failed">Google सत्यापन विफल रहा।</string>
+    <string name="bench_reauth_password_failed">पासवर्ड सत्यापन विफल रहा।</string>
+    <string name="bench_delete_done_all">खाता, क्लाउड बैकअप और स्थानीय डेटा स्थायी रूप से हटा दिया गया।</string>
+    <string name="bench_delete_done_cloud">क्लाउड खाता हटा दिया गया। स्थानीय आइटम इस डिवाइस पर सुरक्षित हैं।</string>
+    <string name="bench_signin_success">%1$s के रूप में साइन इन किया गया।</string>
+    <string name="bench_signin_failed">अभी साइन इन करने में असमर्थ।</string>
+    <string name="share_app_text">OhmBench आज़माएं — ऑफ़लाइन रेसिस्टर और SMD डिकोडर, ओम का नियम, 555 टाइमर और PCB वर्कबेंच: %1$s</string>
+    <string name="share_app_chooser">OhmBench साझा करें</string>
+    <string name="feedback_email_subject">OhmBench फ़ीडबैक (v%1$s - %2$s)</string>
+
+    <!-- Settings & Dialogs -->
+    <string name="settings_title">सेटिंग्स और खाता</string>
+    <string name="settings_account_title">खाता और क्लाउड सिंक</string>
+    <string name="settings_foss_title" formatted="false">100% ऑफ़लाइन FOSS संस्करण</string>
+    <string name="settings_foss_desc">शून्य इंटरनेट अनुमतियां और शून्य क्लाउड सर्वर। नीचे स्थानीय JSON/CSV/PDF बैकअप उपयोग करें।</string>
+    <string name="settings_signed_out_desc">सहेजी गई गणनाओं, BOM सूचियों और प्राथमिकताओं को अपने निजी क्लाउड वॉल्ट में बैकअप करने के लिए Google या ईमेल से साइन इन करें।</string>
+    <string name="settings_btn_sign_in">साइन इन / खाता बनाएं</string>
+    <string name="settings_btn_syncing">सिंक हो रहा है...</string>
+    <string name="settings_btn_sync_now">अभी सिंक करें</string>
+    <string name="settings_btn_log_out">लॉग आउट</string>
+    <string name="settings_btn_delete_account">खाता हटाएं</string>
+    <string name="settings_sub_title">सदस्यता और प्लान</string>
+    <string name="settings_sub_desc_pro">OhmBench Pro सक्रिय — सभी ऑसिलोस्कोप सिम्युलेटर, डिवाइडर ऑप्टिमाइज़र, BOM निर्यात और AI सलाहकार अनलॉक हैं।</string>
+    <string name="settings_sub_desc_free">वर्तमान प्लान: Free Core (विज्ञापन-मुक्त)। Pro सिम्युलेटर, BOM PDF/CSV निर्यात और मूल्य देखें।</string>
+    <string name="settings_btn_manage_plan">प्लान प्रबंधित करें और तुलना करें</string>
+    <string name="settings_prefs_title">ऐप प्राथमिकताएं</string>
+    <string name="settings_prefs_theme">थीम</string>
+    <string name="settings_prefs_dynamic_title">Material You डायनामिक रंग</string>
+    <string name="settings_prefs_dynamic_desc">सोल्डर-मास्क रंगों के बजाय Android 12+ वॉलपेपर पैलेट का उपयोग करें</string>
+    <string name="settings_prefs_haptics_title">टैक्टाइल हैप्टिक फीडबैक</string>
+    <string name="settings_prefs_haptics_desc">रेसिस्टर बैंड और रंग स्वाच टैप करने पर हल्का कंपन</string>
+    <string name="settings_prefs_defaults">डिफ़ॉल्ट रेसिस्टर बैंड और E-सीरीज़</string>
+    <string name="settings_data_title">डेटा और गोपनीयता</string>
+    <string name="settings_export_json_title">स्थानीय बैकअप निर्यात करें (JSON)</string>
+    <string name="settings_export_json_desc">सभी गणनाएं और BOM भाग सहेजें या साझा करें</string>
+    <string name="settings_clear_data_title">स्थानीय गणनाएं और BOM साफ़ करें</string>
+    <string name="settings_clear_data_desc">डिवाइस से सहेजा गया इतिहास और BOM आइटम हटाएं</string>
+    <string name="settings_privacy_title">गोपनीयता नीति</string>
+    <string name="settings_privacy_desc">OhmBench आपके स्थानीय और वैकल्पिक क्लाउड डेटा की सुरक्षा कैसे करता है</string>
+    <string name="settings_terms_title">सेवा की शर्तें</string>
+    <string name="settings_terms_desc">Apache 2.0 लाइसेंस और इंजीनियरिंग अस्वीकरण</string>
+    <string name="settings_about_title">जानकारी और सहयोग</string>
+    <string name="settings_star_github">GitHub पर स्टार दें</string>
+    <string name="settings_rate_app">OhmBench को रेट करें</string>
+    <string name="settings_star_github_desc">सोर्स कोड और रिलीज़ देखें</string>
+    <string name="settings_rate_app_desc">इंडी ओपन-सोर्स टूल का समर्थन करें</string>
+    <string name="settings_share_title">OhmBench साझा करें</string>
+    <string name="settings_share_desc">सहपाठियों, लैब साथियों या मेकर्स को लिंक भेजें</string>
+    <string name="settings_feedback_title">फ़ीडबैक भेजें</string>
+    <string name="settings_feedback_desc">बग की रिपोर्ट करें या नया इलेक्ट्रॉनिक्स कैलकुलेटर सुझाएं</string>
+    <string name="settings_version_title">संस्करण %1$s (%2$s)</string>
+    <string name="settings_version_desc">ओपन-सोर्स लाइसेंस देखने के लिए टैप करें</string>
+    <string name="settings_dev_title">डेवलपर और प्रीव्यू</string>
+    <string name="settings_dev_desc">Play बिलिंग लाइव होने से पहले Free और Pro सुविधाएं जांचें</string>
+    <string name="settings_cd_collapse">संकुचित करें</string>
+    <string name="settings_cd_expand">विस्तृत करें</string>
+    <string name="settings_pro_preview_title">Pro प्रीव्यू मोड</string>
+    <string name="settings_pro_preview_desc">555 Sim, डिवाइडर, PCB, BOM और AI सलाहकार जांचने के लिए Free &lt;-&gt; Pro बदलें</string>
+    <string name="settings_channel_version_code">चैनल: %1$s • VersionCode: %2$d</string>
+    <string name="sync_status_syncing">सिंक हो रहा है...</string>
+    <string name="sync_status_paused">सिंक रुका हुआ</string>
+    <string name="sync_status_offline">केवल ऑफ़लाइन</string>
+    <string name="sync_status_synced_time">सिंक किया गया %1$s</string>
+    <string name="sync_status_synced">सिंक किया गया</string>
+    <string name="sync_status_ready">सिंक के लिए तैयार</string>
+    <string name="dialog_logout_title">क्लाउड सिंक से लॉग आउट करें?</string>
+    <string name="dialog_logout_body">आपकी सहेजी गई गणनाएं और BOM आइटम इस डिवाइस पर सुरक्षित रहेंगे। दोबारा साइन इन करने तक क्लाउड सिंक रुका रहेगा।</string>
+    <string name="dialog_logout_confirm">लॉग आउट</string>
+    <string name="dialog_clear_title">स्थानीय बेंच डेटा साफ़ करें?</string>
+    <string name="dialog_clear_body">यह इस डिवाइस पर स्थानीय रूप से सहेजी गई सभी गणनाएं और BOM भाग स्थायी रूप से हटा देता है। प्रति रखने के लिए पहले JSON बैकअप निर्यात करें।</string>
+    <string name="dialog_clear_confirm">डेटा साफ़ करें</string>
+    <string name="dialog_delete1_title">OhmBench खाता हटाएं?</string>
+    <string name="dialog_delete1_body">अपना खाता हटाने से आपके साइन-इन क्रेडेंशियल और OhmBench सर्वर से सभी सिंक किए गए क्लाउड बैकअप स्थायी रूप से हट जाते हैं।</string>
+    <string name="dialog_delete1_checkbox">इस डिवाइस पर सहेजी गई गणनाएं और BOM भी मिटाएं</string>
+    <string name="dialog_delete_final_title">स्थायी विलोपन की पुष्टि करें</string>
+    <string name="dialog_delete_final_body">यह क्रिया पूर्ववत नहीं की जा सकती। आपका क्लाउड खाता और सिंक किए गए बैकअप स्थायी रूप से मिटा दिए जाएंगे।</string>
+    <string name="dialog_delete_final_busy">हटाया जा रहा है...</string>
+    <string name="dialog_delete_final_confirm">स्थायी रूप से हटाएं</string>
+    <string name="dialog_reauth_title">हटाने के लिए साइन-इन सत्यापित करें</string>
+    <string name="dialog_reauth_prompt">सुरक्षा के लिए, हटाने से पहले अपना खाता (%1$s) सत्यापित करें।</string>
+    <string name="dialog_reauth_password_label">वर्तमान पासवर्ड</string>
+    <string name="dialog_reauth_google">Google से सत्यापित करें</string>
+    <string name="dialog_reauth_email">सत्यापित करें और हटाएं</string>
+    <string name="legal_privacy_policy">गोपनीयता नीति</string>
+    <string name="legal_terms_of_service">सेवा की शर्तें</string>
+    <string name="legal_open_source_licenses">ओपन-सोर्स लाइसेंस</string>
+    <string name="legal_privacy_body_foss" formatted="false">OhmBench FOSS शून्य इंटरनेट अनुमतियों, शून्य एनालिटिक्स और शून्य विज्ञापनों के साथ 100% ऑफ़लाइन काम करता है। सभी डेटा आपके डिवाइस की स्थानीय Room और DataStore फ़ाइलों में रहता है। निर्यात (JSON, CSV, PDF) केवल आपके साझा करने पर होता है।</string>
+    <string name="legal_privacy_body_play">OhmBench ऑफ़लाइन-प्रथम और विज्ञापन-मुक्त है। मुख्य कैलकुलेटर बिना खाते या इंटरनेट के काम करते हैं।\n\nवैकल्पिक क्लाउड सिंक: यदि आप Google या ईमेल से साइन इन करते हैं, तो आपकी गणनाएं, BOM और प्राथमिकताएं आपकी यूज़र ID से अलग डेटाबेस में सहेजी जाती हैं। AI सलाहकार प्रॉम्प्ट केवल विश्लेषण दबाने पर Firebase AI Logic को भेजे जाते हैं।\n\nडेटा हटाना: आप सेटिंग्स -&gt; खाता और क्लाउड सिंक से कभी भी JSON निर्यात, लॉग आउट या खाता हटा सकते हैं।</string>
+    <string name="legal_terms_body">OhmBench Apache 2.0 लाइसेंस के तहत इंजीनियरिंग संदर्भ और गणना सहायता के रूप में प्रदान किया जाता है। हार्डवेयर बनाने से पहले हमेशा महत्वपूर्ण सहनशीलता, थर्मल और IPC-2221 रेटिंग स्वयं सत्यापित करें।\n\nवैकल्पिक सदस्यताएं Google Play द्वारा प्रबंधित होती हैं।</string>
+    <string name="legal_licenses_body">OhmBench Apache License 2.0 के अंतर्गत ओपन-सोर्स सॉफ़्टवेयर है।\n\n• Jetpack Compose, Material 3, Room, DataStore &amp; Glance (Apache 2.0)\n• Kotlin &amp; Kotlinx Serialization / Coroutines (Apache 2.0)\n• Space Grotesk, IBM Plex Sans &amp; IBM Plex Mono फ़ॉन्ट (SIL Open Font License 1.1)</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">OhmBench प्लान</string>
+    <string name="sub_status_pro">OhmBench Pro सक्रिय</string>
+    <string name="sub_status_free">OhmBench निःशुल्क</string>
+    <string name="sub_status_pro_desc">सभी Pro कैलकुलेटर, 555/बोडे ऑसिलोस्कोप सिम्युलेटर, BOM CSV/PDF निर्यात और AI सलाहकार अनलॉक हैं।</string>
+    <string name="sub_status_free_desc">रेसिस्टर, SMD/EIA-96, ओम का नियम, LED और पिनआउट टूल बिना विज्ञापन हमेशा मुफ़्त हैं। सटीक सिम्युलेटर और BOM निर्यात के लिए अपग्रेड करें।</string>
+    <string name="sub_compare_title">निःशुल्क बनाम OhmBench Pro</string>
+    <string name="sub_compare_free_header">निःशुल्क कोर (हमेशा विज्ञापन-मुक्त)</string>
+    <string name="sub_compare_pro_header">OHMBENCH PRO</string>
+    <string name="sub_free_f1">4, 5 और 6-बैंड एक्सियल रेसिस्टर डिकोडर + रिवर्स खोज</string>
+    <string name="sub_free_f2">SMD 3/4-अंक, R-नोटेशन और 96-प्रविष्टि EIA-96 डिकोडर</string>
+    <string name="sub_free_f3">ओम का नियम, सीरीज़/पैरेलल R-C और LED रेसिस्टर सॉल्वर</string>
+    <string name="sub_free_f4">ऑफ़लाइन पिनआउट संदर्भ कार्ड (555, LM317, MOSFET, ESP32)</string>
+    <string name="sub_pro_f1">वोल्टेज डिवाइडर E12/E24/E96 इष्टतम रेसिस्टर जोड़ी खोजक</string>
+    <string name="sub_pro_f2">555 टाइमर एस्टेबल/मोनोस्टेबल और RC/RL/LC बोडे ऑसिलोस्कोप</string>
+    <string name="sub_pro_f3">IPC-2221 PCB ट्रेस चौड़ाई, वाया और बैटरी रनटाइम अनुमानक</string>
+    <string name="sub_pro_f4">CSV और प्रिंट करने योग्य स्कीमैटिक PDF निर्यात के साथ BOM नोटबुक</string>
+    <string name="sub_pro_f5">AI सर्किट सलाहकार (Play में Gemini / FOSS में ह्यूरिस्टिक)</string>
+    <string name="sub_choose_plan">अपना प्लान चुनें</string>
+    <string name="sub_plan_monthly_title">मासिक लैब</string>
+    <string name="sub_plan_monthly_price">$2.99 / माह</string>
+    <string name="sub_plan_monthly_sub">लचीली मासिक सदस्यता</string>
+    <string name="sub_plan_yearly_title">वार्षिक वर्कबेंच</string>
+    <string name="sub_plan_yearly_price">$19.99 / वर्ष</string>
+    <string name="sub_plan_yearly_sub">वार्षिक बिलिंग पर पूर्ण Pro सूट</string>
+    <string name="sub_plan_yearly_badge" formatted="false">44% बचत</string>
+    <string name="sub_plan_lifetime_title">आजीवन लाइसेंस</string>
+    <string name="sub_plan_lifetime_price">$39.99 एक बार</string>
+    <string name="sub_plan_lifetime_sub">स्थायी अनलॉक, कोई आवर्ती शुल्क नहीं</string>
+    <string name="sub_plan_lifetime_badge">सर्वोत्तम मूल्य</string>
+    <string name="sub_btn_unlocked">OhmBench Pro अनलॉक</string>
+    <string name="sub_btn_continue_with">%1$s के साथ जारी रखें</string>
+    <string name="sub_btn_restore">खरीदारी पुनर्स्थापित करें</string>
+    <string name="sub_btn_manage_play">Play में प्रबंधित करें</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_cloud">बेंच क्लाउड सिंक</string>
+    <string name="auth_title_offline">ऑफ़लाइन गोपनीयता</string>
+    <string name="auth_btn_continue_offline">ऑफ़लाइन जारी रखें (खाते की आवश्यकता नहीं)</string>
+    <string name="auth_btn_return_workbench">वर्कबेंच पर लौटें</string>
+    <string name="auth_hero_title_cloud">अपनी गणनाएं और BOM सिंक करें</string>
+    <string name="auth_hero_title_offline" formatted="false">100% ऑफ़लाइन FOSS वर्कबेंच</string>
+    <string name="auth_hero_desc_cloud">वैकल्पिक अलग क्लाउड बैकअप आपकी सहेजी गई गणनाओं, BOM भागों और प्राथमिकताओं को Android डिवाइसों में सिंक रखता है। सभी मुख्य कैलकुलेटर ऑफ़लाइन काम करते हैं।</string>
+    <string name="auth_hero_desc_offline">यह ओपन-सोर्स बिल्ड बिना नेटवर्क अनुमतियों और बिना क्लाउड खातों के काम करता है। आपकी गणनाएं और BOM सूचियां डिवाइस पर निजी रहती हैं।</string>
+    <string name="auth_btn_create_cloud">क्लाउड खाता बनाएं</string>
+    <string name="auth_btn_sign_in_email">ईमेल से साइन इन करें</string>
+    <string name="auth_btn_google">Google के साथ जारी रखें</string>
+    <string name="auth_divider_or_email">या ईमेल उपयोग करें</string>
+    <string name="auth_label_name">प्रदर्शित नाम (वैकल्पिक)</string>
+    <string name="auth_label_email">ईमेल पता</string>
+    <string name="auth_label_password_create">पासवर्ड (6+ अक्षर)</string>
+    <string name="auth_label_password">पासवर्ड</string>
+    <string name="auth_cd_hide_password">पासवर्ड छिपाएं</string>
+    <string name="auth_cd_show_password">पासवर्ड दिखाएं</string>
+    <string name="auth_btn_forgot_password">पासवर्ड भूल गए?</string>
+    <string name="auth_tab_sign_in">साइन इन</string>
+    <string name="auth_tab_create_account">खाता बनाएं</string>
+    <string name="auth_preview_env_note">प्रीव्यू वातावरण: सिंक, लॉगआउट और खाता प्रवाह जांचने के लिए स्थानीय सत्र में साइन इन होता है।</string>
+    <string name="auth_foss_card_title">शून्य क्लाउड और शून्य ट्रैकर</string>
+    <string name="auth_foss_card_desc">OhmBench FOSS सभी क्लाउड SDK और इंटरनेट अनुमतियां हटाता है। फ़ाइलें स्थानांतरित करने के लिए बेंच और सेटिंग्स में स्थानीय JSON बैकअप, BOM CSV या PDF निर्यात का उपयोग करें।</string>
+    <string name="auth_reset_title">पासवर्ड रीसेट करें</string>
+    <string name="auth_reset_desc">पासवर्ड रीसेट लिंक प्राप्त करने के लिए अपने खाते का ईमेल पता दर्ज करें।</string>
+    <string name="auth_reset_send">रीसेट लिंक भेजें</string>
+</resources>

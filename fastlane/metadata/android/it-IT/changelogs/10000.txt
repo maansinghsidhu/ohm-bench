@@ -1,0 +1,7 @@
+Versione iniziale v1.0.0 di OhmBench:
+- Decoder codici colore resistori & SMD
+- Calcolatori legge di Ohm, partitore & LED
+- Timer 555 avanzato & larghezza tracce PCB
+- Gestore BOM & archivio calcoli salvati
+- Widget Glance & riquadro Impostazioni Rapide
+- 100% offline e senza pubblicità

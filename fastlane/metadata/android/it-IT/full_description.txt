@@ -1,0 +1,25 @@
+OhmBench (`io.appfactory.ohmbench`) è il tuo banco di lavoro elettronico offline, progettato per ingegneri elettronici, maker, hobbisti e studenti. Che tu stia facendo debug su un PCB in laboratorio, progettando un circuito analogico o calcolando valori precisi in mobilità, OhmBench offre calcoli istantanei e accurati senza internet e senza pubblicità.
+
+### 🛠️ Funzioni Base Gratuite
+- **Decoder Codici Colore Resistori**: Decodifica subito resistori a 4, 5 e 6 bande con valore, tolleranza e coefficiente di temperatura.
+- **Decoder Resistori SMD**: Decodifica facilmente codici SMD EIA-24, EIA-96 e a 3 o 4 cifre.
+- **Calcolatore Legge di Ohm**: Calcola Tensione ($V$), Corrente ($I$), Resistenza ($R$) e Potenza ($P$) inserendo due grandezze note.
+- **Calcolatore Partitore di Tensione**: Determina rapidamente tensione d'uscita e rapporti di partizione.
+- **Calcolatore Resistenza LED**: Proteggi i LED calcolando il resistore limitatore di corrente esatto.
+
+### ⚡ Strumenti Avanzati Pro
+- **Calcolatore Timer 555**: Progetta circuiti astabili e monostabili con frequenza, periodo e duty cycle in tempo reale.
+- **Larghezza Tracce PCB**: Stima la larghezza delle piste per un aumento termico sicuro secondo gli standard IPC-2221.
+- **Gestore BOM ed Export CSV/PDF**: Crea, organizza ed esporta distinte base con designatori e package.
+- **Archivio Calcoli Salvati**: Salva e consulta in qualsiasi momento i calcoli più frequenti.
+
+### 🚀 Funzionalità Native Android
+- **Widget Glance**: Posiziona un decoder rapido o il calcolatore della legge di Ohm sulla schermata Home.
+- **Riquadro Impostazioni Rapide**: Accedi subito agli strumenti dall'area delle notifiche.
+- **Scorciatoie App**: Tieni premuta l'icona dell'app per aprire subito i tuoi calcolatori preferiti.
+
+### 🔒 Privacy e Garanzia Open Source
+- **100% Offline-First**: Funziona completamente offline senza permessi di rete nella variante FOSS.
+- **Backup Cloud Opzionale**: Accesso opzionale con Google o Email e sincronizzazione cloud nella variante Play.
+- **Zero Pubblicità e Tracker**: Interfaccia Material 3 pulita senza pubblicità invasive né telemetria.
+- **Open Source**: Sviluppata in trasparenza sotto licenza Apache 2.0.

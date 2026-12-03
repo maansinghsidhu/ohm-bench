@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OhmBench</string>
+    <string name="qs_tile_resistor">Dekoder Resistor</string>
+    <string name="widget_description">Referensi Cepat Resistor &amp; Hukum Ohm</string>
+    <string name="shortcut_resistor_short">Pita R</string>
+    <string name="shortcut_resistor_long">Dekode Resistor 4/5/6-Pita</string>
+    <string name="shortcut_smd_short">Dekoder SMD</string>
+    <string name="shortcut_smd_long">Dekode Resistor SMD &amp; EIA-96</string>
+    <string name="shortcut_led_short">Resistor LED</string>
+    <string name="shortcut_led_long">Kalkulator Pembatas Arus LED</string>
+
+    <!-- Widget -->
+    <string name="widget_header">LAB OHMBENCH</string>
+    <string name="widget_ohms_law">Hukum Ohm: V = I·R  |  P = V·I = I²R</string>
+    <string name="widget_btn_bands">[Pita]</string>
+    <string name="widget_btn_smd">[SMD]</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_resistor">Resistor</string>
+    <string name="nav_smd">SMD</string>
+    <string name="nav_calc">Hitung</string>
+    <string name="nav_lab">Lab</string>
+    <string name="nav_bench">Meja</string>
+    <string name="cd_settings_and_account">Pengaturan dan Akun</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="action_back">Kembali</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_continue">Lanjutkan</string>
+    <string name="action_save_to_bench">Simpan ke Meja</string>
+    <string name="pro_badge_unlocked">PRO</string>
+    <string name="pro_badge_locked">PRO TERKUNCI</string>
+    <string name="pro_gate_try_pro">Coba OhmBench Pro</string>
+    <string name="pro_gate_compare_plans">Bandingkan Paket</string>
+    <string name="calc_tool_pro_suffix">%1$s • PRO</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_system">Sistem</string>
+    <string name="theme_dark">Solder-Mask Gelap</string>
+    <string name="theme_light">Vellum Terang</string>
+    <string name="language_system_default">Default Sistem</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_change">Ubah</string>
+    <string name="settings_language_dialog_title">Pilih Bahasa</string>
+
+    <!-- Domain Models & Engines -->
+    <string name="band_count_4">4-Pita</string>
+    <string name="band_count_5">5-Pita</string>
+    <string name="band_count_6">6-Pita</string>
+    <string name="eseries_e12" formatted="false">E12 (±10%)</string>
+    <string name="eseries_e24" formatted="false">E24 (±5%)</string>
+    <string name="eseries_e96" formatted="false">E96 (±1%)</string>
+    <string name="color_black">Hitam</string>
+    <string name="color_brown">Cokelat</string>
+    <string name="color_red">Merah</string>
+    <string name="color_orange">Oranye</string>
+    <string name="color_yellow">Kuning</string>
+    <string name="color_green">Hijau</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_violet">Ungu</string>
+    <string name="color_grey">Abu-abu</string>
+    <string name="color_white">Putih</string>
+    <string name="color_gold">Emas</string>
+    <string name="color_silver">Perak</string>
+    <string name="band_role_first_digit">Digit ke-1</string>
+    <string name="band_role_second_digit">Digit ke-2</string>
+    <string name="band_role_third_digit">Digit ke-3</string>
+    <string name="band_role_multiplier">Pengali</string>
+    <string name="band_role_tolerance">Toleransi</string>
+    <string name="band_role_temp_co">Koef. Suhu</string>
+    <string name="smd_format_three_digit">3-Digit</string>
+    <string name="smd_format_four_digit">4-Digit</string>
+    <string name="smd_format_r_notation">Notasi R</string>
+    <string name="smd_format_eia_96" formatted="false">EIA-96 (1%)</string>
+    <string name="smd_format_zero_ohm">Jumper 0 Ω</string>
+    <string name="smd_tol_zero_ohm">Jumper (&lt; 50 mΩ)</string>
+    <string name="smd_tol_eia96" formatted="false">±1% (Presisi E96)</string>
+    <string name="smd_tol_r_notation" formatted="false">±1% hingga ±5%</string>
+    <string name="smd_tol_three_digit" formatted="false">±5% (Standar)</string>
+    <string name="smd_tol_four_digit" formatted="false">±1% (Presisi)</string>
+    <string name="smd_exp_zero_ohm">Link jumper SMD nol ohm untuk jembatan jalur PCB.</string>
+    <string name="smd_exp_eia96">Kode EIA-96 %1$s = %2$d × %3$s</string>
+    <string name="smd_exp_r_notation">Penanda desimal \'%1$s\' menunjukkan %2$s.</string>
+    <string name="smd_exp_digit">%1$d × 10^%2$d = %3$s</string>
+    <string name="filter_rc_low_pass">RC Low-Pass</string>
+    <string name="filter_rc_high_pass">RC High-Pass</string>
+    <string name="filter_rl_low_pass">RL Low-Pass</string>
+    <string name="filter_lc_resonant">LC Resonansi</string>
+    <string name="timer_astable">Astabil (Osilator)</string>
+    <string name="timer_monostable">Monostabil (One-Shot)</string>
+    <string name="advisor_topic_resistor">Substitusi Seri-E</string>
+    <string name="advisor_topic_thermal">Derating Termal &amp; Daya</string>
+    <string name="advisor_topic_timer_filter">Penyetelan 555 &amp; Filter RC</string>
+    <string name="advisor_topic_pcb_power">Jalur PCB &amp; Baterai</string>
+    <string name="advisor_source_gemini">Logika Gemini AI</string>
+    <string name="advisor_source_offline">Heuristik Lab Offline</string>
+    <string name="advisor_source_local_preview">Heuristik Pratinjau Lokal</string>
+    <string name="auth_provider_none">Offline</string>
+    <string name="auth_provider_local_preview">Sesi Pratinjau</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">Email</string>
+    <string name="wattage_1_16">1/16 W (0402 SMD)</string>
+    <string name="wattage_1_10">1/10 W (0603 SMD)</string>
+    <string name="wattage_1_8">1/8 W (0805 SMD)</string>
+    <string name="wattage_1_4">1/4 W (Aksial / 1206)</string>
+    <string name="wattage_1_2">1/2 W (Aksial)</string>
+    <string name="wattage_1">1 W (Film Daya)</string>
+    <string name="wattage_2">2 W (Oksida Logam)</string>
+    <string name="wattage_5">5 W (Lilitan Kawat)</string>
+    <string name="wattage_10_plus">10 W+ (Heatsink)</string>
+    <string name="wattage_na">T/A</string>
+
+    <!-- Resistor Screen -->
+    <string name="resistor_onboarding_tip" formatted="false">Ketuk pita pada badan resistor atau chip di bawah untuk dekode instan. 100% offline, tanpa iklan.</string>
+    <string name="resistor_cd_dismiss_tip">Tutup tips</string>
+    <string name="resistor_cd_save">Simpan hitungan ke meja</string>
+    <string name="resistor_ppm_suffix"> • %1$d ppm/°C</string>
+    <string name="resistor_band_chip_label">P%1$d: %2$s</string>
+    <string name="resistor_band_palette_title">Pita %1$d — %2$s</string>
+    <string name="resistor_reverse_title">Pencarian Balik Nilai ke Warna</string>
+    <string name="resistor_reverse_label">Ohm (mis. 4.7k, 220, 1M)</string>
+    <string name="resistor_reverse_find">Cari</string>
+    <string name="resistor_standard_series_title">Nilai Standar Seri-E Terdekat</string>
+    <string name="resistor_series_pill_label">%1$s (%2$s)</string>
+    <string name="resistor_error_invalid">Masukkan resistansi yang valid (mis. 4.7k, 220, 1M)</string>
+    <string name="resistor_error_range">Nilai di luar rentang pita warna standar (0.1 Ω – 999 GΩ)</string>
+    <string name="resistor_saved_banner">%1$s disimpan ke Meja</string>
+    <string name="resistor_canvas_cd">Resistor aksial %1$s interaktif dengan pita %2$s</string>
+
+    <!-- SMD Screen -->
+    <string name="smd_presets_title">Preset SMD Cepat (3-Digit, 4-Digit, Notasi R, EIA-96)</string>
+    <string name="smd_input_label">Kode SMD (mis. 472, 4R7, 01C, 1002)</string>
+    <string name="smd_invalid_hint">Masukkan kode 3-digit (472), 4-digit (1002), notasi R (4R7), atau EIA-96 (01C) yang valid.</string>
+    <string name="smd_cd_save">Simpan pembacaan SMD ke meja</string>
+    <string name="smd_metric_format">Format</string>
+    <string name="smd_metric_tolerance">Toleransi</string>
+    <string name="smd_eia96_ref_title" formatted="false">Pengali Huruf EIA-96 1% (Tabel 96-Entri)</string>
+    <string name="smd_saved_banner">SMD %1$s disimpan ke Meja</string>
+    <string name="smd_canvas_cd">Chip resistor SMD bertanda %1$s</string>
+
+    <!-- Calc Screen -->
+    <string name="calc_tool_ohms_law">Hukum Ohm</string>
+    <string name="calc_tool_series_parallel">Seri/Paralel</string>
+    <string name="calc_tool_led">LED</string>
+    <string name="calc_tool_divider">Pembagi</string>
+    <string name="calc_tool_pcb_battery">PCB &amp; Baterai</string>
+    <string name="calc_gate_divider_title">Pengoptimal Pembagi Tegangan Seri-E</string>
+    <string name="calc_gate_divider_desc" formatted="false">Menemukan pasangan 2-resistor E12/E24/E96 tepat yang diurutkan menurut % galat terendah dan arus diam.</string>
+    <string name="calc_gate_pcb_title">Lebar Jalur PCB IPC-2221 &amp; Daya Tahan Baterai</string>
+    <string name="calc_gate_pcb_desc">Menghitung lebar jalur tembaga eksternal/internal PCB, kapasitas arus via, dan waktu operasi baterai.</string>
+    <string name="ohms_title">Pemecah Hukum Ohm &amp; Daya (Masukkan 2)</string>
+    <string name="ohms_label_voltage">Tegangan (V)</string>
+    <string name="ohms_label_current">Arus (mA)</string>
+    <string name="ohms_label_resistance">Resistansi (Ω/k)</string>
+    <string name="ohms_label_power">Daya (W)</string>
+    <string name="ohms_hint_enter_two">Masukkan dua nilai positif untuk menghitung V, I, R, dan P.</string>
+    <string name="ohms_metric_voltage">Tegangan</string>
+    <string name="ohms_metric_current">Arus</string>
+    <string name="ohms_metric_resistance">Resistansi</string>
+    <string name="ohms_metric_power">Daya</string>
+    <string name="ohms_metric_recommended_rating">Rating Disarankan (Margin 2×)</string>
+    <string name="sp_title_capacitors">Kapasitor (µF)</string>
+    <string name="sp_title_resistors">Resistor (Ω)</string>
+    <string name="sp_cap_mode">Mode Kap.</string>
+    <string name="sp_values_label">Nilai (mis. 1000, 2200, 4700)</string>
+    <string name="sp_metric_series">Ekuivalen Seri</string>
+    <string name="sp_metric_parallel">Ekuivalen Paralel</string>
+    <string name="led_title">Resistor Pembatas Arus LED</string>
+    <string name="led_label_vs">Vs (V)</string>
+    <string name="led_label_vf">Vf (V)</string>
+    <string name="led_label_if">If (mA)</string>
+    <string name="led_label_count">LED Seri</string>
+    <string name="led_preset_red">Merah 2.0V</string>
+    <string name="led_preset_green">Hijau 2.2V</string>
+    <string name="led_preset_white">Putih 3.2V</string>
+    <string name="led_metric_nearest_e24">E24 Terdekat</string>
+    <string name="led_metric_exact_r">R Eksak</string>
+    <string name="led_metric_actual_i">I Aktual</string>
+    <string name="led_metric_wattage">Daya</string>
+    <string name="led_save_button">Simpan Spek LED</string>
+    <string name="led_warning_under_voltage">Tegangan suplai (%1$s) harus melebihi total jatuh tegangan maju LED (%2$s).</string>
+    <string name="led_warning_low_headroom">Headroom kecil (&lt; 0.5 V): arus LED akan sensitif terhadap perubahan suplai.</string>
+    <string name="div_label_vin">Vin (V)</string>
+    <string name="div_label_vout">Target Vout (V)</string>
+    <string name="div_empty_hint">Masukkan Vin &gt; Target Vout &gt; 0 untuk menghitung pasangan resistor standar.</string>
+    <string name="div_match_vout_format">Vout: %1$s (galat %2$s) • Iq: %3$s</string>
+    <string name="div_save_button">Simpan Pasangan Terbaik</string>
+    <string name="pcb_card_title">Jalur PCB IPC-2221 &amp; Via</string>
+    <string name="pcb_label_current">Arus (A)</string>
+    <string name="pcb_label_rise">Kenaikan (°C)</string>
+    <string name="pcb_label_copper">Cu (oz)</string>
+    <string name="pcb_metric_external">Jalur Eksternal</string>
+    <string name="pcb_metric_internal">Jalur Internal</string>
+    <string name="pcb_metric_via">Kapasitas Via Plated 0.3 mm</string>
+    <string name="pcb_save_button">Simpan Spek PCB</string>
+    <string name="batt_card_title" formatted="false">Estimator Waktu Baterai (85% Terpakai)</string>
+    <string name="batt_label_cap">Kap (mAh)</string>
+    <string name="batt_label_active">Aktif (mA)</string>
+    <string name="batt_label_sleep">Tidur (mA)</string>
+    <string name="batt_label_duty" formatted="false">Siklus (%)</string>
+    <string name="batt_metric_hours">Durasi (Jam)</string>
+    <string name="batt_metric_days">Durasi (Hari)</string>
+    <string name="batt_save_button">Simpan Spek Baterai</string>
+    <string name="calc_saved_banner">Hitungan %1$s disimpan ke Meja</string>
+    <string name="calc_saved_battery_banner">Durasi baterai disimpan ke Meja</string>
+
+    <!-- Lab Screen & Pinouts -->
+    <string name="lab_tab_pinouts">Pinout</string>
+    <string name="lab_tab_simulator">555 &amp; Filter</string>
+    <string name="lab_tab_ai_advisor">Penasihat AI</string>
+    <string name="lab_gate_sim_title">Simulator Osiloskop 555 &amp; RC/RLC</string>
+    <string name="lab_gate_sim_desc">Jejak gelombang astabil/monostabil langsung (output + kurva kapasitor) dan visualisasi plot Bode RC/RL/LC.</string>
+    <string name="lab_gate_ai_title">Penasihat Rangkaian &amp; Komponen AI</string>
+    <string name="lab_gate_ai_desc">Merekomendasikan substitusi seri-E, derating termal, dan penyetelan 555/RC (Gemini di Play, heuristik di FOSS).</string>
+    <string name="pinout_search_label">Filter pinout (555, LM317, 7805, MOSFET, ESP32)</string>
+    <string name="pinout_empty_match">Tidak ada kartu pinout untuk \"%1$s\". Coba 555, LM317, MOSFET, atau ESP32.</string>
+    <string name="timer_555_title">Osiloskop Timer 555</string>
+    <string name="timer_label_r1">R1 (Ω/k)</string>
+    <string name="timer_label_r2">R2 (Ω/k)</string>
+    <string name="timer_label_c">C (µF)</string>
+    <string name="timer_legend">Hijau: Pin 3 OUT  |  Sian: Pin 2/6 Vcap  |  Emas: 1/3 &amp; 2/3 Vcc</string>
+    <string name="timer_metric_freq">Frek.</string>
+    <string name="timer_metric_duty">Siklus</string>
+    <string name="timer_metric_thigh">T-High</string>
+    <string name="timer_metric_tlow">T-Low</string>
+    <string name="timer_save_button">Simpan Waktu 555</string>
+    <string name="timer_canvas_cd">Osiloskop gelombang kotak output 555 dan tegangan kapasitor</string>
+    <string name="filter_bode_title">Plot Bode Filter RC / RL / LC</string>
+    <string name="filter_label_r">R (Ω/k)</string>
+    <string name="filter_label_c">C (nF)</string>
+    <string name="filter_label_l">L (mH)</string>
+    <string name="filter_metric_cutoff">Cutoff / f0</string>
+    <string name="filter_metric_tau">Tau (τ)</string>
+    <string name="filter_save_button">Simpan Spek Filter</string>
+    <string name="filter_canvas_cd">Plot respons magnitudo Bode filter</string>
+    <string name="advisor_engine_cloud">Mesin: Firebase AI Logic (Gemini) dengan cadangan offline</string>
+    <string name="advisor_engine_offline" formatted="false">Mesin: Penasihat Heuristik Lab 100% Offline (tanpa cloud)</string>
+    <string name="advisor_label_target">Nilai Target (mis. 3.75k, 220, 1kHz)</string>
+    <string name="advisor_label_notes">Catatan Rangkaian (rail, kemasan, toleransi)</string>
+    <string name="advisor_btn_analyze">Analisis Rangkaian</string>
+    <string name="lab_saved_timer_banner">Hasil Timer 555 disimpan ke Meja</string>
+    <string name="lab_saved_filter_banner">Hasil Bode filter disimpan ke Meja</string>
+
+    <!-- Pinout Catalog -->
+    <string name="pinout_ne555_title">Timer NE555 / LM555</string>
+    <string name="pinout_ne555_summary">Osilator astabil presisi &amp; generator pulsa monostabil.</string>
+    <string name="pinout_ne555_p1">Referensi ground (0 V)</string>
+    <string name="pinout_ne555_p2">Input pemicu (aktif &lt; 1/3 Vcc)</string>
+    <string name="pinout_ne555_p3">Tahap output push-pull</string>
+    <string name="pinout_ne555_p4">Reset aktif-rendah (hubungkan ke Vcc jika tak dipakai)</string>
+    <string name="pinout_ne555_p5">Tegangan kontrol (decouple 10 nF ke GND)</string>
+    <string name="pinout_ne555_p6">Input ambang (reset &gt; 2/3 Vcc)</string>
+    <string name="pinout_ne555_p7">Transistor pengosongan open-collector</string>
+    <string name="pinout_ne555_p8">Rel suplai positif (+4.5 V hingga +16 V)</string>
+    <string name="pinout_lm317_title">Regulator Teratur LM317</string>
+    <string name="pinout_lm317_summary">Regulator tegangan positif linear 1.25 V hingga 37 V (Vout = 1.25 × (1 + R2/R1)).</string>
+    <string name="pinout_lm317_p1">Pin penyesuaian (1.25 V di bawah Vout)</string>
+    <string name="pinout_lm317_p2">Output teregulasi (terhubung ke tab logam)</string>
+    <string name="pinout_lm317_p3">Input DC tak teregulasi (Vin &gt;= Vout + 2.5 V)</string>
+    <string name="pinout_78xx_title">Regulator Tetap 7805 / 78xx</string>
+    <string name="pinout_78xx_summary">Regulator linear positif tetap (rel +5 V, +9 V, +12 V).</string>
+    <string name="pinout_78xx_p1">Tegangan input (kapasitor bypass 0.33 µF ke GND)</string>
+    <string name="pinout_78xx_p2">Referensi ground (terhubung ke tab logam)</string>
+    <string name="pinout_78xx_p3">Output teregulasi tetap (kapasitor 0.1 µF ke GND)</string>
+    <string name="pinout_mosfet_title">MOSFET Kanal-N (IRLZ44N / IRF540)</string>
+    <string name="pinout_mosfet_summary">Transistor sakelar sisi-rendah level-logika atau daya (G-D-S).</string>
+    <string name="pinout_mosfet_p1">Gate — input terkendali tegangan (impedansi tinggi)</string>
+    <string name="pinout_mosfet_p2">Drain — hubungkan ke sisi-rendah beban (tab)</string>
+    <string name="pinout_mosfet_p3">Source — hubungkan ke GND sistem</string>
+    <string name="pinout_esp32_title">Header Cepat ESP32 DevKitC</string>
+    <string name="pinout_esp32_summary">MCU Wi-Fi/BLE logika 3.3 V — hindari pin strapping saat boot.</string>
+    <string name="pinout_esp32_p1">Data I2C default (pull-up 4.7 kΩ ke 3.3 V)</string>
+    <string name="pinout_esp32_p2">Clock I2C default (pull-up 4.7 kΩ ke 3.3 V)</string>
+    <string name="pinout_esp32_p3">Clock VSPI</string>
+    <string name="pinout_esp32_p4">Master Out VSPI</string>
+    <string name="pinout_esp32_p5">Master In VSPI</string>
+    <string name="pinout_esp32_p6">Pin khusus input (tanpa pull-up internal)</string>
+    <string name="pinout_arduino_title">Header Arduino Uno / Nano</string>
+    <string name="pinout_arduino_summary">Header prototipe 5 V klasik untuk I2C, SPI, UART &amp; PWM.</string>
+    <string name="pinout_arduino_p1">UART perangkat keras (lepas saat flash USB)</string>
+    <string name="pinout_arduino_p2">Output PWM Timer 8-bit (~490 / 980 Hz)</string>
+    <string name="pinout_arduino_p3">SS(10), MOSI(11), MISO(12), SCK(13)</string>
+    <string name="pinout_arduino_p4">SDA (A4) dan SCL (A5)</string>
+    <string name="pinout_arduino_p5">Jack barel / input mentah ke LDO 5 V internal</string>
+
+    <!-- Bench Screen & ViewModel -->
+    <string name="bench_gate_bom_title">Buku Catatan BOM Proyek &amp; Ekspor CSV/PDF</string>
+    <string name="bench_gate_bom_desc">Catat daftar komponen proyek (RefDes, nilai, paket, jml) dan ekspor CSV atau PDF Spek Skematik cetak secara offline.</string>
+    <string name="bench_bom_title">Buku Catatan BOM Proyek</string>
+    <string name="bench_bom_label_project">Proyek</string>
+    <string name="bench_bom_label_refdes">RefDes</string>
+    <string name="bench_bom_label_value">Nilai</string>
+    <string name="bench_bom_label_pkg">Paket</string>
+    <string name="bench_bom_label_qty">Jml</string>
+    <string name="bench_bom_btn_add">Tambah</string>
+    <string name="bench_bom_btn_csv">CSV</string>
+    <string name="bench_bom_btn_pdf">PDF</string>
+    <string name="bench_bom_empty">Belum ada bagian BOM. Ketuk Tambah untuk mencatat komponen ekspor CSV/PDF.</string>
+    <string name="bench_bom_cd_delete">Hapus item BOM</string>
+    <string name="bench_saved_calcs_title">Hitungan Tersimpan (%1$d)</string>
+    <string name="bench_saved_calcs_empty">Simpan hitungan Resistor, SMD, Hukum Ohm, LED, atau 555 apa pun untuk membangun log offline Anda.</string>
+    <string name="bench_saved_calcs_cd_delete">Hapus hitungan</string>
+    <string name="bench_settings_card_title">Meja Kerja &amp; Akun</string>
+    <string name="bench_account_summary_foss" formatted="false">Penyimpanan lokal offline (100% FOSS)</string>
+    <string name="bench_account_summary_play_offline">Mode lokal offline • Sinkronisasi cloud opsional</string>
+    <string name="bench_btn_settings">Pengaturan</string>
+    <string name="bench_btn_pro_plan">Paket Pro</string>
+    <string name="bench_btn_plans">Paket</string>
+    <string name="bench_status_pro_activated_live">OhmBench Pro (%1$s) diaktifkan.</string>
+    <string name="bench_status_pro_activated_preview">Pratinjau OhmBench Pro (%1$s) dibuka. Penagihan Play Store segera hadir.</string>
+    <string name="bench_status_restore_success">Hak OhmBench Pro dipulihkan.</string>
+    <string name="bench_status_restore_none">Tidak ada pembelian Play Store aktif di perangkat ini.</string>
+    <string name="bench_export_bom_added">Menambahkan %1$s (%2$s) ke BOM</string>
+    <string name="bench_status_cleared">Hitungan tersimpan dan item BOM di perangkat ini dihapus.</string>
+    <string name="bench_export_csv_done">CSV diekspor (%1$d baris): %2$s</string>
+    <string name="bench_export_csv_chooser">Ekspor BOM CSV</string>
+    <string name="bench_export_pdf_done">PDF Skematik dibuat: %1$s</string>
+    <string name="bench_export_pdf_chooser">Ekspor PDF Spek Skematik</string>
+    <string name="bench_export_json_done">Cadangan lokal diekspor: %1$s</string>
+    <string name="bench_export_json_chooser">Ekspor Cadangan OhmBench</string>
+    <string name="bench_auth_reset_sent">Tautan reset kata sandi dikirim ke %1$s. Periksa kotak masuk Anda.</string>
+    <string name="bench_auth_reset_failed">Tidak dapat mengirim email reset.</string>
+    <string name="bench_sync_up_to_date">Cadangan cloud sudah terbaru.</string>
+    <string name="bench_sync_failed">Tidak dapat menyinkronkan saat ini.</string>
+    <string name="bench_signout_done">Keluar. Data meja lokal Anda tetap aman di perangkat ini.</string>
+    <string name="bench_reauth_google_failed">Verifikasi Google gagal.</string>
+    <string name="bench_reauth_password_failed">Verifikasi kata sandi gagal.</string>
+    <string name="bench_delete_done_all">Akun, cadangan cloud, dan data lokal dihapus permanen.</string>
+    <string name="bench_delete_done_cloud">Akun cloud dihapus. Item meja lokal tetap aman di perangkat ini.</string>
+    <string name="bench_signin_success">Masuk sebagai %1$s.</string>
+    <string name="bench_signin_failed">Tidak dapat masuk saat ini.</string>
+    <string name="share_app_text">Coba OhmBench — dekoder resistor &amp; SMD offline, hukum Ohm, timer 555 &amp; meja kerja PCB: %1$s</string>
+    <string name="share_app_chooser">Bagikan OhmBench</string>
+    <string name="feedback_email_subject">Umpan Balik OhmBench (v%1$s - %2$s)</string>
+
+    <!-- Settings & Dialogs -->
+    <string name="settings_title">Pengaturan &amp; Akun</string>
+    <string name="settings_account_title">Akun &amp; Sinkronisasi Cloud</string>
+    <string name="settings_foss_title" formatted="false">Edisi FOSS 100% Offline</string>
+    <string name="settings_foss_desc">Tanpa izin internet atau server cloud. Gunakan cadangan lokal JSON/CSV/PDF di bawah.</string>
+    <string name="settings_signed_out_desc">Masuk secara opsional dengan Google atau Email untuk mencadangkan hitungan, daftar BOM, dan preferensi ke brankas cloud pribadi Anda.</string>
+    <string name="settings_btn_sign_in">Masuk / Buat Akun</string>
+    <string name="settings_btn_syncing">Menyinkronkan...</string>
+    <string name="settings_btn_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_btn_log_out">Keluar</string>
+    <string name="settings_btn_delete_account">Hapus Akun</string>
+    <string name="settings_sub_title">Langganan &amp; Paket</string>
+    <string name="settings_sub_desc_pro">OhmBench Pro aktif — semua simulator osiloskop, pengoptimal pembagi, ekspor BOM &amp; Penasihat AI.</string>
+    <string name="settings_sub_desc_free">Paket saat ini: Free Core (bebas iklan). Jelajahi simulator Pro, ekspor BOM PDF/CSV &amp; harga.</string>
+    <string name="settings_btn_manage_plan">Kelola Paket &amp; Bandingkan Fitur</string>
+    <string name="settings_prefs_title">Preferensi Aplikasi</string>
+    <string name="settings_prefs_theme">Tema</string>
+    <string name="settings_prefs_dynamic_title">Warna Dinamis Material You</string>
+    <string name="settings_prefs_dynamic_desc">Gunakan palet wallpaper Android 12+ alih-alih warna Solder-Mask khas</string>
+    <string name="settings_prefs_haptics_title">Getaran Haptik Sentuh</string>
+    <string name="settings_prefs_haptics_desc">Getaran halus saat mengetuk pita resistor dan sampel warna</string>
+    <string name="settings_prefs_defaults">Pita Resistor &amp; Seri-E Default</string>
+    <string name="settings_data_title">Data &amp; Privasi</string>
+    <string name="settings_export_json_title">Ekspor Cadangan Lokal (JSON)</string>
+    <string name="settings_export_json_desc">Simpan atau bagikan semua hitungan dan komponen BOM</string>
+    <string name="settings_clear_data_title">Hapus Hitungan &amp; BOM Lokal</string>
+    <string name="settings_clear_data_desc">Hapus riwayat tersimpan dan item BOM di perangkat</string>
+    <string name="settings_privacy_title">Kebijakan Privasi</string>
+    <string name="settings_privacy_desc">Cara OhmBench melindungi data lokal &amp; cloud opsional Anda</string>
+    <string name="settings_terms_title">Ketentuan Layanan</string>
+    <string name="settings_terms_desc">Lisensi Apache 2.0 dan sanggahan teknik</string>
+    <string name="settings_about_title">Tentang &amp; Dukungan</string>
+    <string name="settings_star_github">Bintangi di GitHub</string>
+    <string name="settings_rate_app">Nilai OhmBench</string>
+    <string name="settings_star_github_desc">Lihat kode sumber &amp; rilis</string>
+    <string name="settings_rate_app_desc">Dukung alat open-source independen</string>
+    <string name="settings_share_title">Bagikan OhmBench</string>
+    <string name="settings_share_desc">Kirim tautan ke teman kuliah, lab, atau sesama maker</string>
+    <string name="settings_feedback_title">Kirim Masukan</string>
+    <string name="settings_feedback_desc">Laporkan bug atau sarankan kalkulator elektronika baru</string>
+    <string name="settings_version_title">Versi %1$s (%2$s)</string>
+    <string name="settings_version_desc">Ketuk untuk melihat lisensi open-source</string>
+    <string name="settings_dev_title">Pengembang &amp; Pratinjau</string>
+    <string name="settings_dev_desc">Uji fitur Free &amp; Pro sebelum Play Billing aktif</string>
+    <string name="settings_cd_collapse">Ciutkan</string>
+    <string name="settings_cd_expand">Luaskan</string>
+    <string name="settings_pro_preview_title">Mode Pratinjau Pro</string>
+    <string name="settings_pro_preview_desc">Alihkan Free &lt;-&gt; Pro Preview untuk menguji 555 Sim, Pembagi, PCB, BOM &amp; AI</string>
+    <string name="settings_channel_version_code">Saluran: %1$s • VersionCode: %2$d</string>
+    <string name="sync_status_syncing">Menyinkronkan...</string>
+    <string name="sync_status_paused">Sinkronisasi dijeda</string>
+    <string name="sync_status_offline">Hanya offline</string>
+    <string name="sync_status_synced_time">Disinkronkan %1$s</string>
+    <string name="sync_status_synced">Disinkronkan</string>
+    <string name="sync_status_ready">Siap disinkronkan</string>
+    <string name="dialog_logout_title">Keluar dari Sinkronisasi Cloud?</string>
+    <string name="dialog_logout_body">Hitungan dan item BOM tersimpan tetap aman di perangkat ini. Sinkronisasi cloud dijeda hingga Anda masuk lagi.</string>
+    <string name="dialog_logout_confirm">Keluar</string>
+    <string name="dialog_clear_title">Hapus Data Meja Lokal?</string>
+    <string name="dialog_clear_body">Ini menghapus permanen semua hitungan tersimpan dan bagian BOM di perangkat ini. Ekspor cadangan JSON terlebih dahulu jika ingin menyimpannya.</string>
+    <string name="dialog_clear_confirm">Hapus Data</string>
+    <string name="dialog_delete1_title">Hapus Akun OhmBench?</string>
+    <string name="dialog_delete1_body">Menghapus akun akan menghapus kredensial masuk serta semua cadangan dan preferensi tersinkron dari server OhmBench secara permanen.</string>
+    <string name="dialog_delete1_checkbox">Hapus juga hitungan &amp; BOM tersimpan di perangkat ini</string>
+    <string name="dialog_delete_final_title">Konfirmasi Penghapusan Permanen</string>
+    <string name="dialog_delete_final_body">Tindakan ini tidak dapat dibatalkan. Akun cloud dan cadangan Anda akan dihapus permanen dan Anda kembali ke mode offline.</string>
+    <string name="dialog_delete_final_busy">Menghapus...</string>
+    <string name="dialog_delete_final_confirm">Hapus Permanen</string>
+    <string name="dialog_reauth_title">Verifikasi Masuk untuk Menghapus</string>
+    <string name="dialog_reauth_prompt">Demi keamanan, verifikasi akun Anda (%1$s) sebelum menghapus.</string>
+    <string name="dialog_reauth_password_label">Kata Sandi Saat Ini</string>
+    <string name="dialog_reauth_google">Verifikasi dengan Google</string>
+    <string name="dialog_reauth_email">Verifikasi &amp; Hapus</string>
+    <string name="legal_privacy_policy">Kebijakan Privasi</string>
+    <string name="legal_terms_of_service">Ketentuan Layanan</string>
+    <string name="legal_open_source_licenses">Lisensi Open-Source</string>
+    <string name="legal_privacy_body_foss" formatted="false">OhmBench FOSS berjalan 100% offline tanpa izin internet, tanpa analitik, dan tanpa iklan. Semua data disimpan secara ketat di file Room &amp; DataStore lokal di perangkat Anda. Ekspor (JSON, CSV, PDF) hanya terjadi saat Anda memulai berbagi.</string>
+    <string name="legal_privacy_body_play">OhmBench mengutamakan offline dan bebas iklan. Kalkulator inti bekerja tanpa akun atau internet.\n\nSinkronisasi Cloud Opsional: Jika Anda masuk dengan Google atau Email, hitungan, BOM, dan preferensi disimpan di database terisolasi khusus ID pengguna Anda. Prompt Penasihat AI hanya dikirim ke Firebase AI Logic saat Anda mengetuk Analisis.\n\nPenghapusan Data: Anda dapat mengekspor JSON, keluar, atau menghapus akun kapan saja di Pengaturan -&gt; Akun &amp; Sinkronisasi Cloud.</string>
+    <string name="legal_terms_body">OhmBench disediakan sebagai alat bantu referensi dan perhitungan teknik di bawah Lisensi Apache 2.0. Selalu verifikasi toleransi kritis, disipasi panas, dan rating jalur IPC-2221 sebelum memproduksi perangkat keras.\n\nLangganan opsional dikelola melalui Google Play.</string>
+    <string name="legal_licenses_body">OhmBench adalah perangkat lunak open-source di bawah Lisensi Apache 2.0.\n\n• Jetpack Compose, Material 3, Room, DataStore &amp; Glance (Apache 2.0)\n• Kotlin &amp; Kotlinx Serialization / Coroutines (Apache 2.0)\n• Font Space Grotesk, IBM Plex Sans &amp; IBM Plex Mono (SIL Open Font License 1.1)</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">Paket OhmBench</string>
+    <string name="sub_status_pro">OhmBench Pro Aktif</string>
+    <string name="sub_status_free">OhmBench Gratis</string>
+    <string name="sub_status_pro_desc">Semua kalkulator Pro, simulator osiloskop 555/Bode, ekspor BOM CSV/PDF, dan Penasihat AI telah dibuka.</string>
+    <string name="sub_status_free_desc">Alat inti resistor, SMD/EIA-96, hukum Ohm, LED, dan pinout gratis selamanya tanpa iklan. Tingkatkan untuk simulator presisi &amp; ekspor BOM.</string>
+    <string name="sub_compare_title">Gratis vs OhmBench Pro</string>
+    <string name="sub_compare_free_header">INTI GRATIS (SELALU BEBAS IKLAN)</string>
+    <string name="sub_compare_pro_header">OHMBENCH PRO</string>
+    <string name="sub_free_f1">Dekoder resistor aksial 4, 5 &amp; 6-pita + pencarian balik</string>
+    <string name="sub_free_f2">Dekoder SMD 3/4-digit, notasi R &amp; EIA-96 96-entri</string>
+    <string name="sub_free_f3">Hukum Ohm, Seri/Paralel R-C &amp; pemecah resistor LED</string>
+    <string name="sub_free_f4">Kartu referensi pinout offline (555, LM317, MOSFET, ESP32)</string>
+    <string name="sub_pro_f1">Pencari pasangan resistor optimal E12/E24/E96 pembagi tegangan</string>
+    <string name="sub_pro_f2">Osiloskop Timer 555 astabil/monostabil &amp; Bode RC/RL/LC</string>
+    <string name="sub_pro_f3">Estimator lebar jalur PCB IPC-2221, via &amp; durasi baterai</string>
+    <string name="sub_pro_f4">Buku catatan BOM proyek dengan ekspor CSV &amp; PDF Skematik cetak</string>
+    <string name="sub_pro_f5">Penasihat Rangkaian AI (Gemini di Play / heuristik di FOSS)</string>
+    <string name="sub_choose_plan">Pilih Paket Anda</string>
+    <string name="sub_plan_monthly_title">Lab Bulanan</string>
+    <string name="sub_plan_monthly_price">$2.99 / bln</string>
+    <string name="sub_plan_monthly_sub">Akses fleksibel bulan ke bulan</string>
+    <string name="sub_plan_yearly_title">Meja Tahunan</string>
+    <string name="sub_plan_yearly_price">$19.99 / thn</string>
+    <string name="sub_plan_yearly_sub">Paket Pro lengkap ditagih tahunan</string>
+    <string name="sub_plan_yearly_badge" formatted="false">HEMAT 44%</string>
+    <string name="sub_plan_lifetime_title">Lisensi Seumur Hidup</string>
+    <string name="sub_plan_lifetime_price">$39.99 sekali</string>
+    <string name="sub_plan_lifetime_sub">Buka permanen, tanpa biaya berulang</string>
+    <string name="sub_plan_lifetime_badge">NILAI TERBAIK</string>
+    <string name="sub_btn_unlocked">OhmBench Pro Terbuka</string>
+    <string name="sub_btn_continue_with">Lanjutkan dengan %1$s</string>
+    <string name="sub_btn_restore">Pulihkan Pembelian</string>
+    <string name="sub_btn_manage_play">Kelola di Play</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_cloud">Sinkronisasi Cloud Meja</string>
+    <string name="auth_title_offline">Privasi Offline</string>
+    <string name="auth_btn_continue_offline">Lanjutkan Offline (Tanpa Akun)</string>
+    <string name="auth_btn_return_workbench">Kembali ke Meja Kerja</string>
+    <string name="auth_hero_title_cloud">Sinkronkan Hitungan &amp; BOM Anda</string>
+    <string name="auth_hero_title_offline" formatted="false">Meja Kerja FOSS 100% Offline</string>
+    <string name="auth_hero_desc_cloud">Cadangan cloud terisolasi opsional menjaga hitungan tersimpan, komponen BOM, dan preferensi lab tetap sinkron antar perangkat Android. Semua kalkulator inti bekerja offline kapan saja.</string>
+    <string name="auth_hero_desc_offline">Versi open-source ini beroperasi tanpa izin jaringan dan tanpa akun cloud. Hitungan dan daftar BOM Anda tetap pribadi di perangkat.</string>
+    <string name="auth_btn_create_cloud">Buat Akun Cloud</string>
+    <string name="auth_btn_sign_in_email">Masuk dengan Email</string>
+    <string name="auth_btn_google">Lanjutkan dengan Google</string>
+    <string name="auth_divider_or_email">ATAU GUNAKAN EMAIL</string>
+    <string name="auth_label_name">Nama Tampilan (opsional)</string>
+    <string name="auth_label_email">Alamat Email</string>
+    <string name="auth_label_password_create">Kata Sandi (6+ karakter)</string>
+    <string name="auth_label_password">Kata Sandi</string>
+    <string name="auth_cd_hide_password">Sembunyikan kata sandi</string>
+    <string name="auth_cd_show_password">Tampilkan kata sandi</string>
+    <string name="auth_btn_forgot_password">Lupa Kata Sandi?</string>
+    <string name="auth_tab_sign_in">Masuk</string>
+    <string name="auth_tab_create_account">Buat Akun</string>
+    <string name="auth_preview_env_note">Lingkungan pratinjau: masuk ke sesi lokal agar Anda dapat menguji alur sinkronisasi, keluar &amp; akun.</string>
+    <string name="auth_foss_card_title">Tanpa Cloud &amp; Tanpa Pelacak</string>
+    <string name="auth_foss_card_desc">OhmBench FOSS menghapus semua SDK cloud dan izin internet. Gunakan Cadangan JSON Lokal, BOM CSV, atau ekspor PDF Skematik di Meja &amp; Pengaturan.</string>
+    <string name="auth_reset_title">Reset Kata Sandi</string>
+    <string name="auth_reset_desc">Masukkan alamat email akun Anda untuk menerima tautan reset kata sandi.</string>
+    <string name="auth_reset_send">Kirim Tautan Reset</string>
+</resources>

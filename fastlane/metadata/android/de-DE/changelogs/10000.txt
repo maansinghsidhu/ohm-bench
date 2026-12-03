@@ -1,0 +1,7 @@
+Erste Version v1.0.0 von OhmBench:
+- Decoder für Farbcode- & SMD-Widerstände
+- Rechner für Ohmsches Gesetz, Spannungsteiler & LED
+- Erweiterter 555-Timer & PCB-Leiterbahnbreiten-Rechner
+- Stücklisten-Manager & Berechnungsarchiv
+- Glance-Widgets & Schnelleinstellungs-Kachel
+- 100 % offline & werbefrei

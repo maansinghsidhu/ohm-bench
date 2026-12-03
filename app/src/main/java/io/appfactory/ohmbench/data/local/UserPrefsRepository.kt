@@ -1,12 +1,14 @@
 package io.appfactory.ohmbench.data.local
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.domain.model.BandCount
 import io.appfactory.ohmbench.domain.model.ESeries
 import kotlinx.coroutines.flow.Flow
@@ -19,6 +21,16 @@ enum class ThemeMode(val label: String) {
     SYSTEM("System"),
     DARK("Solder-Mask Dark"),
     LIGHT("Vellum Light"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                SYSTEM -> R.string.theme_system
+                DARK -> R.string.theme_dark
+                LIGHT -> R.string.theme_light
+            }
 }
 
 data class UserPrefs(

@@ -1,0 +1,25 @@
+OhmBench (`io.appfactory.ohmbench`) adalah meja kerja elektronika offline andal yang dirancang khusus bagi insinyur elektro, maker, penghobi, dan mahasiswa. Baik saat men-debug PCB di lab, merancang rangkaian analog, maupun menghitung nilai resistor secara presisi di perjalanan, OhmBench memberi hasil instan dan akurat tanpa internet dan tanpa iklan.
+
+### 🛠️ Fitur Inti Gratis
+- **Dekoder Kode Warna Resistor**: Baca resistor 4, 5, dan 6 pita secara instan lengkap dengan nilai, toleransi, dan koefisien suhu.
+- **Dekoder Resistor SMD**: Terjemahkan kode SMD EIA-24, EIA-96, serta 3 dan 4 digit dengan mudah.
+- **Kalkulator Hukum Ohm**: Hitung Tegangan ($V$), Arus ($I$), Resistansi ($R$), dan Daya ($P$) dari dua nilai yang diketahui.
+- **Kalkulator Pembagi Tegangan**: Tentukan tegangan keluaran dan rasio pembagi resistor dengan cepat.
+- **Kalkulator Resistor LED**: Cegah LED rusak dengan menghitung resistor pembatas arus seri secara tepat.
+
+### ⚡ Alat Meja Kerja Pro
+- **Kalkulator Timer 555**: Rancang rangkaian astabil dan monostabil dengan perhitungan frekuensi, periode, dan duty cycle real-time.
+- **Kalkulator Lebar Jalur PCB**: Perkirakan lebar jalur aman untuk kenaikan suhu sesuai standar IPC-2221.
+- **Pengelola BOM & Ekspor CSV/PDF**: Susun, atur, dan ekspor daftar material komponen beserta designator referensi dan paketnya.
+- **Arsip Perhitungan Tersimpan**: Simpan dan buka kembali perhitungan yang sering dipakai kapan saja.
+
+### 🚀 Fitur Native Android
+- **Widget Glance**: Pasang dekoder resistor cepat atau kalkulator hukum Ohm langsung di layar beranda.
+- **Tile Pengaturan Cepat**: Akses alat meja kerja seketika dari panel notifikasi.
+- **Pintasan Aplikasi**: Tekan lama ikon aplikasi untuk langsung menuju kalkulator favorit Anda.
+
+### 🔒 Jaminan Privasi & Sumber Terbuka
+- **100% Offline-First**: Berjalan sepenuhnya offline tanpa izin jaringan pada varian FOSS.
+- **Cadangan & Sinkronisasi Cloud Opsional**: Dukungan masuk Google / Email dan cadangan cloud opsional pada varian Play.
+- **Nol Iklan & Nol Pelacak**: Antarmuka Material 3 bersih tanpa iklan mengganggu atau telemetri.
+- **Sumber Terbuka**: Dibangun secara transparan di bawah lisensi Apache 2.0.

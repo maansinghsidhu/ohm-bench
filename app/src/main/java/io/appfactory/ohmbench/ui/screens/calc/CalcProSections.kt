@@ -17,8 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.domain.engine.EngineeringFormat
 import io.appfactory.ohmbench.domain.model.ESeries
 import io.appfactory.ohmbench.ui.components.MetricPill
@@ -40,7 +42,7 @@ fun VoltageDividerProSection(uiState: CalcUiState, viewModel: CalcViewModel) {
             ) {
                 ProBadgeChip(isProUnlocked = true)
                 Text(
-                    text = "Voltage Divider E-Series Optimizer",
+                    text = stringResource(R.string.calc_gate_divider_title),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -50,14 +52,14 @@ fun VoltageDividerProSection(uiState: CalcUiState, viewModel: CalcViewModel) {
                 OutlinedTextField(
                     value = uiState.divVinInput,
                     onValueChange = { viewModel.updateDividerInputs(it, uiState.divVoutInput, uiState.divSeries) },
-                    label = { Text("Vin (V)", maxLines = 1) },
+                    label = { Text(stringResource(R.string.div_label_vin), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
                 OutlinedTextField(
                     value = uiState.divVoutInput,
                     onValueChange = { viewModel.updateDividerInputs(uiState.divVinInput, it, uiState.divSeries) },
-                    label = { Text("Target Vout (V)", maxLines = 1) },
+                    label = { Text(stringResource(R.string.div_label_vout), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -86,7 +88,7 @@ private fun VoltageDividerMatchesList(
 ) {
     if (matches.isEmpty()) {
         Text(
-            text = "Enter Vin > Target Vout > 0 to compute standard resistor pairs.",
+            text = stringResource(R.string.div_empty_hint),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -104,10 +106,12 @@ private fun VoltageDividerMatchesList(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text =
-                "Vout: ${EngineeringFormat.formatVoltage(match.actualVout)} " +
-                    "(err ${EngineeringFormat.formatPercent(match.errorPercent)}) • " +
-                    "Iq: ${EngineeringFormat.formatCurrent(match.quiescentCurrentA)}",
+                text = stringResource(
+                    R.string.div_match_vout_format,
+                    EngineeringFormat.formatVoltage(match.actualVout),
+                    EngineeringFormat.formatPercent(match.errorPercent),
+                    EngineeringFormat.formatCurrent(match.quiescentCurrentA),
+                ),
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -117,7 +121,7 @@ private fun VoltageDividerMatchesList(
     }
     Button(onClick = onSave) {
         Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
-        Text("Save Top Pair", modifier = Modifier.padding(start = 6.dp))
+        Text(stringResource(R.string.div_save_button), modifier = Modifier.padding(start = 6.dp))
     }
 }
 
@@ -141,7 +145,7 @@ private fun PcbTraceCard(uiState: CalcUiState, viewModel: CalcViewModel) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 ProBadgeChip(isProUnlocked = true)
-                Text("IPC-2221 PCB Trace & Via", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.pcb_card_title), style = MaterialTheme.typography.titleMedium)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
@@ -149,7 +153,7 @@ private fun PcbTraceCard(uiState: CalcUiState, viewModel: CalcViewModel) {
                     onValueChange = { cur ->
                         viewModel.updatePcbInputs(cur, uiState.pcbTempRiseInput, uiState.pcbCopperOzInput)
                     },
-                    label = { Text("Current (A)", maxLines = 1) },
+                    label = { Text(stringResource(R.string.pcb_label_current), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -158,7 +162,7 @@ private fun PcbTraceCard(uiState: CalcUiState, viewModel: CalcViewModel) {
                     onValueChange = { rise ->
                         viewModel.updatePcbInputs(uiState.pcbCurrentInput, rise, uiState.pcbCopperOzInput)
                     },
-                    label = { Text("Rise (°C)", maxLines = 1) },
+                    label = { Text(stringResource(R.string.pcb_label_rise), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -167,7 +171,7 @@ private fun PcbTraceCard(uiState: CalcUiState, viewModel: CalcViewModel) {
                     onValueChange = { oz ->
                         viewModel.updatePcbInputs(uiState.pcbCurrentInput, uiState.pcbTempRiseInput, oz)
                     },
-                    label = { Text("Cu (oz)", maxLines = 1) },
+                    label = { Text(stringResource(R.string.pcb_label_copper), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -175,26 +179,26 @@ private fun PcbTraceCard(uiState: CalcUiState, viewModel: CalcViewModel) {
             uiState.pcbResult?.let { res ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     MetricPill(
-                        "External Trace",
+                        stringResource(R.string.pcb_metric_external),
                         "${EngineeringFormat.trimNumber(res.externalWidthMil)} mil / " +
                             "${EngineeringFormat.trimNumber(res.externalWidthMm)} mm",
                         Modifier.weight(1f),
                     )
                     MetricPill(
-                        "Internal Trace",
+                        stringResource(R.string.pcb_metric_internal),
                         "${EngineeringFormat.trimNumber(res.internalWidthMil)} mil / " +
                             "${EngineeringFormat.trimNumber(res.internalWidthMm)} mm",
                         Modifier.weight(1f),
                     )
                 }
                 MetricPill(
-                    "0.3 mm Plated Via Capacity",
+                    stringResource(R.string.pcb_metric_via),
                     "${EngineeringFormat.trimNumber(res.viaCurrentCapacityA)} A",
                     Modifier.fillMaxWidth(),
                 )
                 Button(onClick = viewModel::saveActiveCalculation, modifier = Modifier.testTag("pcb_save_button")) {
                     Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
-                    Text("Save PCB Spec", modifier = Modifier.padding(start = 6.dp))
+                    Text(stringResource(R.string.pcb_save_button), modifier = Modifier.padding(start = 6.dp))
                 }
             }
         }
@@ -208,21 +212,21 @@ private fun BatteryRuntimeCard(uiState: CalcUiState, viewModel: CalcViewModel) {
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Battery Runtime Estimator (85% Usable)", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.batt_card_title), style = MaterialTheme.typography.titleMedium)
             BatteryInputsBlock(uiState = uiState, viewModel = viewModel)
             uiState.battResult?.let { res ->
                 val hours = "${EngineeringFormat.trimNumber(res.estimatedHours)} h"
                 val days = "${EngineeringFormat.trimNumber(res.estimatedDays)} d"
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricPill("Runtime (Hours)", hours, Modifier.weight(1f))
-                    MetricPill("Runtime (Days)", days, Modifier.weight(1f))
+                    MetricPill(stringResource(R.string.batt_metric_hours), hours, Modifier.weight(1f))
+                    MetricPill(stringResource(R.string.batt_metric_days), days, Modifier.weight(1f))
                 }
                 Button(
                     onClick = viewModel::saveBatteryRuntimeToBench,
                     modifier = Modifier.testTag("battery_save_button"),
                 ) {
                     Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
-                    Text("Save Battery Spec", modifier = Modifier.padding(start = 6.dp))
+                    Text(stringResource(R.string.batt_save_button), modifier = Modifier.padding(start = 6.dp))
                 }
             }
         }
@@ -242,7 +246,7 @@ private fun BatteryInputsBlock(uiState: CalcUiState, viewModel: CalcViewModel) {
                     uiState.battDutyInput,
                 )
             },
-            label = { Text("Cap (mAh)", maxLines = 1) },
+            label = { Text(stringResource(R.string.batt_label_cap), maxLines = 1) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
@@ -256,7 +260,7 @@ private fun BatteryInputsBlock(uiState: CalcUiState, viewModel: CalcViewModel) {
                     uiState.battDutyInput,
                 )
             },
-            label = { Text("Active (mA)", maxLines = 1) },
+            label = { Text(stringResource(R.string.batt_label_active), maxLines = 1) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
@@ -272,7 +276,7 @@ private fun BatteryInputsBlock(uiState: CalcUiState, viewModel: CalcViewModel) {
                     uiState.battDutyInput,
                 )
             },
-            label = { Text("Sleep (mA)", maxLines = 1) },
+            label = { Text(stringResource(R.string.batt_label_sleep), maxLines = 1) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
@@ -286,7 +290,7 @@ private fun BatteryInputsBlock(uiState: CalcUiState, viewModel: CalcViewModel) {
                     duty,
                 )
             },
-            label = { Text("Duty (%)", maxLines = 1) },
+            label = { Text(stringResource(R.string.batt_label_duty), maxLines = 1) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )

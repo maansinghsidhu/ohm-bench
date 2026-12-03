@@ -60,6 +60,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.ImeAction
@@ -68,6 +69,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.platform.AuthCapabilities
 import io.appfactory.ohmbench.ui.components.SilkscreenCard
 import io.appfactory.ohmbench.ui.screens.bench.AuthUiStatus
@@ -104,12 +106,21 @@ fun AuthScreen(
                         onClick = onContinueOffline,
                         modifier = Modifier.testTag("auth_back_button"),
                     ) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back),
+                        )
                     }
                 },
                 title = {
                     Text(
-                        text = if (capabilities.isSignInSupported) "Bench Cloud Sync" else "Offline Privacy",
+                        text = stringResource(
+                            if (capabilities.isSignInSupported) {
+                                R.string.auth_title_cloud
+                            } else {
+                                R.string.auth_title_offline
+                            },
+                        ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -148,12 +159,13 @@ fun AuthScreen(
                 modifier = Modifier.fillMaxWidth().testTag("auth_continue_offline_button"),
             ) {
                 Text(
-                    text =
-                    if (capabilities.isSignInSupported) {
-                        "Continue Offline (No Account Needed)"
-                    } else {
-                        "Return to Workbench"
-                    },
+                    text = stringResource(
+                        if (capabilities.isSignInSupported) {
+                            R.string.auth_btn_continue_offline
+                        } else {
+                            R.string.auth_btn_return_workbench
+                        },
+                    ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -172,25 +184,25 @@ private fun AuthHeroCard(isSignInSupported: Boolean) {
         ) {
             AuthHeroCanvas()
             Text(
-                text =
-                if (isSignInSupported) {
-                    "Sync Your Calculations & BOMs"
-                } else {
-                    "100% Offline FOSS Workbench"
-                },
+                text = stringResource(
+                    if (isSignInSupported) {
+                        R.string.auth_hero_title_cloud
+                    } else {
+                        R.string.auth_hero_title_offline
+                    },
+                ),
                 style = MaterialTheme.typography.headlineSmall,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text =
-                if (isSignInSupported) {
-                    "Optional isolated cloud backup keeps your saved resistor calculations, BOM parts, " +
-                        "and lab preferences synced across Android devices. All core calculators work offline anytime."
-                } else {
-                    "This open-source build operates with zero network permissions and zero cloud accounts. " +
-                        "Your calculations and BOM lists remain privately on your device."
-                },
+                text = stringResource(
+                    if (isSignInSupported) {
+                        R.string.auth_hero_desc_cloud
+                    } else {
+                        R.string.auth_hero_desc_offline
+                    },
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -327,7 +339,9 @@ private fun PlayAuthFormCard(
                 modifier = Modifier.fillMaxWidth().testTag("auth_submit_button"),
             ) {
                 Text(
-                    text = if (isCreateMode) "Create Cloud Account" else "Sign In with Email",
+                    text = stringResource(
+                        if (isCreateMode) R.string.auth_btn_create_cloud else R.string.auth_btn_sign_in_email,
+                    ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -365,7 +379,7 @@ private fun GoogleSignInButton(isBusy: Boolean, onClick: () -> Unit) {
             Icon(Icons.Outlined.Shield, contentDescription = null)
             Spacer(modifier = Modifier.size(8.dp))
         }
-        Text("Continue with Google", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(R.string.auth_btn_google), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -376,7 +390,11 @@ private fun OrEmailDivider() {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         HorizontalDivider(modifier = Modifier.weight(1f))
-        Text("OR USE EMAIL", style = MonoCaptionStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            stringResource(R.string.auth_divider_or_email),
+            style = MonoCaptionStyle,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         HorizontalDivider(modifier = Modifier.weight(1f))
     }
 }
@@ -398,7 +416,13 @@ private fun PlayAuthEmailFields(
         OutlinedTextField(
             value = displayName,
             onValueChange = onNameChange,
-            label = { Text("Display Name (optional)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            label = {
+                Text(
+                    stringResource(R.string.auth_label_name),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
             leadingIcon = { Icon(Icons.Outlined.Person, contentDescription = null) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
@@ -408,7 +432,13 @@ private fun PlayAuthEmailFields(
     OutlinedTextField(
         value = email,
         onValueChange = onEmailChange,
-        label = { Text("Email Address", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        label = {
+            Text(
+                stringResource(R.string.auth_label_email),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
         leadingIcon = { Icon(Icons.Outlined.Email, contentDescription = null) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
@@ -419,7 +449,9 @@ private fun PlayAuthEmailFields(
         onValueChange = onPasswordChange,
         label = {
             Text(
-                text = if (isCreateMode) "Password (6+ characters)" else "Password",
+                text = stringResource(
+                    if (isCreateMode) R.string.auth_label_password_create else R.string.auth_label_password,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -432,7 +464,9 @@ private fun PlayAuthEmailFields(
             ) {
                 Icon(
                     imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                    contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                    contentDescription = stringResource(
+                        if (passwordVisible) R.string.auth_cd_hide_password else R.string.auth_cd_show_password,
+                    ),
                 )
             }
         },
@@ -447,7 +481,7 @@ private fun PlayAuthEmailFields(
                 onClick = onForgotPassword,
                 modifier = Modifier.testTag("auth_forgot_password_button"),
             ) {
-                Text("Forgot Password?", maxLines = 1)
+                Text(stringResource(R.string.auth_btn_forgot_password), maxLines = 1)
             }
         }
     }
@@ -462,7 +496,7 @@ private fun AuthModeSegmentedRow(isCreateMode: Boolean, onSelectMode: (Boolean) 
             shape = SegmentedButtonDefaults.itemShape(0, 2),
             modifier = Modifier.testTag("auth_mode_signin"),
         ) {
-            Text("Sign In", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.auth_tab_sign_in), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         SegmentedButton(
             selected = isCreateMode,
@@ -470,7 +504,7 @@ private fun AuthModeSegmentedRow(isCreateMode: Boolean, onSelectMode: (Boolean) 
             shape = SegmentedButtonDefaults.itemShape(1, 2),
             modifier = Modifier.testTag("auth_mode_signup"),
         ) {
-            Text("Create Account", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.auth_tab_create_account), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -485,7 +519,7 @@ private fun AuthFeedbackBanner(authStatus: AuthUiStatus, capabilities: AuthCapab
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
         ) {
             Text(
-                text = err,
+                text = err.asString(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onErrorContainer,
                 modifier = Modifier.padding(10.dp),
@@ -500,7 +534,7 @@ private fun AuthFeedbackBanner(authStatus: AuthUiStatus, capabilities: AuthCapab
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f)),
         ) {
             Text(
-                text = info,
+                text = info.asString(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.padding(10.dp),
@@ -509,7 +543,7 @@ private fun AuthFeedbackBanner(authStatus: AuthUiStatus, capabilities: AuthCapab
     }
     if (!capabilities.isLiveFirebaseConfigured) {
         Text(
-            text = "Preview environment: signs in to a local session so you can test sync, logout & account flows.",
+            text = stringResource(R.string.auth_preview_env_note),
             style = MonoCaptionStyle,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -530,11 +564,9 @@ private fun FossOfflinePrivacyCard() {
                 tint = MaterialTheme.colorScheme.secondary,
             )
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Zero Cloud & Zero Trackers", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.auth_foss_card_title), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text =
-                    "OhmBench FOSS removes all cloud SDKs and internet permissions. Use Local JSON Backup, " +
-                        "BOM CSV, or Schematic PDF export in Bench & Settings whenever you want to move files.",
+                    text = stringResource(R.string.auth_foss_card_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -550,17 +582,17 @@ private fun PasswordResetDialog(initialEmail: String, onDismiss: () -> Unit, onS
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Reset Password") },
+        title = { Text(stringResource(R.string.auth_reset_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Enter your account email address to receive a password reset link.",
+                    text = stringResource(R.string.auth_reset_desc),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 OutlinedTextField(
                     value = resetEmail,
                     onValueChange = { resetEmail = it },
-                    label = { Text("Email Address", maxLines = 1) },
+                    label = { Text(stringResource(R.string.auth_label_email), maxLines = 1) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     modifier = Modifier.fillMaxWidth().testTag("auth_reset_email_input"),
@@ -572,12 +604,12 @@ private fun PasswordResetDialog(initialEmail: String, onDismiss: () -> Unit, onS
                 onClick = { onSend(resetEmail) },
                 modifier = Modifier.testTag("auth_reset_confirm_button"),
             ) {
-                Text("Send Reset Link")
+                Text(stringResource(R.string.auth_reset_send))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )

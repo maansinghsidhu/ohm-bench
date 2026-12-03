@@ -1,5 +1,7 @@
 package io.appfactory.ohmbench.domain.engine
 
+import androidx.annotation.StringRes
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.domain.model.BandCount
 import io.appfactory.ohmbench.domain.model.ESeries
 import io.appfactory.ohmbench.domain.model.ResistorColor
@@ -11,13 +13,13 @@ import kotlin.math.log10
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-private enum class BandRole(val label: String) {
-    FIRST_DIGIT("1st Digit"),
-    SECOND_DIGIT("2nd Digit"),
-    THIRD_DIGIT("3rd Digit"),
-    MULTIPLIER("Multiplier"),
-    TOLERANCE("Tolerance"),
-    TEMP_CO("Temp Coeff"),
+private enum class BandRole(val label: String, @StringRes val labelRes: Int) {
+    FIRST_DIGIT("1st Digit", R.string.band_role_first_digit),
+    SECOND_DIGIT("2nd Digit", R.string.band_role_second_digit),
+    THIRD_DIGIT("3rd Digit", R.string.band_role_third_digit),
+    MULTIPLIER("Multiplier", R.string.band_role_multiplier),
+    TOLERANCE("Tolerance", R.string.band_role_tolerance),
+    TEMP_CO("Temp Coeff", R.string.band_role_temp_co),
 }
 
 object ResistorEngine {
@@ -278,6 +280,9 @@ object ResistorEngine {
 
     fun bandRoleLabel(bandCount: BandCount, index: Int): String = resolveRole(bandCount, index).label
 
+    @StringRes
+    fun bandRoleLabelRes(bandCount: BandCount, index: Int): Int = resolveRole(bandCount, index).labelRes
+
     private fun resolveRole(bandCount: BandCount, index: Int): BandRole {
         val roles = rolesByBandCount.getValue(bandCount)
         return roles[index.coerceIn(0, roles.lastIndex)]
@@ -304,21 +309,21 @@ object ResistorEngine {
         }
     }
 
-    private fun normalizeToSignificantDigits(targetOhms: Double, bandCount: BandCount): Pair<Int, Int> {
-        val sigDigits = if (bandCount == BandCount.FOUR) 2 else 3
-        val minSig = if (sigDigits == 2) 10 else 100
-        val maxSig = if (sigDigits == 2) 99 else 999
-        val exp = floor(log10(targetOhms)).toInt() - (sigDigits - 1)
-        var scaled = (targetOhms / 10.0.pow(exp)).roundToInt()
-        var multExp = exp
-        if (scaled > maxSig) {
-            scaled /= 10
-            multExp += 1
-        }
-        return scaled.coerceAtLeast(minSig) to multExp
-    }
-
     private data class DecodedParts(val sigValue: Int, val multiplier: Double, val tolerance: Double, val tempCo: Int?)
+}
+
+private fun normalizeToSignificantDigits(targetOhms: Double, bandCount: BandCount): Pair<Int, Int> {
+    val sigDigits = if (bandCount == BandCount.FOUR) 2 else 3
+    val minSig = if (sigDigits == 2) 10 else 100
+    val maxSig = if (sigDigits == 2) 99 else 999
+    val exp = floor(log10(targetOhms)).toInt() - (sigDigits - 1)
+    var scaled = (targetOhms / 10.0.pow(exp)).roundToInt()
+    var multExp = exp
+    if (scaled > maxSig) {
+        scaled /= 10
+        multExp += 1
+    }
+    return scaled.coerceAtLeast(minSig) to multExp
 }
 
 private fun digitToColor(digit: Int): ResistorColor =

@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OhmBench</string>
+    <string name="qs_tile_resistor">Direnç Çözücü</string>
+    <string name="widget_description">Hızlı Direnç ve Ohm Kanunu Başvurusu</string>
+    <string name="shortcut_resistor_short">Renk Bantları</string>
+    <string name="shortcut_resistor_long">4/5/6-Bantlı Direnci Çöz</string>
+    <string name="shortcut_smd_short">SMD Çözücü</string>
+    <string name="shortcut_smd_long">SMD ve EIA-96 Direnci Çöz</string>
+    <string name="shortcut_led_short">LED Direnci</string>
+    <string name="shortcut_led_long">LED Akım Sınırlama Hesaplayıcı</string>
+
+    <!-- Widget -->
+    <string name="widget_header">OHMBENCH LABORATUVAR</string>
+    <string name="widget_ohms_law">Ohm Kanunu: V = I·R  |  P = V·I = I²R</string>
+    <string name="widget_btn_bands">[Bantlar]</string>
+    <string name="widget_btn_smd">[SMD]</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_resistor">Direnç</string>
+    <string name="nav_smd">SMD</string>
+    <string name="nav_calc">Hesap</string>
+    <string name="nav_lab">Lab</string>
+    <string name="nav_bench">Tezgah</string>
+    <string name="cd_settings_and_account">Ayarlar ve Hesap</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="action_back">Geri</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_continue">Devam</string>
+    <string name="action_save_to_bench">Tezgaha Kaydet</string>
+    <string name="pro_badge_unlocked">PRO</string>
+    <string name="pro_badge_locked">PRO KİLİTLİ</string>
+    <string name="pro_gate_try_pro">OhmBench Pro\'yu Dene</string>
+    <string name="pro_gate_compare_plans">Planları Karşılaştır</string>
+    <string name="calc_tool_pro_suffix">%1$s • PRO</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_system">Sistem</string>
+    <string name="theme_dark">Lehim Maskesi Koyu</string>
+    <string name="theme_light">Parşömen Açık</string>
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Dil Seçin</string>
+
+    <!-- Domain Models & Engines -->
+    <string name="band_count_4">4-Bant</string>
+    <string name="band_count_5">5-Bant</string>
+    <string name="band_count_6">6-Bant</string>
+    <string name="eseries_e12" formatted="false">E12 (±10%)</string>
+    <string name="eseries_e24" formatted="false">E24 (±5%)</string>
+    <string name="eseries_e96" formatted="false">E96 (±1%)</string>
+    <string name="color_black">Siyah</string>
+    <string name="color_brown">Kahverengi</string>
+    <string name="color_red">Kırmızı</string>
+    <string name="color_orange">Turuncu</string>
+    <string name="color_yellow">Sarı</string>
+    <string name="color_green">Yeşil</string>
+    <string name="color_blue">Mavi</string>
+    <string name="color_violet">Mor</string>
+    <string name="color_grey">Gri</string>
+    <string name="color_white">Beyaz</string>
+    <string name="color_gold">Altın</string>
+    <string name="color_silver">Gümüş</string>
+    <string name="band_role_first_digit">1. Rakam</string>
+    <string name="band_role_second_digit">2. Rakam</string>
+    <string name="band_role_third_digit">3. Rakam</string>
+    <string name="band_role_multiplier">Çarpan</string>
+    <string name="band_role_tolerance">Tolerans</string>
+    <string name="band_role_temp_co">Sıcaklık Kats.</string>
+    <string name="smd_format_three_digit">3-Basamaklı</string>
+    <string name="smd_format_four_digit">4-Basamaklı</string>
+    <string name="smd_format_r_notation">R-Gösterimi</string>
+    <string name="smd_format_eia_96" formatted="false">EIA-96 (1%)</string>
+    <string name="smd_format_zero_ohm">0 Ω Köprü</string>
+    <string name="smd_tol_zero_ohm">Köprü (&lt; 50 mΩ)</string>
+    <string name="smd_tol_eia96" formatted="false">±1% (E96 Hassas)</string>
+    <string name="smd_tol_r_notation" formatted="false">±1% – ±5%</string>
+    <string name="smd_tol_three_digit" formatted="false">±5% (Standart)</string>
+    <string name="smd_tol_four_digit" formatted="false">±1% (Hassas)</string>
+    <string name="smd_exp_zero_ohm">PCB yol köprülemesi için sıfır ohm SMD atlama direnci.</string>
+    <string name="smd_exp_eia96">EIA-96 kodu %1$s = %2$d × %3$s</string>
+    <string name="smd_exp_r_notation">Ondalık işareti \'%1$s\', %2$s değerini belirtir.</string>
+    <string name="smd_exp_digit">%1$d × 10^%2$d = %3$s</string>
+    <string name="filter_rc_low_pass">RC Alçak Geçiren</string>
+    <string name="filter_rc_high_pass">RC Yüksek Geçiren</string>
+    <string name="filter_rl_low_pass">RL Alçak Geçiren</string>
+    <string name="filter_lc_resonant">LC Rezonans</string>
+    <string name="timer_astable">Astabil (Osilatör)</string>
+    <string name="timer_monostable">Monostabil (Tek Darbe)</string>
+    <string name="advisor_topic_resistor">E-Serisi İkamesi</string>
+    <string name="advisor_topic_thermal">Termal ve Güç Düşümü</string>
+    <string name="advisor_topic_timer_filter">555 ve RC Filtre Ayarı</string>
+    <string name="advisor_topic_pcb_power">PCB Yolu ve Pil</string>
+    <string name="advisor_source_gemini">Gemini YZ Mantığı</string>
+    <string name="advisor_source_offline">Çevrimdışı Lab Sezgiseli</string>
+    <string name="advisor_source_local_preview">Yerel Önizleme Sezgiseli</string>
+    <string name="auth_provider_none">Çevrimdışı</string>
+    <string name="auth_provider_local_preview">Önizleme Oturumu</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">E-posta</string>
+    <string name="wattage_1_16">1/16 W (0402 SMD)</string>
+    <string name="wattage_1_10">1/10 W (0603 SMD)</string>
+    <string name="wattage_1_8">1/8 W (0805 SMD)</string>
+    <string name="wattage_1_4">1/4 W (Eksenel / 1206)</string>
+    <string name="wattage_1_2">1/2 W (Eksenel)</string>
+    <string name="wattage_1">1 W (Güç Filmi)</string>
+    <string name="wattage_2">2 W (Metal Oksit)</string>
+    <string name="wattage_5">5 W (Tel Sargılı)</string>
+    <string name="wattage_10_plus">10 W+ (Soğutuculu)</string>
+    <string name="wattage_na">Yok</string>
+
+    <!-- Resistor Screen -->
+    <string name="resistor_onboarding_tip" formatted="false">Anında çözmek için direnç gövdesindeki bir banda veya aşağıdaki çiplere dokunun. 100% çevrimdışı, reklamsız.</string>
+    <string name="resistor_cd_dismiss_tip">İpucunu kapat</string>
+    <string name="resistor_cd_save">Hesaplamayı tezgaha kaydet</string>
+    <string name="resistor_ppm_suffix"> • %1$d ppm/°C</string>
+    <string name="resistor_band_chip_label">B%1$d: %2$s</string>
+    <string name="resistor_band_palette_title">Bant %1$d — %2$s</string>
+    <string name="resistor_reverse_title">Değerden Renk Bandına Ters Arama</string>
+    <string name="resistor_reverse_label">Ohm (örn. 4.7k, 220, 1M)</string>
+    <string name="resistor_reverse_find">Bul</string>
+    <string name="resistor_standard_series_title">En Yakın E-Serisi Standart Değerler</string>
+    <string name="resistor_series_pill_label">%1$s (%2$s)</string>
+    <string name="resistor_error_invalid">Geçerli bir direnç girin (örn. 4.7k, 220, 1M)</string>
+    <string name="resistor_error_range">Değer standart renk bandı aralığı dışında (0.1 Ω – 999 GΩ)</string>
+    <string name="resistor_saved_banner">%1$s Tezgaha kaydedildi</string>
+    <string name="resistor_canvas_cd">%2$s bantlı etkileşimli %1$s eksenel direnç</string>
+
+    <!-- SMD Screen -->
+    <string name="smd_presets_title">Hızlı SMD Ön Ayarları (3-Basamak, 4-Basamak, R-Gösterimi, EIA-96)</string>
+    <string name="smd_input_label">SMD İşareti (örn. 472, 4R7, 01C, 1002)</string>
+    <string name="smd_invalid_hint">Geçerli bir 3-basamaklı (472), 4-basamaklı (1002), R-gösterimi (4R7) veya EIA-96 (01C) kodu girin.</string>
+    <string name="smd_cd_save">SMD okumasını tezgaha kaydet</string>
+    <string name="smd_metric_format">Biçim</string>
+    <string name="smd_metric_tolerance">Tolerans</string>
+    <string name="smd_eia96_ref_title" formatted="false">EIA-96 1% Harf Çarpanları (96-Girdili Tablo)</string>
+    <string name="smd_saved_banner">SMD %1$s Tezgaha kaydedildi</string>
+    <string name="smd_canvas_cd">%1$s işaretli SMD direnç çipi</string>
+
+    <!-- Calc Screen -->
+    <string name="calc_tool_ohms_law">Ohm Kanunu</string>
+    <string name="calc_tool_series_parallel">Seri/Paralel</string>
+    <string name="calc_tool_led">LED</string>
+    <string name="calc_tool_divider">Bölücü</string>
+    <string name="calc_tool_pcb_battery">PCB ve Pil</string>
+    <string name="calc_gate_divider_title">Gerilim Bölücü E-Serisi İyileştirici</string>
+    <string name="calc_gate_divider_desc" formatted="false">En düşük % hata ve sükunet akımına göre sıralı tam 2-dirençli E12/E24/E96 çiftlerini bulur.</string>
+    <string name="calc_gate_pcb_title">IPC-2221 PCB Yolu ve Pil Çalışma Süresi</string>
+    <string name="calc_gate_pcb_desc">Dış/iç PCB bakır yol genişliğini, via akım kapasitesini ve görev döngülü pil süresini hesaplar.</string>
+    <string name="ohms_title">Ohm Kanunu ve Güç Çözücü (Herhangi 2 Değer Girin)</string>
+    <string name="ohms_label_voltage">Gerilim (V)</string>
+    <string name="ohms_label_current">Akım (mA)</string>
+    <string name="ohms_label_resistance">Direnç (Ω/k)</string>
+    <string name="ohms_label_power">Güç (W)</string>
+    <string name="ohms_hint_enter_two">V, I, R ve P değerlerini çözmek için herhangi iki pozitif değer girin.</string>
+    <string name="ohms_metric_voltage">Gerilim</string>
+    <string name="ohms_metric_current">Akım</string>
+    <string name="ohms_metric_resistance">Direnç</string>
+    <string name="ohms_metric_power">Güç</string>
+    <string name="ohms_metric_recommended_rating">Önerilen Güç (2× Pay)</string>
+    <string name="sp_title_capacitors">Kondansatörler (µF)</string>
+    <string name="sp_title_resistors">Dirençler (Ω)</string>
+    <string name="sp_cap_mode">Kond. Modu</string>
+    <string name="sp_values_label">Değerler (örn. 1000, 2200, 4700)</string>
+    <string name="sp_metric_series">Seri Eşdeğer</string>
+    <string name="sp_metric_parallel">Paralel Eşdeğer</string>
+    <string name="led_title">LED Akım Sınırlama Direnci</string>
+    <string name="led_label_vs">Vs (V)</string>
+    <string name="led_label_vf">Vf (V)</string>
+    <string name="led_label_if">If (mA)</string>
+    <string name="led_label_count">Seri LED Sayısı</string>
+    <string name="led_preset_red">Kırmızı 2.0V</string>
+    <string name="led_preset_green">Yeşil 2.2V</string>
+    <string name="led_preset_white">Beyaz 3.2V</string>
+    <string name="led_metric_nearest_e24">En Yakın E24</string>
+    <string name="led_metric_exact_r">Tam R</string>
+    <string name="led_metric_actual_i">Gerçek I</string>
+    <string name="led_metric_wattage">Güç</string>
+    <string name="led_save_button">LED Özelliğini Kaydet</string>
+    <string name="led_warning_under_voltage">Besleme gerilimi (%1$s), toplam LED ileri düşümünden (%2$s) büyük olmalıdır.</string>
+    <string name="led_warning_low_headroom">Düşük gerilim payı (&lt; 0.5 V): LED akımı besleme dalgalanmasına duyarlı olacaktır.</string>
+    <string name="div_label_vin">Vin (V)</string>
+    <string name="div_label_vout">Hedef Vout (V)</string>
+    <string name="div_empty_hint">Standart direnç çiftlerini hesaplamak için Vin &gt; Hedef Vout &gt; 0 girin.</string>
+    <string name="div_match_vout_format">Vout: %1$s (hata %2$s) • Iq: %3$s</string>
+    <string name="div_save_button">En İyi Çifti Kaydet</string>
+    <string name="pcb_card_title">IPC-2221 PCB Yolu ve Via</string>
+    <string name="pcb_label_current">Akım (A)</string>
+    <string name="pcb_label_rise">Artış (°C)</string>
+    <string name="pcb_label_copper">Cu (oz)</string>
+    <string name="pcb_metric_external">Dış Yol</string>
+    <string name="pcb_metric_internal">İç Yol</string>
+    <string name="pcb_metric_via">0.3 mm Kaplamalı Via Kapasitesi</string>
+    <string name="pcb_save_button">PCB Özelliğini Kaydet</string>
+    <string name="batt_card_title" formatted="false">Pil Süresi Tahmincisi (85% Kullanılabilir)</string>
+    <string name="batt_label_cap">Kap (mAh)</string>
+    <string name="batt_label_active">Aktif (mA)</string>
+    <string name="batt_label_sleep">Uyku (mA)</string>
+    <string name="batt_label_duty" formatted="false">Görev (%)</string>
+    <string name="batt_metric_hours">Süre (Saat)</string>
+    <string name="batt_metric_days">Süre (Gün)</string>
+    <string name="batt_save_button">Pil Özelliğini Kaydet</string>
+    <string name="calc_saved_banner">%1$s hesaplaması Tezgaha kaydedildi</string>
+    <string name="calc_saved_battery_banner">Pil çalışma süresi Tezgaha kaydedildi</string>
+
+    <!-- Lab Screen & Pinouts -->
+    <string name="lab_tab_pinouts">Pinoutlar</string>
+    <string name="lab_tab_simulator">555 ve Filtreler</string>
+    <string name="lab_tab_ai_advisor">YZ Danışman</string>
+    <string name="lab_gate_sim_title">555 Zamanlayıcı ve RC/RLC Osiloskop Simülatörü</string>
+    <string name="lab_gate_sim_desc">Canlı astabil/monostabil dalga formu (çıkış + kondansatör eğrisi) ve RC/RL/LC Bode diyagramı görselleştirici.</string>
+    <string name="lab_gate_ai_title">YZ Devre ve Bileşen Danışmanı</string>
+    <string name="lab_gate_ai_desc">E-serisi direnç ikameleri, termal güç düşümü ve 555/RC filtre ayarı önerir (Play\'de Gemini, FOSS\'ta çevrimdışı).</string>
+    <string name="pinout_search_label">Pinout filtrele (555, LM317, 7805, MOSFET, ESP32)</string>
+    <string name="pinout_empty_match">\"%1$s\" için eşleşen pinout kartı yok. 555, LM317, MOSFET veya ESP32 deneyin.</string>
+    <string name="timer_555_title">555 Zamanlayıcı Osiloskobu</string>
+    <string name="timer_label_r1">R1 (Ω/k)</string>
+    <string name="timer_label_r2">R2 (Ω/k)</string>
+    <string name="timer_label_c">C (µF)</string>
+    <string name="timer_legend">Yeşil: Pin 3 OUT  |  Camgöbeği: Pin 2/6 Vcap  |  Altın: 1/3 ve 2/3 Vcc</string>
+    <string name="timer_metric_freq">Frek.</string>
+    <string name="timer_metric_duty">Görev</string>
+    <string name="timer_metric_thigh">T-High</string>
+    <string name="timer_metric_tlow">T-Low</string>
+    <string name="timer_save_button">555 Zamanlamasını Kaydet</string>
+    <string name="timer_canvas_cd">555 Zamanlayıcı çıkış kare dalgası ve kondansatör gerilimi osiloskobu</string>
+    <string name="filter_bode_title">RC / RL / LC Filtre Bode Diyagramı</string>
+    <string name="filter_label_r">R (Ω/k)</string>
+    <string name="filter_label_c">C (nF)</string>
+    <string name="filter_label_l">L (mH)</string>
+    <string name="filter_metric_cutoff">Kesim / f0</string>
+    <string name="filter_metric_tau">Tau (τ)</string>
+    <string name="filter_save_button">Filtre Özelliğini Kaydet</string>
+    <string name="filter_canvas_cd">Filtre Bode genlik tepkisi grafiği</string>
+    <string name="advisor_engine_cloud">Motor: Çevrimdışı yedekli Firebase AI Logic (Gemini)</string>
+    <string name="advisor_engine_offline" formatted="false">Motor: 100% Çevrimdışı Lab Sezgisel Danışmanı (bulut gerekmez)</string>
+    <string name="advisor_label_target">Hedef Değer (örn. 3.75k, 220, 1kHz)</string>
+    <string name="advisor_label_notes">Devre Notları (hat, kılıf, tolerans)</string>
+    <string name="advisor_btn_analyze">Devreyi Analiz Et</string>
+    <string name="lab_saved_timer_banner">555 Zamanlayıcı sonucu Tezgaha kaydedildi</string>
+    <string name="lab_saved_filter_banner">Filtre Bode sonucu Tezgaha kaydedildi</string>
+
+    <!-- Pinout Catalog -->
+    <string name="pinout_ne555_title">NE555 / LM555 Zamanlayıcı</string>
+    <string name="pinout_ne555_summary">Hassas astabil osilatör ve monostabil darbe üreteci.</string>
+    <string name="pinout_ne555_p1">Toprak referansı (0 V)</string>
+    <string name="pinout_ne555_p2">Tetikleme girişi (&lt; 1/3 Vcc\'de aktif)</string>
+    <string name="pinout_ne555_p3">Push-pull çıkış katı</string>
+    <string name="pinout_ne555_p4">Düşük aktif sıfırlama (kullanılmıyorsa Vcc\'ye bağlayın)</string>
+    <string name="pinout_ne555_p5">Kontrol gerilimi (GND\'ye 10 nF ile dekuple edin)</string>
+    <string name="pinout_ne555_p6">Eşik girişi (&gt; 2/3 Vcc\'de sıfırlar)</string>
+    <string name="pinout_ne555_p7">Açık kolektörlü deşarj transistörü</string>
+    <string name="pinout_ne555_p8">Pozitif besleme hattı (+4.5 V – +16 V)</string>
+    <string name="pinout_lm317_title">LM317 Ayarlanabilir Regülatör</string>
+    <string name="pinout_lm317_summary">1.25 V – 37 V doğrusal pozitif gerilim regülatörü (Vout = 1.25 × (1 + R2/R1)).</string>
+    <string name="pinout_lm317_p1">Ayar pini (Vout\'tan 1.25 V düşük)</string>
+    <string name="pinout_lm317_p2">Regüleli çıkış (metal gövdeye bağlı)</string>
+    <string name="pinout_lm317_p3">Regülesiz DC giriş (Vin &gt;= Vout + 2.5 V)</string>
+    <string name="pinout_78xx_title">7805 / 78xx Sabit Regülatör</string>
+    <string name="pinout_78xx_summary">Sabit pozitif doğrusal regülatör (+5 V, +9 V, +12 V hatları).</string>
+    <string name="pinout_78xx_p1">Giriş gerilimi (GND\'ye 0.33 µF baypas kond.)</string>
+    <string name="pinout_78xx_p2">Toprak referansı (metal gövdeye bağlı)</string>
+    <string name="pinout_78xx_p3">Sabit regüleli çıkış (GND\'ye 0.1 µF kond.)</string>
+    <string name="pinout_mosfet_title">N-Kanal MOSFET (IRLZ44N / IRF540)</string>
+    <string name="pinout_mosfet_summary">Alçak taraf lojik seviyeli veya güç anahtarlama transistörü (G-D-S).</string>
+    <string name="pinout_mosfet_p1">Gate — gerilim kontrollü giriş (yüksek Z)</string>
+    <string name="pinout_mosfet_p2">Drain — yükün alçak tarafına bağlayın (gövde)</string>
+    <string name="pinout_mosfet_p3">Source — sistem GND\'sine bağlayın</string>
+    <string name="pinout_esp32_title">ESP32 DevKitC Hızlı Başlık</string>
+    <string name="pinout_esp32_summary">3.3 V lojik Wi-Fi/BLE MCU — açılışta strapping pinlerinden kaçının.</string>
+    <string name="pinout_esp32_p1">Varsayılan I2C Verisi (3.3 V\'a 4.7 kΩ pull-up)</string>
+    <string name="pinout_esp32_p2">Varsayılan I2C Saati (3.3 V\'a 4.7 kΩ pull-up)</string>
+    <string name="pinout_esp32_p3">VSPI Saati</string>
+    <string name="pinout_esp32_p4">VSPI Master Çıkışı</string>
+    <string name="pinout_esp32_p5">VSPI Master Girişi</string>
+    <string name="pinout_esp32_p6">Yalnızca giriş pinleri (dahili pull-up yok)</string>
+    <string name="pinout_arduino_title">Arduino Uno / Nano Başlığı</string>
+    <string name="pinout_arduino_summary">I2C, SPI, UART ve PWM için klasik 5 V prototipleme başlığı.</string>
+    <string name="pinout_arduino_p1">Donanım UART (USB yüklerken ayırın)</string>
+    <string name="pinout_arduino_p2">8-bit Zamanlayıcı PWM çıkışları (~490 / 980 Hz)</string>
+    <string name="pinout_arduino_p3">SS(10), MOSI(11), MISO(12), SCK(13)</string>
+    <string name="pinout_arduino_p4">SDA (A4) ve SCL (A5)</string>
+    <string name="pinout_arduino_p5">Dahili 5 V LDO\'ya ham giriş / güç jakı</string>
+
+    <!-- Bench Screen & ViewModel -->
+    <string name="bench_gate_bom_title">Proje BOM Defteri ve CSV/PDF Dışa Aktarım</string>
+    <string name="bench_gate_bom_desc">Proje malzeme listelerini (RefDes, değer, kılıf, adet) takip edin ve çevrimdışı CSV veya yazdırılabilir Şematik PDF dışa aktarın.</string>
+    <string name="bench_bom_title">Proje BOM Defteri</string>
+    <string name="bench_bom_label_project">Proje</string>
+    <string name="bench_bom_label_refdes">RefDes</string>
+    <string name="bench_bom_label_value">Değer</string>
+    <string name="bench_bom_label_pkg">Kılıf</string>
+    <string name="bench_bom_label_qty">Adet</string>
+    <string name="bench_bom_btn_add">Parça Ekle</string>
+    <string name="bench_bom_btn_csv">CSV</string>
+    <string name="bench_bom_btn_pdf">PDF</string>
+    <string name="bench_bom_empty">Henüz BOM parçası yok. CSV/PDF dışa aktarımı için Parça Ekle\'ye dokunun.</string>
+    <string name="bench_bom_cd_delete">BOM öğesini sil</string>
+    <string name="bench_saved_calcs_title">Kayıtlı Tezgah Hesaplamaları (%1$d)</string>
+    <string name="bench_saved_calcs_empty">Çevrimdışı tezgah günlüğünüzü oluşturmak için Direnç, SMD, Ohm Kanunu, LED veya 555 hesaplamalarını kaydedin.</string>
+    <string name="bench_saved_calcs_cd_delete">Hesaplamayı sil</string>
+    <string name="bench_settings_card_title">Tezgah ve Hesap</string>
+    <string name="bench_account_summary_foss" formatted="false">Çevrimdışı yerel depolama (100% FOSS)</string>
+    <string name="bench_account_summary_play_offline">Çevrimdışı yerel mod • İsteğe bağlı bulut senkronizasyonu</string>
+    <string name="bench_btn_settings">Ayarlar</string>
+    <string name="bench_btn_pro_plan">Pro Plan</string>
+    <string name="bench_btn_plans">Planlar</string>
+    <string name="bench_status_pro_activated_live">OhmBench Pro (%1$s) etkinleştirildi.</string>
+    <string name="bench_status_pro_activated_preview">OhmBench Pro (%1$s) önizlemesi açıldı. Play Store faturalandırması yakında açılıyor.</string>
+    <string name="bench_status_restore_success">OhmBench Pro hakkı geri yüklendi.</string>
+    <string name="bench_status_restore_none">Bu cihazda etkin bir Play Store satın alımı bulunamadı.</string>
+    <string name="bench_export_bom_added">%1$s (%2$s) BOM\'a eklendi</string>
+    <string name="bench_status_cleared">Bu cihazdaki kayıtlı hesaplamalar ve BOM öğeleri temizlendi.</string>
+    <string name="bench_export_csv_done">CSV dışa aktarıldı (%1$d satır): %2$s</string>
+    <string name="bench_export_csv_chooser">BOM CSV Dışa Aktar</string>
+    <string name="bench_export_pdf_done">Şematik PDF oluşturuldu: %1$s</string>
+    <string name="bench_export_pdf_chooser">Şematik Özellik PDF Dışa Aktar</string>
+    <string name="bench_export_json_done">Yerel yedek dışa aktarıldı: %1$s</string>
+    <string name="bench_export_json_chooser">OhmBench Yedeğini Dışa Aktar</string>
+    <string name="bench_auth_reset_sent">%1$s adresine parola sıfırlama bağlantısı gönderildi. Gelen kutunuzu kontrol edin.</string>
+    <string name="bench_auth_reset_failed">Sıfırlama e-postası gönderilemedi.</string>
+    <string name="bench_sync_up_to_date">Bulut yedeği güncel.</string>
+    <string name="bench_sync_failed">Şu anda senkronize edilemiyor.</string>
+    <string name="bench_signout_done">Çıkış yapıldı. Yerel tezgah verileriniz bu cihazda güvende kalır.</string>
+    <string name="bench_reauth_google_failed">Google doğrulaması başarısız oldu.</string>
+    <string name="bench_reauth_password_failed">Parola doğrulaması başarısız oldu.</string>
+    <string name="bench_delete_done_all">Hesap, bulut yedeği ve yerel veriler kalıcı olarak silindi.</string>
+    <string name="bench_delete_done_cloud">Bulut hesabı silindi. Yerel öğeler bu cihazda güvenle kalır.</string>
+    <string name="bench_signin_success">%1$s olarak giriş yapıldı.</string>
+    <string name="bench_signin_failed">Şu anda giriş yapılamıyor.</string>
+    <string name="share_app_text">OhmBench\'i keşfet — çevrimdışı direnç ve SMD çözücü, Ohm kanunu, 555 zamanlayıcı ve PCB tezgahı: %1$s</string>
+    <string name="share_app_chooser">OhmBench\'i Paylaş</string>
+    <string name="feedback_email_subject">OhmBench Geri Bildirimi (v%1$s - %2$s)</string>
+
+    <!-- Settings & Dialogs -->
+    <string name="settings_title">Ayarlar ve Hesap</string>
+    <string name="settings_account_title">Hesap ve Bulut Senkronizasyonu</string>
+    <string name="settings_foss_title" formatted="false">100% Çevrimdışı FOSS Sürümü</string>
+    <string name="settings_foss_desc">Sıfır internet izni ve sıfır bulut sunucusu. Aşağıdaki yerel JSON/CSV/PDF yedeğini kullanın.</string>
+    <string name="settings_signed_out_desc">Kayıtlı hesaplamaları, BOM listelerini ve tercihleri özel bulut kasanıza yedeklemek için isteğe bağlı olarak Google veya E-posta ile giriş yapın.</string>
+    <string name="settings_btn_sign_in">Giriş Yap / Hesap Oluştur</string>
+    <string name="settings_btn_syncing">Senkronize ediliyor...</string>
+    <string name="settings_btn_sync_now">Şimdi Senkronize Et</string>
+    <string name="settings_btn_log_out">Çıkış Yap</string>
+    <string name="settings_btn_delete_account">Hesabı Sil</string>
+    <string name="settings_sub_title">Abonelik ve Plan</string>
+    <string name="settings_sub_desc_pro">OhmBench Pro etkin — tüm osiloskop simülatörleri, bölücü iyileştirici, BOM dışa aktarımları ve YZ Danışman.</string>
+    <string name="settings_sub_desc_free">Mevcut plan: Free Core (reklamsız). Pro simülatörleri, BOM PDF/CSV dışa aktarımını ve fiyatları keşfedin.</string>
+    <string name="settings_btn_manage_plan">Planı Yönet ve Özellikleri Karşılaştır</string>
+    <string name="settings_prefs_title">Uygulama Tercihleri</string>
+    <string name="settings_prefs_theme">Tema</string>
+    <string name="settings_prefs_dynamic_title">Material You Dinamik Renk</string>
+    <string name="settings_prefs_dynamic_desc">Özel Lehim Maskesi renkleri yerine Android 12+ duvar kağıdı paletini kullan</string>
+    <string name="settings_prefs_haptics_title">Dokunsal Titreşim Geri Bildirimi</string>
+    <string name="settings_prefs_haptics_desc">Eksenel direnç bantlarına ve renk örneklerine dokunurken hafif titreşim</string>
+    <string name="settings_prefs_defaults">Varsayılan Direnç Bantları ve E-Serisi</string>
+    <string name="settings_data_title">Veri ve Gizlilik</string>
+    <string name="settings_export_json_title">Yerel Yedeği Dışa Aktar (JSON)</string>
+    <string name="settings_export_json_desc">Tüm hesaplamaları ve BOM parçalarını kaydedin veya paylaşın</string>
+    <string name="settings_clear_data_title">Yerel Hesaplamaları ve BOM\'u Temizle</string>
+    <string name="settings_clear_data_desc">Cihazdaki kayıtlı geçmişi ve BOM öğelerini kaldırın</string>
+    <string name="settings_privacy_title">Gizlilik Politikası</string>
+    <string name="settings_privacy_desc">OhmBench\'in yerel ve isteğe bağlı bulut verilerinizi nasıl koruduğu</string>
+    <string name="settings_terms_title">Hizmet Koşulları</string>
+    <string name="settings_terms_desc">Apache 2.0 lisansı ve mühendislik sorumluluk reddi</string>
+    <string name="settings_about_title">Hakkında ve Destek</string>
+    <string name="settings_star_github">GitHub\'da Yıldız Ver</string>
+    <string name="settings_rate_app">OhmBench\'i Puanla</string>
+    <string name="settings_star_github_desc">Kaynak kodu ve sürümleri görüntüle</string>
+    <string name="settings_rate_app_desc">Bağımsız açık kaynaklı araçları destekleyin</string>
+    <string name="settings_share_title">OhmBench\'i Paylaş</string>
+    <string name="settings_share_desc">Sınıf arkadaşlarına, lab ortaklarına veya makerlara bağlantı gönder</string>
+    <string name="settings_feedback_title">Geri Bildirim Gönder</string>
+    <string name="settings_feedback_desc">Hata bildirin veya yeni bir elektronik hesaplayıcı önerin</string>
+    <string name="settings_version_title">Sürüm %1$s (%2$s)</string>
+    <string name="settings_version_desc">Açık kaynak lisanslarını görmek için dokunun</string>
+    <string name="settings_dev_title">Geliştirici ve Önizleme</string>
+    <string name="settings_dev_desc">Play Billing açılmadan önce Free ve Pro özellikleri test edin</string>
+    <string name="settings_cd_collapse">Daralt</string>
+    <string name="settings_cd_expand">Genişlet</string>
+    <string name="settings_pro_preview_title">Pro Önizleme Modu</string>
+    <string name="settings_pro_preview_desc">555 Sim, Bölücü, PCB, BOM ve YZ Danışman\'ı test etmek için Free &lt;-&gt; Pro arasında geçin</string>
+    <string name="settings_channel_version_code">Kanal: %1$s • VersionCode: %2$d</string>
+    <string name="sync_status_syncing">Senkronize ediliyor...</string>
+    <string name="sync_status_paused">Senkronizasyon duraklatıldı</string>
+    <string name="sync_status_offline">Yalnızca çevrimdışı</string>
+    <string name="sync_status_synced_time">Senkronize edildi %1$s</string>
+    <string name="sync_status_synced">Senkronize edildi</string>
+    <string name="sync_status_ready">Senkronizasyona hazır</string>
+    <string name="dialog_logout_title">Bulut Senkronizasyonundan Çıkılsın mı?</string>
+    <string name="dialog_logout_body">Kayıtlı hesaplamalarınız ve BOM öğeleriniz bu cihazda güvende kalır. Tekrar giriş yapana kadar bulut senkronizasyonu duraklatılır.</string>
+    <string name="dialog_logout_confirm">Çıkış Yap</string>
+    <string name="dialog_clear_title">Yerel Tezgah Verileri Temizlensin mi?</string>
+    <string name="dialog_clear_body">Bu işlem cihazda yerel olarak saklanan tüm kayıtlı hesaplamaları ve BOM parçalarını kalıcı olarak siler. Kopya saklamak için önce JSON yedeği alın.</string>
+    <string name="dialog_clear_confirm">Verileri Temizle</string>
+    <string name="dialog_delete1_title">OhmBench Hesabı Silinsin mi?</string>
+    <string name="dialog_delete1_body">Hesabınızı silmek giriş bilgilerinizi ve OhmBench sunucularındaki tüm senkronize bulut yedeklerini kalıcı olarak kaldırır.</string>
+    <string name="dialog_delete1_checkbox">Bu cihazdaki kayıtlı hesaplamaları ve BOM\'ları da sil</string>
+    <string name="dialog_delete_final_title">Kalıcı Silmeyi Onayla</string>
+    <string name="dialog_delete_final_body">Bu işlem geri alınamaz. Bulut hesabınız ve senkronize yedekleriniz kalıcı olarak silinecek ve çevrimdışı moda döneceksiniz.</string>
+    <string name="dialog_delete_final_busy">Siliniyor...</string>
+    <string name="dialog_delete_final_confirm">Kalıcı Olarak Sil</string>
+    <string name="dialog_reauth_title">Silmek İçin Girişi Doğrula</string>
+    <string name="dialog_reauth_prompt">Güvenlik için silmeden önce hesabınızı (%1$s) doğrulayın.</string>
+    <string name="dialog_reauth_password_label">Mevcut Parola</string>
+    <string name="dialog_reauth_google">Google ile Doğrula</string>
+    <string name="dialog_reauth_email">Doğrula ve Sil</string>
+    <string name="legal_privacy_policy">Gizlilik Politikası</string>
+    <string name="legal_terms_of_service">Hizmet Koşulları</string>
+    <string name="legal_open_source_licenses">Açık Kaynak Lisansları</string>
+    <string name="legal_privacy_body_foss" formatted="false">OhmBench FOSS internet izni, analiz veya reklam olmadan 100% çevrimdışı çalışır. Tüm veriler yalnızca cihazınızdaki yerel Room ve DataStore dosyalarında saklanır. Dışa aktarımlar (JSON, CSV, PDF) yalnızca siz paylaşımı başlattığınızda gerçekleşir.</string>
+    <string name="legal_privacy_body_play">OhmBench çevrimdışı öncelikli ve reklamsızdır. Temel hesaplayıcılar hesap veya internet olmadan çalışır.\n\nİsteğe Bağlı Bulut Senkronizasyonu: Google veya E-posta ile giriş yaparsanız hesaplamalarınız, BOM öğeleriniz ve tercihleriniz kullanıcı kimliğinize özel izole bir veritabanında saklanır. YZ Danışman istemleri yalnızca Analiz Et\'e dokunduğunuzda Firebase AI Logic\'e gönderilir.\n\nVeri Silme: Ayarlar -&gt; Hesap ve Bulut Senkronizasyonu bölümünden dilediğiniz zaman JSON yedeği alabilir, çıkış yapabilir veya hesabınızı kalıcı olarak silebilirsiniz.</string>
+    <string name="legal_terms_body">OhmBench, Apache 2.0 Lisansı altında bir mühendislik başvurusu ve hesaplama yardımcısı olarak sunulmaktadır. Donanım üretmeden önce kritik devre toleranslarını, termal dağılımı ve IPC-2221 değerlerini mutlaka doğrulayın.\n\nİsteğe bağlı abonelikler Google Play üzerinden yönetilir.</string>
+    <string name="legal_licenses_body">OhmBench, Apache License 2.0 ile lisanslı açık kaynaklı bir yazılımdır.\n\n• Jetpack Compose, Material 3, Room, DataStore &amp; Glance (Apache 2.0)\n• Kotlin &amp; Kotlinx Serialization / Coroutines (Apache 2.0)\n• Space Grotesk, IBM Plex Sans &amp; IBM Plex Mono yazı tipleri (SIL Open Font License 1.1)</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">OhmBench Planları</string>
+    <string name="sub_status_pro">OhmBench Pro Etkin</string>
+    <string name="sub_status_free">OhmBench Ücretsiz</string>
+    <string name="sub_status_pro_desc">Tüm Pro hesaplayıcılar, 555/Bode osiloskop simülatörleri, BOM CSV/PDF dışa aktarımları ve YZ Devre Danışmanı açık.</string>
+    <string name="sub_status_free_desc">Temel direnç, SMD/EIA-96, Ohm kanunu, LED ve pinout araçları reklamsız olarak sonsuza kadar ücretsizdir. Hassas simülatörler ve BOM dışa aktarım için yükseltin.</string>
+    <string name="sub_compare_title">Ücretsiz vs OhmBench Pro</string>
+    <string name="sub_compare_free_header">ÜCRETSİZ TEMEL (DAİMA REKLAMSIZ)</string>
+    <string name="sub_compare_pro_header">OHMBENCH PRO</string>
+    <string name="sub_free_f1">4, 5 ve 6-bantlı eksenel direnç çözücü + ters arama</string>
+    <string name="sub_free_f2">SMD 3/4-basamaklı, R-gösterimi ve 96-girdili EIA-96 çözücü</string>
+    <string name="sub_free_f3">Ohm Kanunu, Seri/Paralel R-C ve LED direnç çözücü</string>
+    <string name="sub_free_f4">Çevrimdışı pinout başvuru kartları (555, LM317, MOSFET, ESP32)</string>
+    <string name="sub_pro_f1">Gerilim bölücü optimal E12/E24/E96 direnç çifti bulucu</string>
+    <string name="sub_pro_f2">555 Zamanlayıcı astabil/monostabil ve RC/RL/LC Bode osiloskobu</string>
+    <string name="sub_pro_f3">IPC-2221 PCB yol genişliği, via ve pil süresi tahmincisi</string>
+    <string name="sub_pro_f4">CSV ve yazdırılabilir Şematik PDF dışa aktarımlı Proje BOM defteri</string>
+    <string name="sub_pro_f5">YZ Devre Danışmanı (Play\'de Gemini / FOSS\'ta sezgisel)</string>
+    <string name="sub_choose_plan">Planınızı Seçin</string>
+    <string name="sub_plan_monthly_title">Aylık Lab</string>
+    <string name="sub_plan_monthly_price">$2.99 / ay</string>
+    <string name="sub_plan_monthly_sub">Esnek aydan aya erişim</string>
+    <string name="sub_plan_yearly_title">Yıllık Tezgah</string>
+    <string name="sub_plan_yearly_price">$19.99 / yıl</string>
+    <string name="sub_plan_yearly_sub">Yıllık faturalandırılan tam Pro paketi</string>
+    <string name="sub_plan_yearly_badge" formatted="false">%44 TASARRUF</string>
+    <string name="sub_plan_lifetime_title">Ömür Boyu Lisans</string>
+    <string name="sub_plan_lifetime_price">$39.99 tek sefer</string>
+    <string name="sub_plan_lifetime_sub">Kalıcı kilit açma, yinelenen ücret yok</string>
+    <string name="sub_plan_lifetime_badge">EN İYİ DEĞER</string>
+    <string name="sub_btn_unlocked">OhmBench Pro Açık</string>
+    <string name="sub_btn_continue_with">%1$s ile Devam Et</string>
+    <string name="sub_btn_restore">Satın Alımları Geri Yükle</string>
+    <string name="sub_btn_manage_play">Play\'de Yönet</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_cloud">Tezgah Bulut Senkronizasyonu</string>
+    <string name="auth_title_offline">Çevrimdışı Gizlilik</string>
+    <string name="auth_btn_continue_offline">Çevrimdışı Devam Et (Hesap Gerekmez)</string>
+    <string name="auth_btn_return_workbench">Tezgaha Dön</string>
+    <string name="auth_hero_title_cloud">Hesaplamalarınızı ve BOM\'ları Senkronize Edin</string>
+    <string name="auth_hero_title_offline" formatted="false">100% Çevrimdışı FOSS Tezgahı</string>
+    <string name="auth_hero_desc_cloud">İsteğe bağlı izole bulut yedeği, kayıtlı direnç hesaplamalarınızı, BOM parçalarınızı ve lab tercihlerinizi Android cihazlar arasında senkronize tutar. Tüm temel araçlar her zaman çevrimdışı çalışır.</string>
+    <string name="auth_hero_desc_offline">Bu açık kaynaklı sürüm ağ izni ve bulut hesabı olmadan çalışır. Hesaplamalarınız ve BOM listeleriniz cihazınızda gizli kalır.</string>
+    <string name="auth_btn_create_cloud">Bulut Hesabı Oluştur</string>
+    <string name="auth_btn_sign_in_email">E-posta ile Giriş Yap</string>
+    <string name="auth_btn_google">Google ile Devam Et</string>
+    <string name="auth_divider_or_email">VEYA E-POSTA KULLAN</string>
+    <string name="auth_label_name">Görünen Ad (isteğe bağlı)</string>
+    <string name="auth_label_email">E-posta Adresi</string>
+    <string name="auth_label_password_create">Parola (6+ karakter)</string>
+    <string name="auth_label_password">Parola</string>
+    <string name="auth_cd_hide_password">Parolayı gizle</string>
+    <string name="auth_cd_show_password">Parolayı göster</string>
+    <string name="auth_btn_forgot_password">Parolayı mı unuttunuz?</string>
+    <string name="auth_tab_sign_in">Giriş Yap</string>
+    <string name="auth_tab_create_account">Hesap Oluştur</string>
+    <string name="auth_preview_env_note">Önizleme ortamı: senkronizasyon, çıkış ve hesap akışlarını test edebilmeniz için yerel bir oturuma giriş yapar.</string>
+    <string name="auth_foss_card_title">Sıfır Bulut ve Sıfır İzleyici</string>
+    <string name="auth_foss_card_desc">OhmBench FOSS tüm bulut SDK\'larını ve internet izinlerini kaldırır. Dosya taşımak için Tezgah ve Ayarlar\'da Yerel JSON Yedek, BOM CSV veya Şematik PDF dışa aktarımı kullanın.</string>
+    <string name="auth_reset_title">Parolayı Sıfırla</string>
+    <string name="auth_reset_desc">Parola sıfırlama bağlantısı almak için hesap e-posta adresinizi girin.</string>
+    <string name="auth_reset_send">Sıfırlama Bağlantısı Gönder</string>
+</resources>

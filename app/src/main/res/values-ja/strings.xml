@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">オームベンチ</string>
+    <string name="qs_tile_resistor">抵抗デコーダー</string>
+    <string name="widget_description">抵抗値・オームの法則クイックリファレンス</string>
+    <string name="shortcut_resistor_short">抵抗カラー</string>
+    <string name="shortcut_resistor_long">4/5/6本帯の抵抗を解読</string>
+    <string name="shortcut_smd_short">SMD解読</string>
+    <string name="shortcut_smd_long">SMD・EIA-96チップ抵抗を解読</string>
+    <string name="shortcut_led_short">LED抵抗</string>
+    <string name="shortcut_led_long">LED電流制限抵抗計算</string>
+
+    <!-- Widget -->
+    <string name="widget_header">OHMBENCH ラボ</string>
+    <string name="widget_ohms_law">オームの法則: V = I·R  |  P = V·I = I²R</string>
+    <string name="widget_btn_bands">[カラー帯]</string>
+    <string name="widget_btn_smd">[SMD]</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_resistor">抵抗</string>
+    <string name="nav_smd">SMD</string>
+    <string name="nav_calc">計算</string>
+    <string name="nav_lab">ラボ</string>
+    <string name="nav_bench">ベンチ</string>
+    <string name="cd_settings_and_account">設定とアカウント</string>
+
+    <!-- Common Actions & Badges -->
+    <string name="action_back">戻る</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_continue">続行</string>
+    <string name="action_save_to_bench">ベンチに保存</string>
+    <string name="pro_badge_unlocked">PRO</string>
+    <string name="pro_badge_locked">PRO 限定</string>
+    <string name="pro_gate_try_pro">OhmBench Pro を試す</string>
+    <string name="pro_gate_compare_plans">プランを比較</string>
+    <string name="calc_tool_pro_suffix">%1$s • PRO</string>
+
+    <!-- Theme & Language -->
+    <string name="theme_system">システム</string>
+    <string name="theme_dark">ソルダーマスク ダーク</string>
+    <string name="theme_light">ベラム ライト</string>
+    <string name="language_system_default">システム既定</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">言語を選択</string>
+
+    <!-- Domain Models & Engines -->
+    <string name="band_count_4">4本帯</string>
+    <string name="band_count_5">5本帯</string>
+    <string name="band_count_6">6本帯</string>
+    <string name="eseries_e12" formatted="false">E12 (±10%)</string>
+    <string name="eseries_e24" formatted="false">E24 (±5%)</string>
+    <string name="eseries_e96" formatted="false">E96 (±1%)</string>
+    <string name="color_black">黒</string>
+    <string name="color_brown">茶</string>
+    <string name="color_red">赤</string>
+    <string name="color_orange">橙</string>
+    <string name="color_yellow">黄</string>
+    <string name="color_green">緑</string>
+    <string name="color_blue">青</string>
+    <string name="color_violet">紫</string>
+    <string name="color_grey">灰</string>
+    <string name="color_white">白</string>
+    <string name="color_gold">金</string>
+    <string name="color_silver">銀</string>
+    <string name="band_role_first_digit">第1数字</string>
+    <string name="band_role_second_digit">第2数字</string>
+    <string name="band_role_third_digit">第3数字</string>
+    <string name="band_role_multiplier">乗数</string>
+    <string name="band_role_tolerance">許容差</string>
+    <string name="band_role_temp_co">温度係数</string>
+    <string name="smd_format_three_digit">3桁コード</string>
+    <string name="smd_format_four_digit">4桁コード</string>
+    <string name="smd_format_r_notation">R表記</string>
+    <string name="smd_format_eia_96" formatted="false">EIA-96 (1%)</string>
+    <string name="smd_format_zero_ohm">0 Ω ジャンパ</string>
+    <string name="smd_tol_zero_ohm">ジャンパ (&lt; 50 mΩ)</string>
+    <string name="smd_tol_eia96" formatted="false">±1% (E96 高精度)</string>
+    <string name="smd_tol_r_notation" formatted="false">±1% ～ ±5%</string>
+    <string name="smd_tol_three_digit" formatted="false">±5% (標準)</string>
+    <string name="smd_tol_four_digit" formatted="false">±1% (高精度)</string>
+    <string name="smd_exp_zero_ohm">基板配線ブリッジ用の0Ω SMDジャンパ。</string>
+    <string name="smd_exp_eia96">EIA-96 コード %1$s = %2$d × %3$s</string>
+    <string name="smd_exp_r_notation">小数点記号 \'%1$s\' は %2$s を表します。</string>
+    <string name="smd_exp_digit">%1$d × 10^%2$d = %3$s</string>
+    <string name="filter_rc_low_pass">RC ローパス</string>
+    <string name="filter_rc_high_pass">RC ハイパス</string>
+    <string name="filter_rl_low_pass">RL ローパス</string>
+    <string name="filter_lc_resonant">LC 共振</string>
+    <string name="timer_astable">無安定 (発振)</string>
+    <string name="timer_monostable">単安定 (ワンショット)</string>
+    <string name="advisor_topic_resistor">E系列代替</string>
+    <string name="advisor_topic_thermal">熱・定格ディレーティング</string>
+    <string name="advisor_topic_timer_filter">555・RCフィルタ調整</string>
+    <string name="advisor_topic_pcb_power">PCB配線・バッテリー</string>
+    <string name="advisor_source_gemini">Gemini AI ロジック</string>
+    <string name="advisor_source_offline">オフライン実験ヒューリスティック</string>
+    <string name="advisor_source_local_preview">ローカルプレビュー推論</string>
+    <string name="auth_provider_none">オフライン</string>
+    <string name="auth_provider_local_preview">プレビューセッション</string>
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">メール</string>
+    <string name="wattage_1_16">1/16 W (0402 SMD)</string>
+    <string name="wattage_1_10">1/10 W (0603 SMD)</string>
+    <string name="wattage_1_8">1/8 W (0805 SMD)</string>
+    <string name="wattage_1_4">1/4 W (アキシャル / 1206)</string>
+    <string name="wattage_1_2">1/2 W (アキシャル)</string>
+    <string name="wattage_1">1 W (パワー皮膜)</string>
+    <string name="wattage_2">2 W (酸化金属皮膜)</string>
+    <string name="wattage_5">5 W (巻線)</string>
+    <string name="wattage_10_plus">10 W+ (放熱器付)</string>
+    <string name="wattage_na">該当なし</string>
+
+    <!-- Resistor Screen -->
+    <string name="resistor_onboarding_tip" formatted="false">抵抗本体のカラー帯または下のチップをタップすると即座に計算します。100%オフライン・広告なし。</string>
+    <string name="resistor_cd_dismiss_tip">ヒントを閉じる</string>
+    <string name="resistor_cd_save">計算結果をベンチに保存</string>
+    <string name="resistor_ppm_suffix"> • %1$d ppm/°C</string>
+    <string name="resistor_band_chip_label">帯%1$d: %2$s</string>
+    <string name="resistor_band_palette_title">第%1$d帯 — %2$s</string>
+    <string name="resistor_reverse_title">抵抗値からカラーコード逆引き</string>
+    <string name="resistor_reverse_label">オーム (例: 4.7k, 220, 1M)</string>
+    <string name="resistor_reverse_find">検索</string>
+    <string name="resistor_standard_series_title">最寄りの E系列 標準値</string>
+    <string name="resistor_series_pill_label">%1$s (%2$s)</string>
+    <string name="resistor_error_invalid">有効な抵抗値を入力してください (例: 4.7k, 220, 1M)</string>
+    <string name="resistor_error_range">カラー帯の標準範囲外です (0.1 Ω – 999 GΩ)</string>
+    <string name="resistor_saved_banner">%1$s をベンチに保存しました</string>
+    <string name="resistor_canvas_cd">カラー帯 %2$s を持つ対話型 %1$s アキシャル抵抗</string>
+
+    <!-- SMD Screen -->
+    <string name="smd_presets_title">クイック SMD プリセット (3桁, 4桁, R表記, EIA-96)</string>
+    <string name="smd_input_label">SMD 表示 (例: 472, 4R7, 01C, 1002)</string>
+    <string name="smd_invalid_hint">有効な3桁 (472)、4桁 (1002)、R表記 (4R7)、または EIA-96 (01C) コードを入力してください。</string>
+    <string name="smd_cd_save">SMD値をベンチに保存</string>
+    <string name="smd_metric_format">形式</string>
+    <string name="smd_metric_tolerance">許容差</string>
+    <string name="smd_eia96_ref_title" formatted="false">EIA-96 1% 乗数記号 (96種対応表)</string>
+    <string name="smd_saved_banner">SMD %1$s をベンチに保存しました</string>
+    <string name="smd_canvas_cd">%1$s と印字された SMD チップ抵抗</string>
+
+    <!-- Calc Screen -->
+    <string name="calc_tool_ohms_law">オームの法則</string>
+    <string name="calc_tool_series_parallel">直列/並列</string>
+    <string name="calc_tool_led">LED</string>
+    <string name="calc_tool_divider">分圧</string>
+    <string name="calc_tool_pcb_battery">PCB・電池</string>
+    <string name="calc_gate_divider_title">分圧回路 E系列オプティマイザ</string>
+    <string name="calc_gate_divider_desc" formatted="false">誤差%が最小で静止電流を抑えた最適な E12/E24/E96 抵抗ペアを探索します。</string>
+    <string name="calc_gate_pcb_title">IPC-2221 基板配線幅 &amp; 電池駆動時間</string>
+    <string name="calc_gate_pcb_desc">外層/内層の銅箔パターン幅、ビア電流容量、間欠動作時のバッテリー持続時間を算出します。</string>
+    <string name="ohms_title">オームの法則 &amp; 電力ソルバ (2項目入力)</string>
+    <string name="ohms_label_voltage">電圧 (V)</string>
+    <string name="ohms_label_current">電流 (mA)</string>
+    <string name="ohms_label_resistance">抵抗 (Ω/k)</string>
+    <string name="ohms_label_power">電力 (W)</string>
+    <string name="ohms_hint_enter_two">V, I, R, P のうち正の値を2つ入力してください。</string>
+    <string name="ohms_metric_voltage">電圧</string>
+    <string name="ohms_metric_current">電流</string>
+    <string name="ohms_metric_resistance">抵抗</string>
+    <string name="ohms_metric_power">電力</string>
+    <string name="ohms_metric_recommended_rating">推奨定格 (2倍マージン)</string>
+    <string name="sp_title_capacitors">コンデンサ (µF)</string>
+    <string name="sp_title_resistors">抵抗器 (Ω)</string>
+    <string name="sp_cap_mode">コンデンサモード</string>
+    <string name="sp_values_label">値 (例: 1000, 2200, 4700)</string>
+    <string name="sp_metric_series">直列合成値</string>
+    <string name="sp_metric_parallel">並列合成値</string>
+    <string name="led_title">LED 電流制限抵抗</string>
+    <string name="led_label_vs">電源 Vs (V)</string>
+    <string name="led_label_vf">順電圧 Vf (V)</string>
+    <string name="led_label_if">電流 If (mA)</string>
+    <string name="led_label_count">直列LED数</string>
+    <string name="led_preset_red">赤 2.0V</string>
+    <string name="led_preset_green">緑 2.2V</string>
+    <string name="led_preset_white">白 3.2V</string>
+    <string name="led_metric_nearest_e24">最寄り E24</string>
+    <string name="led_metric_exact_r">理論抵抗 R</string>
+    <string name="led_metric_actual_i">実電流 I</string>
+    <string name="led_metric_wattage">推奨電力</string>
+    <string name="led_save_button">LED仕様を保存</string>
+    <string name="led_warning_under_voltage">電源電圧 (%1$s) は LED 順方向降下合計 (%2$s) より高くする必要があります。</string>
+    <string name="led_warning_low_headroom">電圧余裕小 (&lt; 0.5 V): 電源変動に対して LED 電流が敏感になります。</string>
+    <string name="div_label_vin">入力 Vin (V)</string>
+    <string name="div_label_vout">目標 Vout (V)</string>
+    <string name="div_empty_hint">標準抵抗ペアを計算するには Vin &gt; 目標 Vout &gt; 0 を入力してください。</string>
+    <string name="div_match_vout_format">Vout: %1$s (誤差 %2$s) • Iq: %3$s</string>
+    <string name="div_save_button">最適ペアを保存</string>
+    <string name="pcb_card_title">IPC-2221 配線幅 &amp; ビア</string>
+    <string name="pcb_label_current">電流 (A)</string>
+    <string name="pcb_label_rise">温度上昇 (°C)</string>
+    <string name="pcb_label_copper">銅厚 (oz)</string>
+    <string name="pcb_metric_external">外層パターン</string>
+    <string name="pcb_metric_internal">内層パターン</string>
+    <string name="pcb_metric_via">0.3 mm スルーホールビア容量</string>
+    <string name="pcb_save_button">PCB仕様を保存</string>
+    <string name="batt_card_title" formatted="false">電池駆動時間シミュレータ (実効85%)</string>
+    <string name="batt_label_cap">容量 (mAh)</string>
+    <string name="batt_label_active">動作 (mA)</string>
+    <string name="batt_label_sleep">スリープ (mA)</string>
+    <string name="batt_label_duty" formatted="false">稼働率 (%)</string>
+    <string name="batt_metric_hours">駆動時間 (時間)</string>
+    <string name="batt_metric_days">駆動時間 (日)</string>
+    <string name="batt_save_button">電池仕様を保存</string>
+    <string name="calc_saved_banner">%1$s の計算結果をベンチに保存しました</string>
+    <string name="calc_saved_battery_banner">電池駆動時間をベンチに保存しました</string>
+
+    <!-- Lab Screen & Pinouts -->
+    <string name="lab_tab_pinouts">ピン配置</string>
+    <string name="lab_tab_simulator">555・フィルタ</string>
+    <string name="lab_tab_ai_advisor">AIアドバイザ</string>
+    <string name="lab_gate_sim_title">555タイマー &amp; RC/RLC オシロスコープ</string>
+    <string name="lab_gate_sim_desc">無安定/単安定波形（出力＋コンデンサ電圧）および RC/RL/LC ボード線図をリアルタイム描画します。</string>
+    <string name="lab_gate_ai_title">AI 回路・部品選定アドバイザ</string>
+    <string name="lab_gate_ai_desc">E系列代替、熱ディレーティング、555/RC定数調整を提案（Play版はGemini、FOSS版はローカル推論）。</string>
+    <string name="pinout_search_label">ピン配置を検索 (555, LM317, 7805, MOSFET, ESP32)</string>
+    <string name="pinout_empty_match">\"%1$s\" に一致するカードがありません。555, LM317, MOSFET, ESP32 を試してください。</string>
+    <string name="timer_555_title">555タイマー・オシロスコープ</string>
+    <string name="timer_label_r1">R1 (Ω/k)</string>
+    <string name="timer_label_r2">R2 (Ω/k)</string>
+    <string name="timer_label_c">C (µF)</string>
+    <string name="timer_legend">緑: Pin 3 OUT  |  水色: Pin 2/6 Vcap  |  金: 1/3 &amp; 2/3 Vcc</string>
+    <string name="timer_metric_freq">周波数</string>
+    <string name="timer_metric_duty">デューティ</string>
+    <string name="timer_metric_thigh">T-High</string>
+    <string name="timer_metric_tlow">T-Low</string>
+    <string name="timer_save_button">555設定を保存</string>
+    <string name="timer_canvas_cd">555タイマー出力方形波とコンデンサ電圧オシロスコープ</string>
+    <string name="filter_bode_title">RC / RL / LC フィルタ ボード線図</string>
+    <string name="filter_label_r">R (Ω/k)</string>
+    <string name="filter_label_c">C (nF)</string>
+    <string name="filter_label_l">L (mH)</string>
+    <string name="filter_metric_cutoff">遮断周波数 / f0</string>
+    <string name="filter_metric_tau">時定数 Tau (τ)</string>
+    <string name="filter_save_button">フィルタ仕様を保存</string>
+    <string name="filter_canvas_cd">フィルタ ボード線図ゲイン応答グラフ</string>
+    <string name="advisor_engine_cloud">エンジン: Firebase AI Logic (Gemini) + オフライン代替</string>
+    <string name="advisor_engine_offline" formatted="false">エンジン: 100% オフライン実験ヒューリスティック (通信不要)</string>
+    <string name="advisor_label_target">目標値 (例: 3.75k, 220, 1kHz)</string>
+    <string name="advisor_label_notes">回路メモ (電源レール, パッケージ, 許容差)</string>
+    <string name="advisor_btn_analyze">回路を解析</string>
+    <string name="lab_saved_timer_banner">555タイマー結果をベンチに保存しました</string>
+    <string name="lab_saved_filter_banner">フィルタ・ボード線図結果をベンチに保存しました</string>
+
+    <!-- Pinout Catalog -->
+    <string name="pinout_ne555_title">NE555 / LM555 タイマーIC</string>
+    <string name="pinout_ne555_summary">高精度無安定発振器 &amp; 単安定パルス発生器。</string>
+    <string name="pinout_ne555_p1">グランド基準 (0 V)</string>
+    <string name="pinout_ne555_p2">トリガ入力 (&lt; 1/3 Vcc で動作)</string>
+    <string name="pinout_ne555_p3">プッシュプル出力段</string>
+    <string name="pinout_ne555_p4">負論理リセット (未使用時は Vcc に接続)</string>
+    <string name="pinout_ne555_p5">制御電圧 (10 nF で GND へデカップリング)</string>
+    <string name="pinout_ne555_p6">スレッショルド入力 (&gt; 2/3 Vcc でリセット)</string>
+    <string name="pinout_ne555_p7">オープンコレクタ放電トランジスタ</string>
+    <string name="pinout_ne555_p8">正電源 (+4.5 V ～ +16 V)</string>
+    <string name="pinout_lm317_title">LM317 可変電圧レギュレータ</string>
+    <string name="pinout_lm317_summary">1.25 V ～ 37 V リニア正電圧レギュレータ (Vout = 1.25 × (1 + R2/R1)).</string>
+    <string name="pinout_lm317_p1">調整ピン (Vout より 1.25 V 低い)</string>
+    <string name="pinout_lm317_p2">安定化出力 (放熱タブと導通)</string>
+    <string name="pinout_lm317_p3">非安定 DC 入力 (Vin &gt;= Vout + 2.5 V)</string>
+    <string name="pinout_78xx_title">7805 / 78xx 固定三端子レギュレータ</string>
+    <string name="pinout_78xx_summary">固定出力正電圧レギュレータ (+5 V, +9 V, +12 V)。</string>
+    <string name="pinout_78xx_p1">入力電圧 (0.33 µF バイパスコンデンサを GND へ)</string>
+    <string name="pinout_78xx_p2">グランド基準 (放熱タブと導通)</string>
+    <string name="pinout_78xx_p3">固定安定化出力 (0.1 µF コンデンサを GND へ)</string>
+    <string name="pinout_mosfet_title">Nチャネル MOSFET (IRLZ44N / IRF540)</string>
+    <string name="pinout_mosfet_summary">ロジックレベルまたは電力用ローサイドスイッチング MOSFET (G-D-S)。</string>
+    <string name="pinout_mosfet_p1">ゲート — 電圧制御入力 (高インピーダンス)</string>
+    <string name="pinout_mosfet_p2">ドレイン — 負荷のローサイドに接続 (タブ)</string>
+    <string name="pinout_mosfet_p3">ソース — システム GND に接続</string>
+    <string name="pinout_esp32_title">ESP32 DevKitC クイックヘッダ</string>
+    <string name="pinout_esp32_summary">3.3 V ロジック Wi-Fi/BLE MCU — 起動時のストラップピンに注意。</string>
+    <string name="pinout_esp32_p1">既定 I2C データ (4.7 kΩ で 3.3 V にプルアップ)</string>
+    <string name="pinout_esp32_p2">既定 I2C クロック (4.7 kΩ で 3.3 V にプルアップ)</string>
+    <string name="pinout_esp32_p3">VSPI クロック</string>
+    <string name="pinout_esp32_p4">VSPI マスタ出力</string>
+    <string name="pinout_esp32_p5">VSPI マスタ入力</string>
+    <string name="pinout_esp32_p6">入力専用ピン (内部プルアップなし)</string>
+    <string name="pinout_arduino_title">Arduino Uno / Nano ヘッダ</string>
+    <string name="pinout_arduino_summary">I2C, SPI, UART, PWM 用の定番 5 V プロトタイピングピン。</string>
+    <string name="pinout_arduino_p1">ハードウェア UART (USB 書込時は外す)</string>
+    <string name="pinout_arduino_p2">8ビット タイマー PWM 出力 (~490 / 980 Hz)</string>
+    <string name="pinout_arduino_p3">SS(10), MOSI(11), MISO(12), SCK(13)</string>
+    <string name="pinout_arduino_p4">SDA (A4) および SCL (A5)</string>
+    <string name="pinout_arduino_p5">基板上 5 V LDO への未安定入力</string>
+
+    <!-- Bench Screen & ViewModel -->
+    <string name="bench_gate_bom_title">プロジェクト BOM ノート &amp; CSV/PDF エクスポート</string>
+    <string name="bench_gate_bom_desc">部品表（RefDes, 定数, パッケージ, 数量）を管理し、オフラインで CSV や回路仕様 PDF を出力します。</string>
+    <string name="bench_bom_title">プロジェクト BOM ノート</string>
+    <string name="bench_bom_label_project">案件</string>
+    <string name="bench_bom_label_refdes">RefDes</string>
+    <string name="bench_bom_label_value">定数</string>
+    <string name="bench_bom_label_pkg">形状</string>
+    <string name="bench_bom_label_qty">数量</string>
+    <string name="bench_bom_btn_add">部品追加</string>
+    <string name="bench_bom_btn_csv">CSV</string>
+    <string name="bench_bom_btn_pdf">PDF</string>
+    <string name="bench_bom_empty">BOM 部品がまだありません。「部品追加」から CSV/PDF 出力用の部品を登録してください。</string>
+    <string name="bench_bom_cd_delete">BOM項目を削除</string>
+    <string name="bench_saved_calcs_title">保存済みの計算 (%1$d)</string>
+    <string name="bench_saved_calcs_empty">抵抗、SMD、オームの法則、LED、555 の計算をブックマークしてオフライン履歴を作成しましょう。</string>
+    <string name="bench_saved_calcs_cd_delete">計算を削除</string>
+    <string name="bench_settings_card_title">ベンチ &amp; アカウント</string>
+    <string name="bench_account_summary_foss" formatted="false">オフラインローカル保存 (100% FOSS)</string>
+    <string name="bench_account_summary_play_offline">オフラインローカルモード • クラウド同期は任意</string>
+    <string name="bench_btn_settings">設定</string>
+    <string name="bench_btn_pro_plan">Proプラン</string>
+    <string name="bench_btn_plans">プラン</string>
+    <string name="bench_status_pro_activated_live">OhmBench Pro (%1$s) が有効化されました。</string>
+    <string name="bench_status_pro_activated_preview">OhmBench Pro (%1$s) プレビューを解除しました。Play ストア課金は近日公開予定です。</string>
+    <string name="bench_status_restore_success">OhmBench Pro の購入情報を復元しました。</string>
+    <string name="bench_status_restore_none">この端末で有効な Play ストア購入が見つかりませんでした。</string>
+    <string name="bench_export_bom_added">%1$s (%2$s) を BOM に追加しました</string>
+    <string name="bench_status_cleared">この端末の保存済み計算と BOM 部品を削除しました。</string>
+    <string name="bench_export_csv_done">CSV 出力完了 (%1$d行): %2$s</string>
+    <string name="bench_export_csv_chooser">BOM CSV をエクスポート</string>
+    <string name="bench_export_pdf_done">回路仕様 PDF 作成完了: %1$s</string>
+    <string name="bench_export_pdf_chooser">回路仕様 PDF をエクスポート</string>
+    <string name="bench_export_json_done">ローカルバックアップ出力完了: %1$s</string>
+    <string name="bench_export_json_chooser">OhmBench バックアップを出力</string>
+    <string name="bench_auth_reset_sent">%1$s へパスワード再設定リンクを送信しました。受信箱をご確認ください。</string>
+    <string name="bench_auth_reset_failed">再設定メールを送信できませんでした。</string>
+    <string name="bench_sync_up_to_date">クラウドバックアップは最新です。</string>
+    <string name="bench_sync_failed">現在同期できません。</string>
+    <string name="bench_signout_done">サインアウトしました。ローカルのベンチデータは端末に安全に保持されます。</string>
+    <string name="bench_reauth_google_failed">Google 認証に失敗しました。</string>
+    <string name="bench_reauth_password_failed">パスワード認証に失敗しました。</string>
+    <string name="bench_delete_done_all">アカウント、クラウドバックアップ、ローカルデータを完全に削除しました。</string>
+    <string name="bench_delete_done_cloud">クラウドアカウントを削除しました。ローカルの部品データは端末に安全に保持されます。</string>
+    <string name="bench_signin_success">%1$s としてサインインしました。</string>
+    <string name="bench_signin_failed">現在サインインできません。</string>
+    <string name="share_app_text">オームベンチをチェック — オフライン抵抗・SMDデコーダー、オームの法則、555タイマー &amp; PCBベンチ: %1$s</string>
+    <string name="share_app_chooser">OhmBench を共有</string>
+    <string name="feedback_email_subject">OhmBench フィードバック (v%1$s - %2$s)</string>
+
+    <!-- Settings & Dialogs -->
+    <string name="settings_title">設定 &amp; アカウント</string>
+    <string name="settings_account_title">アカウント &amp; クラウド同期</string>
+    <string name="settings_foss_title" formatted="false">100% オフライン FOSS 版</string>
+    <string name="settings_foss_desc">ネットワーク権限やクラウドサーバーを一切使用しません。下のローカル JSON/CSV/PDF バックアップをご利用ください。</string>
+    <string name="settings_signed_out_desc">Google またはメールで任意サインインすると、計算結果・BOMリスト・設定を専用クラウドにバックアップできます。</string>
+    <string name="settings_btn_sign_in">サインイン / アカウント作成</string>
+    <string name="settings_btn_syncing">同期中...</string>
+    <string name="settings_btn_sync_now">今すぐ同期</string>
+    <string name="settings_btn_log_out">ログアウト</string>
+    <string name="settings_btn_delete_account">アカウント削除</string>
+    <string name="settings_sub_title">サブスクリプション &amp; プラン</string>
+    <string name="settings_sub_desc_pro">OhmBench Pro 有効 — すべてのオシロシミュレータ、分圧最適化、BOM出力、AIアドバイザが利用可能。</string>
+    <string name="settings_sub_desc_free">現在のプラン: Free Core (広告なし)。Proシミュレータ、BOM PDF/CSV出力、料金プランを確認できます。</string>
+    <string name="settings_btn_manage_plan">プラン管理と機能比較</string>
+    <string name="settings_prefs_title">アプリ設定</string>
+    <string name="settings_prefs_theme">テーマ</string>
+    <string name="settings_prefs_dynamic_title">Material You ダイナミックカラー</string>
+    <string name="settings_prefs_dynamic_desc">標準のソルダーマスク配色の代わりに Android 12+ の壁紙カラーを使用</string>
+    <string name="settings_prefs_haptics_title">触覚フィードバック (ハプティクス)</string>
+    <string name="settings_prefs_haptics_desc">抵抗帯やカラー見本をタップした際に微細な振動を返します</string>
+    <string name="settings_prefs_defaults">既定の抵抗帯数 &amp; E系列</string>
+    <string name="settings_data_title">データ &amp; プライバシー</string>
+    <string name="settings_export_json_title">ローカルバックアップ出力 (JSON)</string>
+    <string name="settings_export_json_desc">すべての計算履歴と BOM 部品を保存または共有</string>
+    <string name="settings_clear_data_title">ローカル計算 &amp; BOM を消去</string>
+    <string name="settings_clear_data_desc">端末内の保存履歴と BOM 項目を削除</string>
+    <string name="settings_privacy_title">プライバシーポリシー</string>
+    <string name="settings_privacy_desc">OhmBench がローカルおよびクラウドデータを保護する方法</string>
+    <string name="settings_terms_title">利用規約</string>
+    <string name="settings_terms_desc">Apache 2.0 ライセンスと技術的免責事項</string>
+    <string name="settings_about_title">アプリ情報 &amp; 応援</string>
+    <string name="settings_star_github">GitHub でスターを付ける</string>
+    <string name="settings_rate_app">OhmBench を評価する</string>
+    <string name="settings_star_github_desc">ソースコードとリリースを見る</string>
+    <string name="settings_rate_app_desc">個人開発のオープンソースツールを応援</string>
+    <string name="settings_share_title">OhmBench を共有</string>
+    <string name="settings_share_desc">同級生・研究室・メイカー仲間にリンクを共有</string>
+    <string name="settings_feedback_title">フィードバックを送信</string>
+    <string name="settings_feedback_desc">バグ報告や新しい計算ツールのリクエスト</string>
+    <string name="settings_version_title">バージョン %1$s (%2$s)</string>
+    <string name="settings_version_desc">タップしてオープンソースライセンスを表示</string>
+    <string name="settings_dev_title">開発者 &amp; プレビュー</string>
+    <string name="settings_dev_desc">Play 課金公開前に Free・Pro 機能をテスト</string>
+    <string name="settings_cd_collapse">折りたたむ</string>
+    <string name="settings_cd_expand">展開</string>
+    <string name="settings_pro_preview_title">Pro プレビューモード</string>
+    <string name="settings_pro_preview_desc">Free &lt;-&gt; Pro プレビューを切り替えて 555/分圧/PCB/BOM/AI をテスト</string>
+    <string name="settings_channel_version_code">チャネル: %1$s • VersionCode: %2$d</string>
+    <string name="sync_status_syncing">同期中...</string>
+    <string name="sync_status_paused">同期一時停止</string>
+    <string name="sync_status_offline">オフラインのみ</string>
+    <string name="sync_status_synced_time">同期済み %1$s</string>
+    <string name="sync_status_synced">同期済み</string>
+    <string name="sync_status_ready">同期準備完了</string>
+    <string name="dialog_logout_title">クラウド同期からログアウトしますか？</string>
+    <string name="dialog_logout_body">保存された計算履歴と BOM 部品はこの端末に安全に残ります。再サインインするまで同期は停止します。</string>
+    <string name="dialog_logout_confirm">ログアウト</string>
+    <string name="dialog_clear_title">ローカルデータを消去しますか？</string>
+    <string name="dialog_clear_body">端末に保存されたすべての計算履歴と BOM 部品を完全に削除します。必要なら先に JSON バックアップを出力してください。</string>
+    <string name="dialog_clear_confirm">データを消去</string>
+    <string name="dialog_delete1_title">OhmBench アカウントを削除しますか？</string>
+    <string name="dialog_delete1_body">アカウントを削除すると、ログイン情報と OhmBench サーバー上の同期バックアップがすべて完全に削除されます。</string>
+    <string name="dialog_delete1_checkbox">この端末に保存された計算履歴と BOM も消去する</string>
+    <string name="dialog_delete_final_title">完全削除の確認</string>
+    <string name="dialog_delete_final_body">この操作は取り消せません。クラウドアカウントと同期データは完全に消去され、オフラインモードに戻ります。</string>
+    <string name="dialog_delete_final_busy">削除中...</string>
+    <string name="dialog_delete_final_confirm">完全に削除</string>
+    <string name="dialog_reauth_title">削除のため再認証してください</string>
+    <string name="dialog_reauth_prompt">セキュリティのため、削除前にアカウント (%1$s) を確認してください。</string>
+    <string name="dialog_reauth_password_label">現在のパスワード</string>
+    <string name="dialog_reauth_google">Google で確認</string>
+    <string name="dialog_reauth_email">確認して削除</string>
+    <string name="legal_privacy_policy">プライバシーポリシー</string>
+    <string name="legal_terms_of_service">利用規約</string>
+    <string name="legal_open_source_licenses">オープンソースライセンス</string>
+    <string name="legal_privacy_body_foss" formatted="false">OhmBench FOSS はインターネット権限ゼロ・解析ゼロ・広告ゼロで 100% オフライン動作します。すべてのデータは端末内の Room と DataStore にのみ保存されます。エクスポート (JSON, CSV, PDF) はユーザーが共有操作した時のみ実行されます。</string>
+    <string name="legal_privacy_body_play">OhmBench はオフラインファーストかつ広告なしです。主要計算機能はアカウントや通信なしで利用できます。\n\n任意クラウド同期: Google またはメールでサインインすると、計算履歴・BOM・設定がユーザーID専用の分離データベースに保存されます。AIアドバイザの入力は「解析」をタップした時のみ Firebase AI Logic に送信されます。\n\nデータ削除: 設定 -&gt; アカウント &amp; クラウド同期 からいつでも JSON エクスポート、ログアウト、アカウント完全削除が可能です。</string>
+    <string name="legal_terms_body">OhmBench は Apache 2.0 ライセンスに基づく技術計算支援ツールです。実機製造前には必ず許容差、熱損失、絶縁距離、IPC-2221 配線定格をご自身で検証してください。\n\n任意のサブスクリプションは Google Play で管理されます。</string>
+    <string name="legal_licenses_body">OhmBench は Apache License 2.0 で提供されるオープンソースソフトウェアです。\n\n• Jetpack Compose, Material 3, Room, DataStore &amp; Glance (Apache 2.0)\n• Kotlin &amp; Kotlinx Serialization / Coroutines (Apache 2.0)\n• Space Grotesk, IBM Plex Sans &amp; IBM Plex Mono フォント (SIL Open Font License 1.1)</string>
+
+    <!-- Subscription Screen -->
+    <string name="sub_screen_title">OhmBench プラン</string>
+    <string name="sub_status_pro">OhmBench Pro 有効</string>
+    <string name="sub_status_free">OhmBench 無料版</string>
+    <string name="sub_status_pro_desc">すべての Pro 計算機、555/ボード線図シミュレータ、BOM CSV/PDF 出力、AI アドバイザが利用可能です。</string>
+    <string name="sub_status_free_desc">抵抗、SMD/EIA-96、オームの法則、LED、ピン配置は広告なしで永久無料。高精度シミュレータと BOM 出力にはアップグレードをご検討ください。</string>
+    <string name="sub_compare_title">無料版 vs OhmBench Pro</string>
+    <string name="sub_compare_free_header">無料コア (永久に広告なし)</string>
+    <string name="sub_compare_pro_header">OHMBENCH PRO</string>
+    <string name="sub_free_f1">4・5・6本帯アキシャル抵抗デコーダー + 逆引き検索</string>
+    <string name="sub_free_f2">SMD 3/4桁, R表記 &amp; 96種 EIA-96 デコーダー</string>
+    <string name="sub_free_f3">オームの法則, 直列/並列 R-C &amp; LED抵抗計算</string>
+    <string name="sub_free_f4">オフライン ピン配置カード (555, LM317, MOSFET, ESP32)</string>
+    <string name="sub_pro_f1">分圧回路 E12/E24/E96 最適抵抗ペア探索</string>
+    <string name="sub_pro_f2">555タイマー無安定/単安定 &amp; RC/RL/LC ボード線図オシロ</string>
+    <string name="sub_pro_f3">IPC-2221 PCB配線幅・ビア電流・電池駆動時間計算</string>
+    <string name="sub_pro_f4">CSV &amp; 印刷用回路仕様 PDF 出力対応 BOM ノート</string>
+    <string name="sub_pro_f5">AI 回路アドバイザ (Play版は Gemini / FOSS版はローカル推論)</string>
+    <string name="sub_choose_plan">プランを選択</string>
+    <string name="sub_plan_monthly_title">月額ラボ</string>
+    <string name="sub_plan_monthly_price">$2.99 / 月</string>
+    <string name="sub_plan_monthly_sub">いつでも解約可能な月額プラン</string>
+    <string name="sub_plan_yearly_title">年額ベンチ</string>
+    <string name="sub_plan_yearly_price">$19.99 / 年</string>
+    <string name="sub_plan_yearly_sub">全 Pro 機能を年額でお得に利用</string>
+    <string name="sub_plan_yearly_badge" formatted="false">44% お得</string>
+    <string name="sub_plan_lifetime_title">買い切りライセンス</string>
+    <string name="sub_plan_lifetime_price">$39.99 買い切り</string>
+    <string name="sub_plan_lifetime_sub">継続課金なしの永久アンロック</string>
+    <string name="sub_plan_lifetime_badge">一番お得</string>
+    <string name="sub_btn_unlocked">OhmBench Pro 解除済み</string>
+    <string name="sub_btn_continue_with">%1$s で続行</string>
+    <string name="sub_btn_restore">購入を復元</string>
+    <string name="sub_btn_manage_play">Play で管理</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_cloud">ベンチクラウド同期</string>
+    <string name="auth_title_offline">オフラインプライバシー</string>
+    <string name="auth_btn_continue_offline">オフラインで続行 (登録不要)</string>
+    <string name="auth_btn_return_workbench">ベンチに戻る</string>
+    <string name="auth_hero_title_cloud">計算履歴と BOM を同期</string>
+    <string name="auth_hero_title_offline" formatted="false">100% オフライン FOSS ベンチ</string>
+    <string name="auth_hero_desc_cloud">任意の分離クラウドバックアップにより、保存した計算や BOM 部品、設定を Android 端末間で同期できます。基本計算はいつでもオフラインで動作します。</string>
+    <string name="auth_hero_desc_offline">このオープンソース版はネットワーク権限やクラウドアカウントを一切持ちません。データは端末内にのみ安全に保存されます。</string>
+    <string name="auth_btn_create_cloud">クラウドアカウント作成</string>
+    <string name="auth_btn_sign_in_email">メールでサインイン</string>
+    <string name="auth_btn_google">Google で続行</string>
+    <string name="auth_divider_or_email">またはメールで</string>
+    <string name="auth_label_name">表示名 (任意)</string>
+    <string name="auth_label_email">メールアドレス</string>
+    <string name="auth_label_password_create">パスワード (6文字以上)</string>
+    <string name="auth_label_password">パスワード</string>
+    <string name="auth_cd_hide_password">パスワードを隠す</string>
+    <string name="auth_cd_show_password">パスワードを表示</string>
+    <string name="auth_btn_forgot_password">パスワードをお忘れですか？</string>
+    <string name="auth_tab_sign_in">サインイン</string>
+    <string name="auth_tab_create_account">新規作成</string>
+    <string name="auth_preview_env_note">プレビュー環境: 同期・ログアウト・アカウント削除フローをテストするためのローカルセッションでサインインします。</string>
+    <string name="auth_foss_card_title">クラウドなし・トラッカーなし</string>
+    <string name="auth_foss_card_desc">OhmBench FOSS はすべてのクラウド SDK と通信権限を排除しています。ファイル移動にはベンチ・設定の JSON バックアップや CSV/PDF 出力をご利用ください。</string>
+    <string name="auth_reset_title">パスワード再設定</string>
+    <string name="auth_reset_desc">再設定リンクを受け取るアカウントのメールアドレスを入力してください。</string>
+    <string name="auth_reset_send">再設定リンクを送信</string>
+</resources>

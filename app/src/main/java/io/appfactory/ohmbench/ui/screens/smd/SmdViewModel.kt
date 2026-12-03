@@ -2,10 +2,12 @@ package io.appfactory.ohmbench.ui.screens.smd
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.data.repository.BenchRepository
 import io.appfactory.ohmbench.domain.engine.EngineeringFormat
 import io.appfactory.ohmbench.domain.engine.SmdResistorEngine
 import io.appfactory.ohmbench.domain.model.SmdDecodeResult
+import io.appfactory.ohmbench.ui.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,7 +17,7 @@ import kotlinx.coroutines.launch
 data class SmdUiState(
     val codeInput: String = "472",
     val result: SmdDecodeResult? = SmdResistorEngine.decode("472"),
-    val savedBanner: String? = null,
+    val savedBanner: UiText? = null,
 )
 
 class SmdViewModel(private val benchRepository: BenchRepository) : ViewModel() {
@@ -42,7 +44,9 @@ class SmdViewModel(private val benchRepository: BenchRepository) : ViewModel() {
                 title = "SMD ${decoded.normalizedCode} = $formatted",
                 summary = "${decoded.format.label} • ${decoded.toleranceHint}",
             )
-            _uiState.update { it.copy(savedBanner = "Saved SMD ${decoded.normalizedCode} to Bench") }
+            _uiState.update {
+                it.copy(savedBanner = UiText.Resource(R.string.smd_saved_banner, decoded.normalizedCode))
+            }
         }
     }
 }

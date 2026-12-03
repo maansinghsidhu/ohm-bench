@@ -43,8 +43,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.domain.engine.EngineeringFormat
 import io.appfactory.ohmbench.domain.engine.ResistorEngine
 import io.appfactory.ohmbench.domain.model.BandCount
@@ -123,7 +125,7 @@ private fun OnboardingBenchBanner(onDismiss: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                text = "Tap any band on the resistor body or chips below to decode instantly. 100% offline, zero ads.",
+                text = stringResource(R.string.resistor_onboarding_tip),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.weight(1f),
@@ -134,7 +136,7 @@ private fun OnboardingBenchBanner(onDismiss: () -> Unit) {
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Close,
-                    contentDescription = "Dismiss tip",
+                    contentDescription = stringResource(R.string.resistor_cd_dismiss_tip),
                     tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
             }
@@ -153,7 +155,7 @@ private fun BandCountSelector(selected: BandCount, onSelect: (BandCount) -> Unit
                 modifier = Modifier.testTag("band_count_${count.count}"),
             ) {
                 Text(
-                    text = count.label,
+                    text = stringResource(count.labelRes),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -197,7 +199,7 @@ private fun ResistorReadoutCard(
                     val rangeText =
                         "${EngineeringFormat.formatResistance(result.minOhms)} – " +
                             EngineeringFormat.formatResistance(result.maxOhms)
-                    val ppmSuffix = result.tempCoPpm?.let { " • $it ppm/°C" }.orEmpty()
+                    val ppmSuffix = result.tempCoPpm?.let { stringResource(R.string.resistor_ppm_suffix, it) }.orEmpty()
                     Text(
                         text = "$rangeText$ppmSuffix",
                         style = MonoCaptionStyle,
@@ -212,7 +214,7 @@ private fun ResistorReadoutCard(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.BookmarkAdd,
-                        contentDescription = "Save calculation to bench",
+                        contentDescription = stringResource(R.string.resistor_cd_save),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }
@@ -234,7 +236,7 @@ private fun ResistorReadoutCard(
 
             uiState.savedBannerMessage?.let { msg ->
                 Text(
-                    text = msg,
+                    text = msg.asString(),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
@@ -273,7 +275,11 @@ private fun ResistorBandChipsRow(
                 },
                 label = {
                     Text(
-                        text = "B${idx + 1}: ${color.displayName}",
+                        text = stringResource(
+                            R.string.resistor_band_chip_label,
+                            idx + 1,
+                            stringResource(color.displayNameRes),
+                        ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -294,7 +300,7 @@ private fun BandColorPaletteCard(
 ) {
     val haptics = LocalHapticFeedback.current
     val validColors = ResistorEngine.validColorsForBand(bandCount, selectedBandIndex)
-    val roleLabel = ResistorEngine.bandRoleLabel(bandCount, selectedBandIndex)
+    val roleLabel = stringResource(ResistorEngine.bandRoleLabelRes(bandCount, selectedBandIndex))
 
     SilkscreenCard {
         Column(
@@ -302,7 +308,7 @@ private fun BandColorPaletteCard(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = "Band ${selectedBandIndex + 1} — $roleLabel",
+                text = stringResource(R.string.resistor_band_palette_title, selectedBandIndex + 1, roleLabel),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -335,7 +341,7 @@ private fun BandColorPaletteCard(
                         },
                     ) {
                         Text(
-                            text = color.displayName,
+                            text = stringResource(color.displayNameRes),
                             color = textColor,
                             style = MaterialTheme.typography.labelLarge,
                             maxLines = 1,
@@ -350,14 +356,19 @@ private fun BandColorPaletteCard(
 }
 
 @Composable
-private fun ReverseLookupCard(input: String, error: String?, onInputChange: (String) -> Unit, onApply: () -> Unit) {
+private fun ReverseLookupCard(
+    input: String,
+    error: io.appfactory.ohmbench.ui.UiText?,
+    onInputChange: (String) -> Unit,
+    onApply: () -> Unit,
+) {
     SilkscreenCard {
         Column(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = "Reverse Value-to-Color Lookup",
+                text = stringResource(R.string.resistor_reverse_title),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -370,7 +381,13 @@ private fun ReverseLookupCard(input: String, error: String?, onInputChange: (Str
                 OutlinedTextField(
                     value = input,
                     onValueChange = onInputChange,
-                    label = { Text("Ohms (e.g. 4.7k, 220, 1M)", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(
+                            stringResource(R.string.resistor_reverse_label),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
                     singleLine = true,
                     isError = error != null,
                     modifier = Modifier.weight(1f).testTag("reverse_ohms_input"),
@@ -380,12 +397,16 @@ private fun ReverseLookupCard(input: String, error: String?, onInputChange: (Str
                     modifier = Modifier.testTag("reverse_apply_button"),
                 ) {
                     Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
-                    Text("Find", maxLines = 1, modifier = Modifier.padding(start = 4.dp))
+                    Text(
+                        stringResource(R.string.resistor_reverse_find),
+                        maxLines = 1,
+                        modifier = Modifier.padding(start = 4.dp),
+                    )
                 }
             }
             error?.let {
                 Text(
-                    text = it,
+                    text = it.asString(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -402,7 +423,7 @@ private fun StandardSeriesCard(result: ResistorDecodeResult) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = "Nearest E-Series Standard Values",
+                text = stringResource(R.string.resistor_standard_series_title),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -412,17 +433,29 @@ private fun StandardSeriesCard(result: ResistorDecodeResult) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 MetricPill(
-                    label = "E12 (${EngineeringFormat.formatPercent(result.nearestE12.errorPercent)})",
+                    label = stringResource(
+                        R.string.resistor_series_pill_label,
+                        "E12",
+                        EngineeringFormat.formatPercent(result.nearestE12.errorPercent),
+                    ),
                     value = EngineeringFormat.formatResistance(result.nearestE12.standardOhms),
                     modifier = Modifier.weight(1f),
                 )
                 MetricPill(
-                    label = "E24 (${EngineeringFormat.formatPercent(result.nearestE24.errorPercent)})",
+                    label = stringResource(
+                        R.string.resistor_series_pill_label,
+                        "E24",
+                        EngineeringFormat.formatPercent(result.nearestE24.errorPercent),
+                    ),
                     value = EngineeringFormat.formatResistance(result.nearestE24.standardOhms),
                     modifier = Modifier.weight(1f),
                 )
                 MetricPill(
-                    label = "E96 (${EngineeringFormat.formatPercent(result.nearestE96.errorPercent)})",
+                    label = stringResource(
+                        R.string.resistor_series_pill_label,
+                        "E96",
+                        EngineeringFormat.formatPercent(result.nearestE96.errorPercent),
+                    ),
                     value = EngineeringFormat.formatResistance(result.nearestE96.standardOhms),
                     modifier = Modifier.weight(1f),
                 )

@@ -1,15 +1,38 @@
 package io.appfactory.ohmbench.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.ohmbench.R
+
 enum class BandCount(val count: Int, val label: String) {
     FOUR(4, "4-Band"),
     FIVE(5, "5-Band"),
     SIX(6, "6-Band"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                FOUR -> R.string.band_count_4
+                FIVE -> R.string.band_count_5
+                SIX -> R.string.band_count_6
+            }
 }
 
 enum class ESeries(val label: String, val defaultTolerancePercent: Double) {
     E12("E12 (±10%)", 10.0),
     E24("E24 (±5%)", 5.0),
     E96("E96 (±1%)", 1.0),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                E12 -> R.string.eseries_e12
+                E24 -> R.string.eseries_e24
+                E96 -> R.string.eseries_e96
+            }
 }
 
 enum class ResistorColor(
@@ -36,6 +59,24 @@ enum class ResistorColor(
 
     val isDarkSwatch: Boolean
         get() = this != YELLOW && this != WHITE && this != GOLD && this != SILVER
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                BLACK -> R.string.color_black
+                BROWN -> R.string.color_brown
+                RED -> R.string.color_red
+                ORANGE -> R.string.color_orange
+                YELLOW -> R.string.color_yellow
+                GREEN -> R.string.color_green
+                BLUE -> R.string.color_blue
+                VIOLET -> R.string.color_violet
+                GREY -> R.string.color_grey
+                WHITE -> R.string.color_white
+                GOLD -> R.string.color_gold
+                SILVER -> R.string.color_silver
+            }
 }
 
 data class ResistorDecodeResult(
@@ -58,6 +99,29 @@ enum class SmdCodeFormat(val label: String) {
     R_NOTATION("R-Notation"),
     EIA_96("EIA-96 (1%)"),
     ZERO_OHM("0 Ω Jumper"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                THREE_DIGIT -> R.string.smd_format_three_digit
+                FOUR_DIGIT -> R.string.smd_format_four_digit
+                R_NOTATION -> R.string.smd_format_r_notation
+                EIA_96 -> R.string.smd_format_eia_96
+                ZERO_OHM -> R.string.smd_format_zero_ohm
+            }
+
+    @get:StringRes
+    val toleranceHintRes: Int
+        get() =
+            when (this) {
+                THREE_DIGIT -> R.string.smd_tol_three_digit
+                FOUR_DIGIT -> R.string.smd_tol_four_digit
+                R_NOTATION -> R.string.smd_tol_r_notation
+                EIA_96 -> R.string.smd_tol_eia96
+                ZERO_OHM -> R.string.smd_tol_zero_ohm
+            }
 }
 
 data class SmdDecodeResult(
@@ -103,6 +167,17 @@ enum class FilterTopology(val label: String) {
     RC_HIGH_PASS("RC High-Pass"),
     RL_LOW_PASS("RL Low-Pass"),
     LC_RESONANT("LC Resonant"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                RC_LOW_PASS -> R.string.filter_rc_low_pass
+                RC_HIGH_PASS -> R.string.filter_rc_high_pass
+                RL_LOW_PASS -> R.string.filter_rl_low_pass
+                LC_RESONANT -> R.string.filter_lc_resonant
+            }
 }
 
 data class BodePoint(val frequencyHz: Double, val gainDb: Double, val phaseDeg: Double)
@@ -117,6 +192,15 @@ data class FilterResult(
 enum class Timer555Mode(val label: String) {
     ASTABLE("Astable (Oscillator)"),
     MONOSTABLE("Monostable (One-Shot)"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                ASTABLE -> R.string.timer_astable
+                MONOSTABLE -> R.string.timer_monostable
+            }
 }
 
 data class WaveformSample(val timeNormalized: Float, val outputLevel: Float, val capVoltageNormalized: Float)

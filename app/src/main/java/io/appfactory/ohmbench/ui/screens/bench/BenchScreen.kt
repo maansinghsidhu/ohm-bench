@@ -29,8 +29,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.platform.AppTier
 import io.appfactory.ohmbench.ui.components.ProBadgeChip
 import io.appfactory.ohmbench.ui.components.ProUpgradeGateCard
@@ -65,10 +67,8 @@ fun BenchScreen(
             BomNotebookProCard(uiState = uiState, viewModel = viewModel)
         } else {
             ProUpgradeGateCard(
-                featureTitle = "Project BOM Notebook & CSV/PDF Export",
-                description =
-                "Track project component lists (RefDes, value, package, qty) and export CSV or " +
-                    "printable Schematic Spec PDFs offline.",
+                featureTitle = stringResource(R.string.bench_gate_bom_title),
+                description = stringResource(R.string.bench_gate_bom_desc),
                 onEnableProPreview = { viewModel.setProPreview(true) },
                 onViewPlans = onOpenSubscription,
             )
@@ -94,20 +94,20 @@ private fun BomNotebookProCard(uiState: BenchUiState, viewModel: BenchViewModel)
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 ProBadgeChip(isProUnlocked = true)
-                Text("Project BOM Notebook", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.bench_bom_title), style = MaterialTheme.typography.titleMedium)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = draft.projectName,
                     onValueChange = { viewModel.updateBomDraft(draft.copy(projectName = it)) },
-                    label = { Text("Project", maxLines = 1) },
+                    label = { Text(stringResource(R.string.bench_bom_label_project), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1.4f),
                 )
                 OutlinedTextField(
                     value = draft.refDes,
                     onValueChange = { viewModel.updateBomDraft(draft.copy(refDes = it)) },
-                    label = { Text("RefDes", maxLines = 1) },
+                    label = { Text(stringResource(R.string.bench_bom_label_refdes), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(0.8f),
                 )
@@ -116,21 +116,21 @@ private fun BomNotebookProCard(uiState: BenchUiState, viewModel: BenchViewModel)
                 OutlinedTextField(
                     value = draft.value,
                     onValueChange = { viewModel.updateBomDraft(draft.copy(value = it)) },
-                    label = { Text("Value", maxLines = 1) },
+                    label = { Text(stringResource(R.string.bench_bom_label_value), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1.2f),
                 )
                 OutlinedTextField(
                     value = draft.packageType,
                     onValueChange = { viewModel.updateBomDraft(draft.copy(packageType = it)) },
-                    label = { Text("Pkg", maxLines = 1) },
+                    label = { Text(stringResource(R.string.bench_bom_label_pkg), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(0.8f),
                 )
                 OutlinedTextField(
                     value = draft.quantity,
                     onValueChange = { viewModel.updateBomDraft(draft.copy(quantity = it)) },
-                    label = { Text("Qty", maxLines = 1) },
+                    label = { Text(stringResource(R.string.bench_bom_label_qty), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(0.6f),
                 )
@@ -141,7 +141,11 @@ private fun BomNotebookProCard(uiState: BenchUiState, viewModel: BenchViewModel)
                 onExportPdf = { viewModel.exportPdf(context) },
             )
             uiState.exportMessage?.let { msg ->
-                Text(msg, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
+                Text(
+                    msg.asString(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
             }
             BomItemsListSection(items = uiState.bomItems, onDelete = viewModel::deleteBomItem)
         }
@@ -156,15 +160,30 @@ private fun BomActionButtonsRow(onAdd: () -> Unit, onExportCsv: () -> Unit, onEx
     ) {
         Button(onClick = onAdd, modifier = Modifier.testTag("bom_add_button")) {
             Icon(Icons.Outlined.Add, contentDescription = null)
-            Text("Add Part", modifier = Modifier.padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.bench_bom_btn_add),
+                modifier = Modifier.padding(start = 4.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         OutlinedButton(onClick = onExportCsv, modifier = Modifier.testTag("bom_export_csv_button")) {
             Icon(Icons.Outlined.Description, contentDescription = null)
-            Text("CSV", modifier = Modifier.padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.bench_bom_btn_csv),
+                modifier = Modifier.padding(start = 4.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         OutlinedButton(onClick = onExportPdf, modifier = Modifier.testTag("bom_export_pdf_button")) {
             Icon(Icons.Outlined.PictureAsPdf, contentDescription = null)
-            Text("PDF", modifier = Modifier.padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.bench_bom_btn_pdf),
+                modifier = Modifier.padding(start = 4.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -176,7 +195,7 @@ private fun BomItemsListSection(
 ) {
     if (items.isEmpty()) {
         Text(
-            text = "No BOM parts yet. Tap Add Part to log components for CSV/PDF export.",
+            text = stringResource(R.string.bench_bom_empty),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -206,7 +225,7 @@ private fun BomItemsListSection(
                 )
             }
             IconButton(onClick = { onDelete(item.id) }) {
-                Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete BOM item")
+                Icon(Icons.Outlined.DeleteOutline, contentDescription = stringResource(R.string.bench_bom_cd_delete))
             }
         }
     }
@@ -220,14 +239,12 @@ private fun SavedCalculationsCard(uiState: BenchUiState, onDelete: (Long) -> Uni
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = "Saved Bench Calculations (${uiState.calculations.size})",
+                text = stringResource(R.string.bench_saved_calcs_title, uiState.calculations.size),
                 style = MaterialTheme.typography.titleMedium,
             )
             if (uiState.calculations.isEmpty()) {
                 Text(
-                    text =
-                    "Bookmark any Resistor, SMD, Ohm's Law, LED, or 555 calculation to build your offline " +
-                        "bench log.",
+                    text = stringResource(R.string.bench_saved_calcs_empty),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -255,7 +272,10 @@ private fun SavedCalculationsCard(uiState: BenchUiState, onDelete: (Long) -> Uni
                             )
                         }
                         IconButton(onClick = { onDelete(calc.id) }) {
-                            Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete calculation")
+                            Icon(
+                                Icons.Outlined.DeleteOutline,
+                                contentDescription = stringResource(R.string.bench_saved_calcs_cd_delete),
+                            )
                         }
                     }
                 }

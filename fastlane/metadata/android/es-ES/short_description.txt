@@ -1,0 +1,1 @@
+Decodificador de resistencias y SMD, ley de Ohm, 555 y PCB sin conexión.

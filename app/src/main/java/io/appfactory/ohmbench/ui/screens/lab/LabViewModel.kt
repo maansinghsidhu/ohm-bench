@@ -1,7 +1,9 @@
 package io.appfactory.ohmbench.ui.screens.lab
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.data.repository.BenchRepository
 import io.appfactory.ohmbench.domain.engine.EngineeringFormat
 import io.appfactory.ohmbench.domain.engine.FilterTimerEngine
@@ -13,6 +15,7 @@ import io.appfactory.ohmbench.domain.model.FilterTopology
 import io.appfactory.ohmbench.domain.model.Timer555Mode
 import io.appfactory.ohmbench.domain.model.Timer555Result
 import io.appfactory.ohmbench.platform.AiAdvisorRepository
+import io.appfactory.ohmbench.ui.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,6 +26,16 @@ enum class LabTab(val label: String, val isPro: Boolean) {
     PINOUTS("Pinouts", false),
     SIMULATOR("555 & Filters", true),
     AI_ADVISOR("AI Advisor", true),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                PINOUTS -> R.string.lab_tab_pinouts
+                SIMULATOR -> R.string.lab_tab_simulator
+                AI_ADVISOR -> R.string.lab_tab_ai_advisor
+            }
 }
 
 data class LabUiState(
@@ -46,7 +59,7 @@ data class LabUiState(
     val advisorCurrentMa: String = "25",
     val advisorLoading: Boolean = false,
     val advisorResponse: AdvisorResponse? = null,
-    val savedBanner: String? = null,
+    val savedBanner: UiText? = null,
 )
 
 class LabViewModel(
@@ -111,7 +124,7 @@ class LabViewModel(
                 "Duty ${EngineeringFormat.formatPercent(res.dutyCyclePercent)} • " +
                     "T=${EngineeringFormat.formatTime(res.periodSec)}",
             )
-            _uiState.update { it.copy(savedBanner = "Saved 555 Timer result to Bench") }
+            _uiState.update { it.copy(savedBanner = UiText.Resource(R.string.lab_saved_timer_banner)) }
         }
     }
 
@@ -123,7 +136,7 @@ class LabViewModel(
                 title = "${res.topology.label}: fc=${EngineeringFormat.formatFrequency(res.cutoffHz)}",
                 summary = "Tau=${EngineeringFormat.formatTime(res.timeConstantSec)}",
             )
-            _uiState.update { it.copy(savedBanner = "Saved filter Bode result to Bench") }
+            _uiState.update { it.copy(savedBanner = UiText.Resource(R.string.lab_saved_filter_banner)) }
         }
     }
 

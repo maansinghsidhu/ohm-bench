@@ -1,5 +1,8 @@
 package io.appfactory.ohmbench.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.ohmbench.R
+
 data class PinSpec(val pinNumber: String, val name: String, val role: String)
 
 data class PinoutCard(
@@ -103,4 +106,65 @@ object PinoutCatalog {
                 ),
             ),
         )
+
+    private val titleResMap: Map<String, Int> =
+        mapOf(
+            "ne555" to R.string.pinout_ne555_title,
+            "lm317" to R.string.pinout_lm317_title,
+            "78xx" to R.string.pinout_78xx_title,
+            "mosfet_to220" to R.string.pinout_mosfet_title,
+            "esp32" to R.string.pinout_esp32_title,
+            "arduino_uno" to R.string.pinout_arduino_title,
+        )
+
+    private val summaryResMap: Map<String, Int> =
+        mapOf(
+            "ne555" to R.string.pinout_ne555_summary,
+            "lm317" to R.string.pinout_lm317_summary,
+            "78xx" to R.string.pinout_78xx_summary,
+            "mosfet_to220" to R.string.pinout_mosfet_summary,
+            "esp32" to R.string.pinout_esp32_summary,
+            "arduino_uno" to R.string.pinout_arduino_summary,
+        )
+
+    private val pinRoleResMap: Map<Pair<String, String>, Int> =
+        mapOf(
+            ("ne555" to "1") to R.string.pinout_ne555_p1,
+            ("ne555" to "2") to R.string.pinout_ne555_p2,
+            ("ne555" to "3") to R.string.pinout_ne555_p3,
+            ("ne555" to "4") to R.string.pinout_ne555_p4,
+            ("ne555" to "5") to R.string.pinout_ne555_p5,
+            ("ne555" to "6") to R.string.pinout_ne555_p6,
+            ("ne555" to "7") to R.string.pinout_ne555_p7,
+            ("ne555" to "8") to R.string.pinout_ne555_p8,
+            ("lm317" to "1") to R.string.pinout_lm317_p1,
+            ("lm317" to "2") to R.string.pinout_lm317_p2,
+            ("lm317" to "3") to R.string.pinout_lm317_p3,
+            ("78xx" to "1") to R.string.pinout_78xx_p1,
+            ("78xx" to "2") to R.string.pinout_78xx_p2,
+            ("78xx" to "3") to R.string.pinout_78xx_p3,
+            ("mosfet_to220" to "1") to R.string.pinout_mosfet_p1,
+            ("mosfet_to220" to "2") to R.string.pinout_mosfet_p2,
+            ("mosfet_to220" to "3") to R.string.pinout_mosfet_p3,
+            ("esp32" to "GPIO21") to R.string.pinout_esp32_p1,
+            ("esp32" to "GPIO22") to R.string.pinout_esp32_p2,
+            ("esp32" to "GPIO18") to R.string.pinout_esp32_p3,
+            ("esp32" to "GPIO23") to R.string.pinout_esp32_p4,
+            ("esp32" to "GPIO19") to R.string.pinout_esp32_p5,
+            ("esp32" to "GPIO34–39") to R.string.pinout_esp32_p6,
+            ("arduino_uno" to "D0/D1") to R.string.pinout_arduino_p1,
+            ("arduino_uno" to "D3,5,6,9,10,11") to R.string.pinout_arduino_p2,
+            ("arduino_uno" to "D10–D13") to R.string.pinout_arduino_p3,
+            ("arduino_uno" to "A4/A5") to R.string.pinout_arduino_p4,
+            ("arduino_uno" to "VIN") to R.string.pinout_arduino_p5,
+        )
+
+    @StringRes
+    fun titleRes(cardId: String): Int? = titleResMap[cardId]
+
+    @StringRes
+    fun summaryRes(cardId: String): Int? = summaryResMap[cardId]
+
+    @StringRes
+    fun pinRoleRes(cardId: String, pinNumber: String): Int? = pinRoleResMap[cardId to pinNumber]
 }

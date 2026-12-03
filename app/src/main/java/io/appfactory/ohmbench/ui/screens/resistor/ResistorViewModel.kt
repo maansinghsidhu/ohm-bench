@@ -2,6 +2,7 @@ package io.appfactory.ohmbench.ui.screens.resistor
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.data.local.UserPrefsRepository
 import io.appfactory.ohmbench.data.repository.BenchRepository
 import io.appfactory.ohmbench.domain.engine.EngineeringFormat
@@ -9,6 +10,7 @@ import io.appfactory.ohmbench.domain.engine.ResistorEngine
 import io.appfactory.ohmbench.domain.model.BandCount
 import io.appfactory.ohmbench.domain.model.ResistorColor
 import io.appfactory.ohmbench.domain.model.ResistorDecodeResult
+import io.appfactory.ohmbench.ui.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,8 +24,8 @@ data class ResistorUiState(
     val result: ResistorDecodeResult =
         ResistorEngine.decode(BandCount.FOUR, ResistorEngine.defaultBands(BandCount.FOUR)),
     val reverseInput: String = "",
-    val reverseError: String? = null,
-    val savedBannerMessage: String? = null,
+    val reverseError: UiText? = null,
+    val savedBannerMessage: UiText? = null,
 )
 
 class ResistorViewModel(
@@ -79,12 +81,12 @@ class ResistorViewModel(
         val state = _uiState.value
         val ohms = EngineeringFormat.parseResistanceInput(state.reverseInput)
         if (ohms == null || ohms < 0.1) {
-            _uiState.update { it.copy(reverseError = "Enter a valid resistance (e.g. 4.7k, 220, 1M)") }
+            _uiState.update { it.copy(reverseError = UiText.Resource(R.string.resistor_error_invalid)) }
             return
         }
         val encoded = ResistorEngine.encodeFromOhms(ohms, state.bandCount)
         if (encoded == null) {
-            _uiState.update { it.copy(reverseError = "Value out of standard color-band range (0.1 Ω – 999 GΩ)") }
+            _uiState.update { it.copy(reverseError = UiText.Resource(R.string.resistor_error_range)) }
             return
         }
         val decoded = ResistorEngine.decode(state.bandCount, encoded)
@@ -110,7 +112,7 @@ class ResistorViewModel(
                 title = "$formatted $tol (${_uiState.value.bandCount.label})",
                 summary = bandNames,
             )
-            _uiState.update { it.copy(savedBannerMessage = "Saved $formatted to Bench") }
+            _uiState.update { it.copy(savedBannerMessage = UiText.Resource(R.string.resistor_saved_banner, formatted)) }
         }
     }
 

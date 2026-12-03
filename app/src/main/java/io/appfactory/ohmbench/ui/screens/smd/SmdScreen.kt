@@ -24,10 +24,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.domain.engine.EngineeringFormat
 import io.appfactory.ohmbench.domain.engine.SmdResistorEngine
+import io.appfactory.ohmbench.domain.model.SmdCodeFormat
+import io.appfactory.ohmbench.domain.model.SmdDecodeResult
 import io.appfactory.ohmbench.ui.components.MetricPill
 import io.appfactory.ohmbench.ui.components.SilkscreenCard
 import io.appfactory.ohmbench.ui.components.SmdChipCanvas
@@ -62,7 +66,7 @@ fun SmdScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = "Quick SMD Presets (3-Digit, 4-Digit, R-Notation, EIA-96)",
+                    text = stringResource(R.string.smd_presets_title),
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -105,7 +109,7 @@ private fun SmdChipHeaderCard(uiState: SmdUiState, onCodeChange: (String) -> Uni
                 onValueChange = onCodeChange,
                 label = {
                     Text(
-                        text = "SMD Marking (e.g. 472, 4R7, 01C, 1002)",
+                        text = stringResource(R.string.smd_input_label),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -118,7 +122,7 @@ private fun SmdChipHeaderCard(uiState: SmdUiState, onCodeChange: (String) -> Uni
                 SmdDecodedSummaryBlock(decoded = decoded, onSaveToBench = onSaveToBench)
             } else {
                 Text(
-                    text = "Enter a valid 3-digit (472), 4-digit (1002), R-notation (4R7), or EIA-96 (01C) code.",
+                    text = stringResource(R.string.smd_invalid_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -126,7 +130,7 @@ private fun SmdChipHeaderCard(uiState: SmdUiState, onCodeChange: (String) -> Uni
 
             uiState.savedBanner?.let {
                 Text(
-                    text = it,
+                    text = it.asString(),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -136,10 +140,7 @@ private fun SmdChipHeaderCard(uiState: SmdUiState, onCodeChange: (String) -> Uni
 }
 
 @Composable
-private fun SmdDecodedSummaryBlock(
-    decoded: io.appfactory.ohmbench.domain.model.SmdDecodeResult,
-    onSaveToBench: () -> Unit,
-) {
+private fun SmdDecodedSummaryBlock(decoded: SmdDecodeResult, onSaveToBench: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -155,7 +156,7 @@ private fun SmdDecodedSummaryBlock(
                 modifier = Modifier.testTag("smd_result_readout"),
             )
             Text(
-                text = decoded.explanation,
+                text = localizedSmdExplanation(decoded),
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -166,7 +167,7 @@ private fun SmdDecodedSummaryBlock(
         ) {
             Icon(
                 imageVector = Icons.Outlined.BookmarkAdd,
-                contentDescription = "Save SMD reading to bench",
+                contentDescription = stringResource(R.string.smd_cd_save),
                 tint = MaterialTheme.colorScheme.primary,
             )
         }
@@ -175,8 +176,45 @@ private fun SmdDecodedSummaryBlock(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        MetricPill(label = "Format", value = decoded.format.label, modifier = Modifier.weight(1f))
-        MetricPill(label = "Tolerance", value = decoded.toleranceHint, modifier = Modifier.weight(1f))
+        MetricPill(
+            label = stringResource(R.string.smd_metric_format),
+            value = stringResource(decoded.format.labelRes),
+            modifier = Modifier.weight(1f),
+        )
+        MetricPill(
+            label = stringResource(R.string.smd_metric_tolerance),
+            value = stringResource(decoded.format.toleranceHintRes),
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun localizedSmdExplanation(decoded: SmdDecodeResult): String = when (decoded.format) {
+    SmdCodeFormat.ZERO_OHM -> stringResource(R.string.smd_exp_zero_ohm)
+    SmdCodeFormat.EIA_96 -> {
+        val prefix = decoded.normalizedCode.substring(0, 2)
+        val base = SmdResistorEngine.eia96CodeValues[prefix.toInt() - 1]
+        val mult = decoded.ohms / base
+        stringResource(R.string.smd_exp_eia96, prefix, base, EngineeringFormat.trimNumber(mult))
+    }
+    SmdCodeFormat.R_NOTATION -> {
+        val marker = decoded.normalizedCode.first { it == 'R' || it == 'K' || it == 'M' }
+        stringResource(
+            R.string.smd_exp_r_notation,
+            marker.toString(),
+            EngineeringFormat.formatResistance(decoded.ohms),
+        )
+    }
+    SmdCodeFormat.THREE_DIGIT -> {
+        val sig = decoded.normalizedCode.substring(0, 2).toInt()
+        val exp = decoded.normalizedCode[2].digitToInt()
+        stringResource(R.string.smd_exp_digit, sig, exp, EngineeringFormat.formatResistance(decoded.ohms))
+    }
+    SmdCodeFormat.FOUR_DIGIT -> {
+        val sig = decoded.normalizedCode.substring(0, 3).toInt()
+        val exp = decoded.normalizedCode[3].digitToInt()
+        stringResource(R.string.smd_exp_digit, sig, exp, EngineeringFormat.formatResistance(decoded.ohms))
     }
 }
 
@@ -188,7 +226,7 @@ private fun Eia96MultiplierReferenceCard() {
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(
-                text = "EIA-96 1% Letter Multipliers (96-Entry Table)",
+                text = stringResource(R.string.smd_eia96_ref_title),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

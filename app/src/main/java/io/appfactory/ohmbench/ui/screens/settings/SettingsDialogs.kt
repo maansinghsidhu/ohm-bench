@@ -1,10 +1,17 @@
 package io.appfactory.ohmbench.ui.screens.settings
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -13,6 +20,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -23,12 +31,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
+import io.appfactory.ohmbench.platform.AppLocaleManager
 import io.appfactory.ohmbench.platform.AuthProvider
 import io.appfactory.ohmbench.ui.screens.bench.DeleteAccountStep
 import io.appfactory.ohmbench.ui.screens.bench.DeleteAccountUiState
@@ -39,12 +52,10 @@ fun LogoutConfirmDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Log Out of Cloud Sync?") },
+        title = { Text(stringResource(R.string.dialog_logout_title)) },
         text = {
             Text(
-                text =
-                "Your saved bench calculations and BOM items stay safely on this device. " +
-                    "Cloud sync will pause until you sign in again.",
+                text = stringResource(R.string.dialog_logout_body),
                 style = MaterialTheme.typography.bodySmall,
             )
         },
@@ -53,12 +64,12 @@ fun LogoutConfirmDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
                 onClick = onConfirm,
                 modifier = Modifier.testTag("confirm_logout_button"),
             ) {
-                Text("Log Out")
+                Text(stringResource(R.string.dialog_logout_confirm))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -70,12 +81,10 @@ fun ClearBenchDataDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Clear Local Bench Data?") },
+        title = { Text(stringResource(R.string.dialog_clear_title)) },
         text = {
             Text(
-                text =
-                "This permanently deletes all saved calculations and BOM parts stored locally on this " +
-                    "device. Export a JSON backup first if you want to keep a copy.",
+                text = stringResource(R.string.dialog_clear_body),
                 style = MaterialTheme.typography.bodySmall,
             )
         },
@@ -89,12 +98,12 @@ fun ClearBenchDataDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
                 ),
                 modifier = Modifier.testTag("confirm_clear_cache_button"),
             ) {
-                Text("Clear Data")
+                Text(stringResource(R.string.dialog_clear_confirm))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -146,13 +155,11 @@ private fun DeleteStepOneDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Delete OhmBench Account?") },
+        title = { Text(stringResource(R.string.dialog_delete1_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text =
-                    "Deleting your account permanently removes your sign-in credentials and all synced " +
-                        "cloud backups and preferences from OhmBench servers.",
+                    text = stringResource(R.string.dialog_delete1_body),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Row(
@@ -165,7 +172,7 @@ private fun DeleteStepOneDialog(
                         modifier = Modifier.testTag("delete_clear_local_checkbox"),
                     )
                     Text(
-                        text = "Also erase saved calculations & BOMs on this device",
+                        text = stringResource(R.string.dialog_delete1_checkbox),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -181,12 +188,12 @@ private fun DeleteStepOneDialog(
                 ),
                 modifier = Modifier.testTag("delete_step1_continue_button"),
             ) {
-                Text("Continue")
+                Text(stringResource(R.string.action_continue))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -198,17 +205,19 @@ private fun DeleteStepFinalDialog(deleteState: DeleteAccountUiState, onConfirm: 
     AlertDialog(
         onDismissRequest = { if (!deleteState.isBusy) onDismiss() },
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Confirm Permanent Deletion") },
+        title = { Text(stringResource(R.string.dialog_delete_final_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text =
-                    "This action cannot be undone. Your cloud account and synced backups will be " +
-                        "permanently erased and you will return to offline mode.",
+                    text = stringResource(R.string.dialog_delete_final_body),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 deleteState.errorMessage?.let { err ->
-                    Text(err, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                    Text(
+                        err.asString(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
                 }
             }
         },
@@ -223,12 +232,20 @@ private fun DeleteStepFinalDialog(deleteState: DeleteAccountUiState, onConfirm: 
                 ),
                 modifier = Modifier.testTag("delete_final_confirm_button"),
             ) {
-                Text(if (deleteState.isBusy) "Deleting..." else "Permanently Delete")
+                Text(
+                    stringResource(
+                        if (deleteState.isBusy) {
+                            R.string.dialog_delete_final_busy
+                        } else {
+                            R.string.dialog_delete_final_confirm
+                        },
+                    ),
+                )
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, enabled = !deleteState.isBusy) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -248,20 +265,20 @@ private fun DeleteReauthDialog(
     AlertDialog(
         onDismissRequest = { if (!deleteState.isBusy) onDismiss() },
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Verify Sign-In to Delete") },
+        title = { Text(stringResource(R.string.dialog_reauth_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     text =
-                    deleteState.errorMessage
-                        ?: "For security, verify your account (${deleteState.reauthEmail}) before deletion.",
+                    deleteState.errorMessage?.asString()
+                        ?: stringResource(R.string.dialog_reauth_prompt, deleteState.reauthEmail),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 if (!isGoogle) {
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Current Password", maxLines = 1) },
+                        label = { Text(stringResource(R.string.dialog_reauth_password_label), maxLines = 1) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -281,12 +298,16 @@ private fun DeleteReauthDialog(
                 ),
                 modifier = Modifier.testTag("delete_reauth_confirm_button"),
             ) {
-                Text(if (isGoogle) "Verify with Google" else "Verify & Delete")
+                Text(
+                    stringResource(
+                        if (isGoogle) R.string.dialog_reauth_google else R.string.dialog_reauth_email,
+                    ),
+                )
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss, enabled = !deleteState.isBusy) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -297,15 +318,16 @@ private fun DeleteReauthDialog(
 fun LegalDocumentDialog(docType: LegalDocumentType, isFoss: Boolean, onDismiss: () -> Unit) {
     val body =
         when (docType) {
-            LegalDocumentType.PRIVACY_POLICY -> buildPrivacyBody(isFoss)
-            LegalDocumentType.TERMS_OF_SERVICE -> buildTermsBody()
-            LegalDocumentType.OPEN_SOURCE_LICENSES -> buildLicensesBody()
+            LegalDocumentType.PRIVACY_POLICY ->
+                stringResource(if (isFoss) R.string.legal_privacy_body_foss else R.string.legal_privacy_body_play)
+            LegalDocumentType.TERMS_OF_SERVICE -> stringResource(R.string.legal_terms_body)
+            LegalDocumentType.OPEN_SOURCE_LICENSES -> stringResource(R.string.legal_licenses_body)
         }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text(docType.title, modifier = Modifier.testTag("legal_dialog_title")) },
+        title = { Text(stringResource(docType.titleRes), modifier = Modifier.testTag("legal_dialog_title")) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(body, style = MaterialTheme.typography.bodySmall)
@@ -313,33 +335,63 @@ fun LegalDocumentDialog(docType: LegalDocumentType, isFoss: Boolean, onDismiss: 
         },
         confirmButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.testTag("legal_dialog_close_button")) {
-                Text("Close")
+                Text(stringResource(R.string.action_close))
             }
         },
     )
 }
 
-private fun buildPrivacyBody(isFoss: Boolean): String = if (isFoss) {
-    "OhmBench FOSS operates 100% offline with zero internet permissions, zero analytics, and zero ads. " +
-        "All resistor decodes, saved calculations, and BOM items are stored strictly in local Room & " +
-        "DataStore files on your device. Exports (JSON, CSV, PDF) occur only when you initiate sharing."
-} else {
-    "OhmBench is offline-first and ad-free. Core calculators work without an account or internet connection.\n\n" +
-        "Optional Cloud Sync: If you sign in with Google or Email, your saved calculations, BOM items, and " +
-        "preferences are stored in an isolated OhmBench database scoped strictly to your user ID. AI Circuit " +
-        "Advisor prompts are sent to Firebase AI Logic only when you tap Analyze.\n\n" +
-        "Data Deletion: You may export a local JSON backup, sign out, or permanently delete your account " +
-        "and cloud data anytime from Settings -> Account & Cloud Sync."
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun LanguagePickerDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val currentTag = AppLocaleManager.getSelectedLocaleTag(context)
+    val options =
+        listOf(AppLocaleManager.SYSTEM_DEFAULT_TAG to stringResource(R.string.language_system_default)) +
+            AppLocaleManager.supportedLocales.map { it.languageTag to it.nativeName }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        title = { Text(stringResource(R.string.settings_language_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                for ((tag, label) in options) {
+                    val selected = currentTag.equals(tag, ignoreCase = true)
+                    Row(
+                        modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    onDismiss()
+                                    context.findActivity()?.let { activity ->
+                                        AppLocaleManager.setApplicationLocale(activity, tag)
+                                    }
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
 }
 
-private fun buildTermsBody(): String =
-    "OhmBench is provided as an engineering reference and calculation aid under the Apache 2.0 License. " +
-        "Always verify critical circuit tolerances, thermal dissipation, creepage/clearance, and IPC-2221 " +
-        "PCB trace ratings before manufacturing hardware.\n\n" +
-        "Optional subscriptions and Pro licenses are managed via Google Play. You can restore or cancel " +
-        "active subscriptions anytime through your Google Play account."
-
-private fun buildLicensesBody(): String = "OhmBench is open-source software licensed under Apache License 2.0.\n\n" +
-    "• Jetpack Compose, Material 3, Room, DataStore & Glance (Apache 2.0)\n" +
-    "• Kotlin & Kotlinx Serialization / Coroutines (Apache 2.0)\n" +
-    "• Space Grotesk, IBM Plex Sans & IBM Plex Mono fonts (SIL Open Font License 1.1)"
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}

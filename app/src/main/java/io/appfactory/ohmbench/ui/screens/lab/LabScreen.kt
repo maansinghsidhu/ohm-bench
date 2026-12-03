@@ -23,8 +23,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.domain.model.PinoutCard
 import io.appfactory.ohmbench.domain.model.PinoutCatalog
 import io.appfactory.ohmbench.ui.components.ProUpgradeGateCard
@@ -59,8 +61,14 @@ fun LabScreen(
                     onClick = { viewModel.selectTab(tab) },
                     modifier = Modifier.testTag("lab_tab_${tab.name.lowercase()}"),
                     label = {
-                        val suffix = if (tab.isPro && !isProUnlocked) " • PRO" else ""
-                        Text("${tab.label}$suffix", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        val baseLabel = stringResource(tab.labelRes)
+                        val display =
+                            if (tab.isPro && !isProUnlocked) {
+                                stringResource(R.string.calc_tool_pro_suffix, baseLabel)
+                            } else {
+                                baseLabel
+                            }
+                        Text(display, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     },
                 )
             }
@@ -73,10 +81,8 @@ fun LabScreen(
                     SimulatorProSection(uiState = uiState, viewModel = viewModel)
                 } else {
                     ProUpgradeGateCard(
-                        featureTitle = "555 Timer & RC/RLC Oscilloscope Simulator",
-                        description =
-                        "Live astable/monostable waveform trace (output + capacitor curve) and " +
-                            "RC/RL/LC Bode-plot magnitude visualizer.",
+                        featureTitle = stringResource(R.string.lab_gate_sim_title),
+                        description = stringResource(R.string.lab_gate_sim_desc),
                         onEnableProPreview = onEnableProPreview,
                         onViewPlans = onViewPlans,
                     )
@@ -90,10 +96,8 @@ fun LabScreen(
                     )
                 } else {
                     ProUpgradeGateCard(
-                        featureTitle = "AI Circuit & Component Advisor",
-                        description =
-                        "Recommends E-series resistor substitutions, thermal power derating, and " +
-                            "555/RC filter bench tuning (Gemini in Play, offline heuristic in FOSS).",
+                        featureTitle = stringResource(R.string.lab_gate_ai_title),
+                        description = stringResource(R.string.lab_gate_ai_desc),
                         onEnableProPreview = onEnableProPreview,
                         onViewPlans = onViewPlans,
                     )
@@ -101,7 +105,7 @@ fun LabScreen(
         }
 
         uiState.savedBanner?.let {
-            Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Text(it.asString(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         }
         Spacer(modifier = Modifier.height(12.dp))
     }
@@ -127,7 +131,7 @@ private fun PinoutsSection(query: String, onQueryChange: (String) -> Unit) {
         onValueChange = onQueryChange,
         label = {
             Text(
-                text = "Filter pinouts (555, LM317, 7805, MOSFET, ESP32)",
+                text = stringResource(R.string.pinout_search_label),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -140,7 +144,7 @@ private fun PinoutsSection(query: String, onQueryChange: (String) -> Unit) {
     if (filtered.isEmpty()) {
         SilkscreenCard {
             Text(
-                text = "No matching pinout cards for \"$query\". Try 555, LM317, MOSFET, or ESP32.",
+                text = stringResource(R.string.pinout_empty_match, query),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(16.dp),
             )
@@ -154,6 +158,8 @@ private fun PinoutsSection(query: String, onQueryChange: (String) -> Unit) {
 
 @Composable
 private fun PinoutDetailCard(card: PinoutCard) {
+    val localizedTitle = PinoutCatalog.titleRes(card.id)?.let { stringResource(it) } ?: card.title
+    val localizedSummary = PinoutCatalog.summaryRes(card.id)?.let { stringResource(it) } ?: card.summary
     SilkscreenCard {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -165,7 +171,7 @@ private fun PinoutDetailCard(card: PinoutCard) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = card.title,
+                    text = localizedTitle,
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                     maxLines = 2,
@@ -179,7 +185,7 @@ private fun PinoutDetailCard(card: PinoutCard) {
                 )
             }
             Text(
-                text = card.summary,
+                text = localizedSummary,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -190,6 +196,8 @@ private fun PinoutDetailCard(card: PinoutCard) {
             )
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
             card.pins.forEach { pin ->
+                val localizedRole =
+                    PinoutCatalog.pinRoleRes(card.id, pin.pinNumber)?.let { stringResource(it) } ?: pin.role
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -208,7 +216,7 @@ private fun PinoutDetailCard(card: PinoutCard) {
                         maxLines = 1,
                     )
                     Text(
-                        text = pin.role,
+                        text = localizedRole,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),

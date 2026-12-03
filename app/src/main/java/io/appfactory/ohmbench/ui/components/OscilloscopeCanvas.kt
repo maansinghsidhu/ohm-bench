@@ -17,9 +17,11 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.domain.model.BodePoint
 import io.appfactory.ohmbench.domain.model.WaveformSample
 import io.appfactory.ohmbench.ui.theme.EnigGoldDark
@@ -30,6 +32,7 @@ import io.appfactory.ohmbench.ui.theme.SilkscreenOutlineDark
 
 @Composable
 fun Timer555OscilloscopeCanvas(samples: List<WaveformSample>, modifier: Modifier = Modifier) {
+    val cdText = stringResource(R.string.timer_canvas_cd)
     Canvas(
         modifier =
         modifier
@@ -39,7 +42,7 @@ fun Timer555OscilloscopeCanvas(samples: List<WaveformSample>, modifier: Modifier
             .background(OscilloscopeGraticuleBg)
             .border(1.dp, SilkscreenOutlineDark, RoundedCornerShape(14.dp))
             .testTag("timer_555_oscilloscope_canvas")
-            .semantics { contentDescription = "555 Timer output square wave and capacitor voltage oscilloscope" },
+            .semantics { contentDescription = cdText },
     ) {
         drawGraticule()
         if (samples.size < 2) return@Canvas
@@ -94,6 +97,7 @@ fun Timer555OscilloscopeCanvas(samples: List<WaveformSample>, modifier: Modifier
 
 @Composable
 fun BodePlotCanvas(points: List<BodePoint>, modifier: Modifier = Modifier) {
+    val cdText = stringResource(R.string.filter_canvas_cd)
     Canvas(
         modifier =
         modifier
@@ -103,7 +107,7 @@ fun BodePlotCanvas(points: List<BodePoint>, modifier: Modifier = Modifier) {
             .background(OscilloscopeGraticuleBg)
             .border(1.dp, SilkscreenOutlineDark, RoundedCornerShape(14.dp))
             .testTag("filter_bode_canvas")
-            .semantics { contentDescription = "Filter Bode magnitude response plot" },
+            .semantics { contentDescription = cdText },
     ) {
         drawGraticule()
         if (points.size < 2) return@Canvas

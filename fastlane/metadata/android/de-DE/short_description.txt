@@ -1,0 +1,1 @@
+Offline-Widerstands- & SMD-Decoder, Ohmsches Gesetz, 555-Timer & PCB-Tool.

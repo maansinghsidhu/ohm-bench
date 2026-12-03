@@ -29,8 +29,7 @@ internal object ShareHelper {
     fun shareAppText(context: Context, isFoss: Boolean) {
         val urlRes = if (isFoss) R.string.github_repo_url else R.string.play_store_url
         val link = context.getString(urlRes)
-        val text =
-            "Check out OhmBench — offline resistor & SMD decoder, Ohm's law, 555 timer & PCB workbench: $link"
+        val text = context.getString(R.string.share_app_text, link)
         runCatching {
             val intent =
                 Intent(Intent.ACTION_SEND).apply {
@@ -38,7 +37,7 @@ internal object ShareHelper {
                     putExtra(Intent.EXTRA_TEXT, text)
                 }
             val chooser =
-                Intent.createChooser(intent, "Share OhmBench").apply {
+                Intent.createChooser(intent, context.getString(R.string.share_app_chooser)).apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
             context.startActivity(chooser)
@@ -57,7 +56,7 @@ internal object ShareHelper {
 
     fun sendFeedbackEmail(context: Context, versionName: String, channel: String) {
         val email = context.getString(R.string.support_email)
-        val subject = Uri.encode("OhmBench Feedback (v$versionName - $channel)")
+        val subject = Uri.encode(context.getString(R.string.feedback_email_subject, versionName, channel))
         val uri = Uri.parse("mailto:$email?subject=$subject")
         runCatching {
             val intent =

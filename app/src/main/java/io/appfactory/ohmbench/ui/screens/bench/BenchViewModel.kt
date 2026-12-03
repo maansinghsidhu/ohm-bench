@@ -5,6 +5,7 @@ package io.appfactory.ohmbench.ui.screens.bench
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.data.export.BomExporter
 import io.appfactory.ohmbench.data.local.ThemeMode
 import io.appfactory.ohmbench.data.local.UserPrefs
@@ -24,6 +25,7 @@ import io.appfactory.ohmbench.platform.CloudSyncState
 import io.appfactory.ohmbench.platform.DeleteAccountResult
 import io.appfactory.ohmbench.platform.EntitlementRepository
 import io.appfactory.ohmbench.platform.EntitlementSource
+import io.appfactory.ohmbench.ui.UiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -50,12 +52,12 @@ data class BomDraft(
     val quantity: String = "2",
 )
 
-data class AuthUiStatus(val isBusy: Boolean = false, val errorMessage: String? = null, val infoMessage: String? = null)
+data class AuthUiStatus(val isBusy: Boolean = false, val errorMessage: UiText? = null, val infoMessage: UiText? = null)
 
 data class DeleteAccountUiState(
     val step: DeleteAccountStep = DeleteAccountStep.NONE,
     val isBusy: Boolean = false,
-    val errorMessage: String? = null,
+    val errorMessage: UiText? = null,
     val reauthProvider: AuthProvider = AuthProvider.NONE,
     val reauthEmail: String = "",
     val clearLocalData: Boolean = false,
@@ -72,8 +74,8 @@ data class BenchUiState(
     val authCapabilities: AuthCapabilities = AuthCapabilities(isSignInSupported = false),
     val syncState: CloudSyncState = CloudSyncState(),
     val bomDraft: BomDraft = BomDraft(),
-    val exportMessage: String? = null,
-    val statusMessage: String? = null,
+    val exportMessage: UiText? = null,
+    val statusMessage: UiText? = null,
     val authStatus: AuthUiStatus = AuthUiStatus(),
     val deleteState: DeleteAccountUiState = DeleteAccountUiState(),
 )
@@ -86,8 +88,8 @@ class BenchViewModel(
     private val cloudSyncRepository: CloudSyncRepository,
 ) : ViewModel() {
     private val bomDraft = MutableStateFlow(BomDraft())
-    private val exportMessage = MutableStateFlow<String?>(null)
-    private val statusMessage = MutableStateFlow<String?>(null)
+    private val exportMessage = MutableStateFlow<UiText?>(null)
+    private val statusMessage = MutableStateFlow<UiText?>(null)
     private val authStatus = MutableStateFlow(AuthUiStatus())
     private val deleteState = MutableStateFlow(DeleteAccountUiState())
 
@@ -157,9 +159,9 @@ class BenchViewModel(
             entitlementRepository.setPreviewTier(AppTier.PRO)
             statusMessage.value =
                 if (entitlementRepository.isBillingLive) {
-                    "OhmBench Pro ($planLabel) activated."
+                    UiText.Resource(R.string.bench_status_pro_activated_live, planLabel)
                 } else {
-                    "OhmBench Pro ($planLabel) preview unlocked. Play Store billing opens soon."
+                    UiText.Resource(R.string.bench_status_pro_activated_preview, planLabel)
                 }
         }
     }
@@ -170,9 +172,9 @@ class BenchViewModel(
             val tier = entitlementRepository.tier.value
             statusMessage.value =
                 if (tier == AppTier.PRO) {
-                    "OhmBench Pro entitlement restored."
+                    UiText.Resource(R.string.bench_status_restore_success)
                 } else {
-                    "No active Play Store purchase found on this device."
+                    UiText.Resource(R.string.bench_status_restore_none)
                 }
         }
     }
@@ -222,7 +224,7 @@ class BenchViewModel(
                 ),
             )
             bomDraft.update { it.copy(refDes = incrementRefDes(it.refDes)) }
-            exportMessage.value = "Added ${d.refDes} (${d.value}) to BOM"
+            exportMessage.value = UiText.Resource(R.string.bench_export_bom_added, d.refDes, d.value)
         }
     }
 
@@ -233,7 +235,7 @@ class BenchViewModel(
     fun clearLocalBenchData() {
         viewModelScope.launch {
             benchRepository.clearAllData()
-            statusMessage.value = "Cleared saved calculations and BOM items on this device."
+            statusMessage.value = UiText.Resource(R.string.bench_status_cleared)
         }
     }
 
@@ -241,8 +243,13 @@ class BenchViewModel(
         val items = uiState.value.bomItems
         viewModelScope.launch {
             val file = withContext(Dispatchers.IO) { BomExporter.writeCsvFile(context, items) }
-            exportMessage.value = "Exported CSV (${items.size} lines): ${file.name}"
-            ShareHelper.shareExportFile(context, file, "text/csv", "Export BOM CSV")
+            exportMessage.value = UiText.Resource(R.string.bench_export_csv_done, items.size, file.name)
+            ShareHelper.shareExportFile(
+                context,
+                file,
+                "text/csv",
+                context.getString(R.string.bench_export_csv_chooser),
+            )
             onReady(file)
         }
     }
@@ -252,8 +259,13 @@ class BenchViewModel(
         val calcs = uiState.value.calculations
         viewModelScope.launch {
             val file = withContext(Dispatchers.IO) { BomExporter.writeSchematicSpecPdf(context, items, calcs) }
-            exportMessage.value = "Generated Schematic PDF: ${file.name}"
-            ShareHelper.shareExportFile(context, file, "application/pdf", "Export Schematic Spec PDF")
+            exportMessage.value = UiText.Resource(R.string.bench_export_pdf_done, file.name)
+            ShareHelper.shareExportFile(
+                context,
+                file,
+                "application/pdf",
+                context.getString(R.string.bench_export_pdf_chooser),
+            )
             onReady(file)
         }
     }
@@ -265,8 +277,13 @@ class BenchViewModel(
                     val snapshot = benchRepository.snapshot()
                     BomExporter.writeJsonBackupFile(context, snapshot)
                 }
-            statusMessage.value = "Exported local backup: ${file.name}"
-            ShareHelper.shareExportFile(context, file, "application/json", "Export OhmBench Backup")
+            statusMessage.value = UiText.Resource(R.string.bench_export_json_done, file.name)
+            ShareHelper.shareExportFile(
+                context,
+                file,
+                "application/json",
+                context.getString(R.string.bench_export_json_chooser),
+            )
             onReady(file)
         }
     }
@@ -304,11 +321,16 @@ class BenchViewModel(
                     onSuccess = {
                         AuthUiStatus(
                             isBusy = false,
-                            infoMessage = "Password reset link sent to ${email.trim()}. Check your inbox.",
+                            infoMessage = UiText.Resource(R.string.bench_auth_reset_sent, email.trim()),
                         )
                     },
                     onFailure = { err ->
-                        AuthUiStatus(isBusy = false, errorMessage = err.message ?: "Unable to send reset email.")
+                        AuthUiStatus(
+                            isBusy = false,
+                            errorMessage =
+                            err.message?.let { UiText.Dynamic(it) }
+                                ?: UiText.Resource(R.string.bench_auth_reset_failed),
+                        )
                     },
                 )
         }
@@ -324,8 +346,14 @@ class BenchViewModel(
             val res = cloudSyncRepository.syncNow(signedIn.uid)
             statusMessage.value =
                 res.fold(
-                    onSuccess = { it.message ?: "Cloud backup is up to date." },
-                    onFailure = { it.message ?: "Unable to sync right now." },
+                    onSuccess = {
+                        it.message?.let { msg -> UiText.Dynamic(msg) }
+                            ?: UiText.Resource(R.string.bench_sync_up_to_date)
+                    },
+                    onFailure = {
+                        it.message?.let { msg -> UiText.Dynamic(msg) }
+                            ?: UiText.Resource(R.string.bench_sync_failed)
+                    },
                 )
         }
     }
@@ -334,7 +362,7 @@ class BenchViewModel(
         viewModelScope.launch {
             accountAuthRepository.signOut()
             cloudSyncRepository.clearLocalSyncMetadata()
-            statusMessage.value = "Signed out. Your local bench data stays safe on this device."
+            statusMessage.value = UiText.Resource(R.string.bench_signout_done)
         }
     }
 
@@ -369,7 +397,9 @@ class BenchViewModel(
                 deleteState.update {
                     it.copy(
                         isBusy = false,
-                        errorMessage = reauth.exceptionOrNull()?.message ?: "Google verification failed.",
+                        errorMessage =
+                        reauth.exceptionOrNull()?.message?.let { msg -> UiText.Dynamic(msg) }
+                            ?: UiText.Resource(R.string.bench_reauth_google_failed),
                     )
                 }
             } else {
@@ -386,7 +416,9 @@ class BenchViewModel(
                 deleteState.update {
                     it.copy(
                         isBusy = false,
-                        errorMessage = reauth.exceptionOrNull()?.message ?: "Password verification failed.",
+                        errorMessage =
+                        reauth.exceptionOrNull()?.message?.let { msg -> UiText.Dynamic(msg) }
+                            ?: UiText.Resource(R.string.bench_reauth_password_failed),
                     )
                 }
             } else {
@@ -414,9 +446,9 @@ class BenchViewModel(
                 deleteState.value = DeleteAccountUiState()
                 statusMessage.value =
                     if (clearLocal) {
-                        "Account, cloud backup, and local data permanently deleted."
+                        UiText.Resource(R.string.bench_delete_done_all)
                     } else {
-                        "Cloud account deleted. Local bench items remain safely on this device."
+                        UiText.Resource(R.string.bench_delete_done_cloud)
                     }
             }
             is DeleteAccountResult.RequiresRecentLogin -> {
@@ -426,7 +458,7 @@ class BenchViewModel(
                         isBusy = false,
                         reauthProvider = result.provider,
                         reauthEmail = result.email,
-                        errorMessage = result.message,
+                        errorMessage = UiText.Dynamic(result.message),
                     )
                 }
             }
@@ -434,7 +466,7 @@ class BenchViewModel(
                 deleteState.update {
                     it.copy(
                         isBusy = false,
-                        errorMessage = result.message,
+                        errorMessage = UiText.Dynamic(result.message),
                     )
                 }
             }
@@ -446,14 +478,16 @@ class BenchViewModel(
             onSuccess = { signedIn ->
                 cloudSyncRepository.syncNow(signedIn.uid)
                 authStatus.value = AuthUiStatus(isBusy = false)
-                statusMessage.value = "Signed in as ${signedIn.displayName}."
+                statusMessage.value = UiText.Resource(R.string.bench_signin_success, signedIn.displayName)
                 onSuccess()
             },
             onFailure = { err ->
                 authStatus.value =
                     AuthUiStatus(
                         isBusy = false,
-                        errorMessage = err.message ?: "Unable to sign in right now.",
+                        errorMessage =
+                        err.message?.let { UiText.Dynamic(it) }
+                            ?: UiText.Resource(R.string.bench_signin_failed),
                     )
             },
         )

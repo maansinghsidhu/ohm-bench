@@ -1,5 +1,7 @@
 package io.appfactory.ohmbench.domain.engine
 
+import androidx.annotation.StringRes
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.domain.model.ESeries
 import io.appfactory.ohmbench.domain.model.LedResistorResult
 import io.appfactory.ohmbench.domain.model.OhmsLawResult
@@ -80,6 +82,22 @@ object OhmsLawLedEngine {
             derated <= 2.0 -> "2 W (Metal Oxide)"
             derated <= 5.0 -> "5 W (Wirewound)"
             else -> "10 W+ (Heatsink Power)"
+        }
+    }
+
+    @StringRes
+    fun recommendWattageRes(powerW: Double): Int {
+        val derated = powerW * 2.0
+        return when {
+            derated <= 0.0625 -> R.string.wattage_1_16
+            derated <= 0.1 -> R.string.wattage_1_10
+            derated <= 0.125 -> R.string.wattage_1_8
+            derated <= 0.25 -> R.string.wattage_1_4
+            derated <= 0.5 -> R.string.wattage_1_2
+            derated <= 1.0 -> R.string.wattage_1
+            derated <= 2.0 -> R.string.wattage_2
+            derated <= 5.0 -> R.string.wattage_5
+            else -> R.string.wattage_10_plus
         }
     }
 

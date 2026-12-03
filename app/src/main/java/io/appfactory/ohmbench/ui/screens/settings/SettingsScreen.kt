@@ -1,5 +1,6 @@
 package io.appfactory.ohmbench.ui.screens.settings
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -28,6 +30,7 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Feedback
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.StarOutline
@@ -44,6 +47,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -60,6 +64,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ohmbench.BuildConfig
@@ -68,6 +75,7 @@ import io.appfactory.ohmbench.data.local.ThemeMode
 import io.appfactory.ohmbench.domain.model.BandCount
 import io.appfactory.ohmbench.domain.model.ESeries
 import io.appfactory.ohmbench.platform.AccountState
+import io.appfactory.ohmbench.platform.AppLocaleManager
 import io.appfactory.ohmbench.platform.AppTier
 import io.appfactory.ohmbench.platform.CloudSyncStatus
 import io.appfactory.ohmbench.platform.DistributionInfo
@@ -95,10 +103,11 @@ fun SettingsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     var showLogoutDialog by rememberSaveable { mutableStateOf(false) }
     var showClearCacheDialog by rememberSaveable { mutableStateOf(false) }
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(uiState.statusMessage) {
         uiState.statusMessage?.let { msg ->
-            snackbarHostState.showSnackbar(msg)
+            snackbarHostState.showSnackbar(msg.resolve(context))
             viewModel.clearStatusMessage()
         }
     }
@@ -114,6 +123,7 @@ fun SettingsScreen(
             onOpenAuth = onOpenAuth,
             onOpenSubscription = onOpenSubscription,
             onOpenLegal = onOpenLegal,
+            onOpenLanguagePicker = { showLanguageDialog = true },
             onRequestLogout = { showLogoutDialog = true },
             onRequestClearData = { showClearCacheDialog = true },
             modifier = Modifier.padding(innerPadding),
@@ -125,8 +135,10 @@ fun SettingsScreen(
         viewModel = viewModel,
         showLogoutDialog = showLogoutDialog,
         showClearCacheDialog = showClearCacheDialog,
+        showLanguageDialog = showLanguageDialog,
         onDismissLogout = { showLogoutDialog = false },
         onDismissClearCache = { showClearCacheDialog = false },
+        onDismissLanguage = { showLanguageDialog = false },
         onReauthGoogle = { viewModel.reauthWithGoogleAndDelete(context) },
     )
 }
@@ -138,10 +150,10 @@ private fun SettingsTopBar(onBack: () -> Unit) {
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         navigationIcon = {
             IconButton(onClick = onBack, modifier = Modifier.testTag("settings_back_button")) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
             }
         },
-        title = { Text("Settings & Account", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        title = { Text(stringResource(R.string.settings_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
     )
 }
 
@@ -152,6 +164,7 @@ private fun SettingsContentColumn(
     onOpenAuth: () -> Unit,
     onOpenSubscription: () -> Unit,
     onOpenLegal: (LegalDocumentType) -> Unit,
+    onOpenLanguagePicker: () -> Unit,
     onRequestLogout: () -> Unit,
     onRequestClearData: () -> Unit,
     modifier: Modifier = Modifier,
@@ -174,6 +187,7 @@ private fun SettingsContentColumn(
         )
         SubscriptionSection(tier = uiState.tier, onOpenSubscription = onOpenSubscription)
         AppPreferencesSection(uiState = uiState, viewModel = viewModel)
+        LanguageSectionCard(onOpenLanguagePicker = onOpenLanguagePicker)
         DataAndPrivacySection(
             onExportJson = { viewModel.exportJsonBackup(context) },
             onRequestClearData = onRequestClearData,
@@ -195,8 +209,10 @@ private fun SettingsDialogCoordinator(
     viewModel: BenchViewModel,
     showLogoutDialog: Boolean,
     showClearCacheDialog: Boolean,
+    showLanguageDialog: Boolean,
     onDismissLogout: () -> Unit,
     onDismissClearCache: () -> Unit,
+    onDismissLanguage: () -> Unit,
     onReauthGoogle: () -> Unit,
 ) {
     if (showLogoutDialog) {
@@ -216,6 +232,9 @@ private fun SettingsDialogCoordinator(
                 viewModel.clearLocalBenchData()
             },
         )
+    }
+    if (showLanguageDialog) {
+        LanguagePickerDialog(onDismiss = onDismissLanguage)
     }
     DeleteAccountHostDialog(
         deleteState = uiState.deleteState,
@@ -241,7 +260,7 @@ private fun AccountAndSyncSection(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Account & Cloud Sync", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_account_title), style = MaterialTheme.typography.titleMedium)
             if (!uiState.authCapabilities.isSignInSupported) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -249,9 +268,9 @@ private fun AccountAndSyncSection(
                 ) {
                     Icon(Icons.Outlined.CloudOff, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("100% Offline FOSS Edition", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.settings_foss_title), style = MaterialTheme.typography.titleSmall)
                         Text(
-                            text = "Zero internet permissions or cloud servers. Use local JSON/CSV/PDF backup below.",
+                            text = stringResource(R.string.settings_foss_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -278,9 +297,7 @@ private fun AccountAndSyncSection(
 @Composable
 private fun SignedOutAccountBlock(onOpenAuth: () -> Unit) {
     Text(
-        text =
-        "Sign in optionally with Google or Email to back up saved calculations, BOM lists, and preferences " +
-            "to your private cloud vault.",
+        text = stringResource(R.string.settings_signed_out_desc),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -289,7 +306,11 @@ private fun SignedOutAccountBlock(onOpenAuth: () -> Unit) {
         modifier = Modifier.fillMaxWidth().testTag("settings_sign_in_button"),
     ) {
         Icon(Icons.Outlined.CloudSync, contentDescription = null)
-        Text("Sign In / Create Account", modifier = Modifier.padding(start = 8.dp), maxLines = 1)
+        Text(
+            stringResource(R.string.settings_btn_sign_in),
+            modifier = Modifier.padding(start = 8.dp),
+            maxLines = 1,
+        )
     }
 }
 
@@ -310,7 +331,13 @@ private fun SignedInAccountBlock(
         ) {
             Icon(Icons.Outlined.CloudSync, contentDescription = null)
             Text(
-                text = if (uiState.syncState.status == CloudSyncStatus.SYNCING) "Syncing..." else "Sync Now",
+                text = stringResource(
+                    if (uiState.syncState.status == CloudSyncStatus.SYNCING) {
+                        R.string.settings_btn_syncing
+                    } else {
+                        R.string.settings_btn_sync_now
+                    },
+                ),
                 modifier = Modifier.padding(start = 6.dp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -321,7 +348,7 @@ private fun SignedInAccountBlock(
             modifier = Modifier.weight(1f).testTag("settings_logout_button"),
         ) {
             Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null)
-            Text("Log Out", modifier = Modifier.padding(start = 6.dp), maxLines = 1)
+            Text(stringResource(R.string.settings_btn_log_out), modifier = Modifier.padding(start = 6.dp), maxLines = 1)
         }
     }
     OutlinedButton(
@@ -330,7 +357,11 @@ private fun SignedInAccountBlock(
         modifier = Modifier.fillMaxWidth().testTag("settings_delete_account_button"),
     ) {
         Icon(Icons.Outlined.DeleteForever, contentDescription = null)
-        Text("Delete Account", modifier = Modifier.padding(start = 6.dp), maxLines = 1)
+        Text(
+            stringResource(R.string.settings_btn_delete_account),
+            modifier = Modifier.padding(start = 6.dp),
+            maxLines = 1,
+        )
     }
 }
 
@@ -346,6 +377,7 @@ private fun SignedInProfileHeader(
             .take(2)
             .joinToString("") { it.first().uppercaseChar().toString() }
             .ifBlank { "OB" }
+    val providerLabel = stringResource(account.provider.labelRes)
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -374,7 +406,7 @@ private fun SignedInProfileHeader(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = account.email.ifBlank { account.provider.label },
+                text = account.email.ifBlank { providerLabel },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -382,7 +414,7 @@ private fun SignedInProfileHeader(
             )
             val syncLabel = formatSyncLabel(syncState.status, syncState.lastSyncedAtMs)
             Text(
-                text = "${account.provider.label} • $syncLabel",
+                text = "$providerLabel • $syncLabel",
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.secondary,
                 maxLines = 1,
@@ -410,17 +442,12 @@ private fun SubscriptionSection(tier: AppTier, onOpenSubscription: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(Icons.Outlined.WorkspacePremium, contentDescription = null)
-                    Text("Subscription & Plan", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.settings_sub_title), style = MaterialTheme.typography.titleMedium)
                 }
                 ProBadgeChip(isProUnlocked = isPro)
             }
             Text(
-                text =
-                if (isPro) {
-                    "OhmBench Pro active — all oscilloscope simulators, divider optimizer, BOM exports & AI Advisor."
-                } else {
-                    "Current plan: Free Core (ad-free). Explore Pro simulators, BOM PDF/CSV export & pricing."
-                },
+                text = stringResource(if (isPro) R.string.settings_sub_desc_pro else R.string.settings_sub_desc_free),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -428,7 +455,11 @@ private fun SubscriptionSection(tier: AppTier, onOpenSubscription: () -> Unit) {
                 onClick = onOpenSubscription,
                 modifier = Modifier.fillMaxWidth().testTag("settings_open_subscription_button"),
             ) {
-                Text("Manage Plan & Compare Features", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.settings_btn_manage_plan),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -442,8 +473,8 @@ private fun AppPreferencesSection(uiState: BenchUiState, viewModel: BenchViewMod
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("App Preferences", style = MaterialTheme.typography.titleMedium)
-            Text("Theme", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_prefs_title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_prefs_theme), style = MaterialTheme.typography.titleSmall)
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -453,25 +484,25 @@ private fun AppPreferencesSection(uiState: BenchUiState, viewModel: BenchViewMod
                         selected = prefs.themeMode == mode,
                         onClick = { viewModel.setThemeMode(mode) },
                         modifier = Modifier.testTag("theme_mode_${mode.name.lowercase()}"),
-                        label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(mode.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     )
                 }
             }
             SettingsSwitchRow(
-                title = "Material You Dynamic Color",
-                subtitle = "Use Android 12+ wallpaper palette instead of signature Solder-Mask colors",
+                title = stringResource(R.string.settings_prefs_dynamic_title),
+                subtitle = stringResource(R.string.settings_prefs_dynamic_desc),
                 checked = prefs.dynamicColor,
                 testTag = "dynamic_color_switch",
                 onCheckedChange = viewModel::setDynamicColor,
             )
             SettingsSwitchRow(
-                title = "Tactile Haptic Detents",
-                subtitle = "Subtle vibration when tapping axial resistor bands and color swatches",
+                title = stringResource(R.string.settings_prefs_haptics_title),
+                subtitle = stringResource(R.string.settings_prefs_haptics_desc),
                 checked = prefs.hapticsEnabled,
                 testTag = "settings_haptics_switch",
                 onCheckedChange = viewModel::setHapticsEnabled,
             )
-            Text("Default Resistor Bands & E-Series", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_prefs_defaults), style = MaterialTheme.typography.titleSmall)
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -480,7 +511,7 @@ private fun AppPreferencesSection(uiState: BenchUiState, viewModel: BenchViewMod
                     FilterChip(
                         selected = prefs.defaultBandCount == count,
                         onClick = { viewModel.setDefaultBandCount(count) },
-                        label = { Text(count.label, maxLines = 1) },
+                        label = { Text(stringResource(count.labelRes), maxLines = 1) },
                     )
                 }
                 ESeries.entries.forEach { series ->
@@ -491,6 +522,54 @@ private fun AppPreferencesSection(uiState: BenchUiState, viewModel: BenchViewMod
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
+    val context = LocalContext.current
+    val currentLanguage =
+        AppLocaleManager.displayNameForTag(
+            AppLocaleManager.getSelectedLocaleTag(context),
+            stringResource(R.string.language_system_default),
+        )
+    Surface(
+        onClick = onOpenLanguagePicker,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("settings_language_card"),
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Outlined.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_language_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(
+                        text = currentLanguage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.settings_language_change),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
         }
     }
 }
@@ -507,35 +586,35 @@ private fun DataAndPrivacySection(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text("Data & Privacy", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_data_title), style = MaterialTheme.typography.titleMedium)
             SettingsActionRow(
                 icon = Icons.Outlined.Download,
-                title = "Export Local Backup (JSON)",
-                subtitle = "Save or share all calculations and BOM parts",
+                title = stringResource(R.string.settings_export_json_title),
+                subtitle = stringResource(R.string.settings_export_json_desc),
                 testTag = "settings_export_backup_button",
                 onClick = onExportJson,
             )
             HorizontalDivider()
             SettingsActionRow(
                 icon = Icons.Outlined.DeleteForever,
-                title = "Clear Local Calculations & BOM",
-                subtitle = "Remove on-device saved history and BOM items",
+                title = stringResource(R.string.settings_clear_data_title),
+                subtitle = stringResource(R.string.settings_clear_data_desc),
                 testTag = "settings_clear_cache_button",
                 onClick = onRequestClearData,
             )
             HorizontalDivider()
             SettingsActionRow(
                 icon = Icons.Outlined.Policy,
-                title = "Privacy Policy",
-                subtitle = "How OhmBench protects your local & optional cloud data",
+                title = stringResource(R.string.settings_privacy_title),
+                subtitle = stringResource(R.string.settings_privacy_desc),
                 testTag = "settings_privacy_button",
                 onClick = onOpenPrivacy,
             )
             HorizontalDivider()
             SettingsActionRow(
                 icon = Icons.Outlined.Description,
-                title = "Terms of Service",
-                subtitle = "Apache 2.0 license and engineering disclaimer",
+                title = stringResource(R.string.settings_terms_title),
+                subtitle = stringResource(R.string.settings_terms_desc),
                 testTag = "settings_terms_button",
                 onClick = onOpenTerms,
             )
@@ -551,16 +630,19 @@ private fun AboutAndGrowthSection(onOpenLicenses: () -> Unit) {
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text("About & Growth", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_about_title), style = MaterialTheme.typography.titleMedium)
             SettingsActionRow(
                 icon = Icons.Outlined.StarOutline,
-                title = if (DistributionInfo.IS_FOSS) "Star on GitHub" else "Rate OhmBench",
-                subtitle =
-                if (DistributionInfo.IS_FOSS) {
-                    "View source & releases"
-                } else {
-                    "Support indie open-source tools"
-                },
+                title = stringResource(
+                    if (DistributionInfo.IS_FOSS) R.string.settings_star_github else R.string.settings_rate_app,
+                ),
+                subtitle = stringResource(
+                    if (DistributionInfo.IS_FOSS) {
+                        R.string.settings_star_github_desc
+                    } else {
+                        R.string.settings_rate_app_desc
+                    },
+                ),
                 testTag = "settings_rate_button",
                 onClick = {
                     val urlRes = if (DistributionInfo.IS_FOSS) R.string.github_repo_url else R.string.play_store_url
@@ -570,16 +652,16 @@ private fun AboutAndGrowthSection(onOpenLicenses: () -> Unit) {
             HorizontalDivider()
             SettingsActionRow(
                 icon = Icons.Outlined.Share,
-                title = "Share OhmBench",
-                subtitle = "Send link to classmates, lab partners, or makers",
+                title = stringResource(R.string.settings_share_title),
+                subtitle = stringResource(R.string.settings_share_desc),
                 testTag = "settings_share_button",
                 onClick = { ShareHelper.shareAppText(context, DistributionInfo.IS_FOSS) },
             )
             HorizontalDivider()
             SettingsActionRow(
                 icon = Icons.Outlined.Feedback,
-                title = "Send Feedback",
-                subtitle = "Report a bug or suggest a new electronics calculator",
+                title = stringResource(R.string.settings_feedback_title),
+                subtitle = stringResource(R.string.settings_feedback_desc),
                 testTag = "settings_feedback_button",
                 onClick = {
                     ShareHelper.sendFeedbackEmail(context, BuildConfig.VERSION_NAME, DistributionInfo.CHANNEL)
@@ -588,8 +670,12 @@ private fun AboutAndGrowthSection(onOpenLicenses: () -> Unit) {
             HorizontalDivider()
             SettingsActionRow(
                 icon = Icons.Outlined.Code,
-                title = "Version ${BuildConfig.VERSION_NAME} (${DistributionInfo.CHANNEL})",
-                subtitle = "Tap to view open-source licenses",
+                title = stringResource(
+                    R.string.settings_version_title,
+                    BuildConfig.VERSION_NAME,
+                    DistributionInfo.CHANNEL,
+                ),
+                subtitle = stringResource(R.string.settings_version_desc),
                 testTag = "settings_licenses_button",
                 onClick = onOpenLicenses,
             )
@@ -613,30 +699,36 @@ private fun DeveloperPreviewSection(isPro: Boolean, onToggleProPreview: (Boolean
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Developer & Preview", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.settings_dev_title), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = "Test Free & Pro features before Play Billing goes live",
+                        text = stringResource(R.string.settings_dev_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Icon(
                     imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
+                    contentDescription = stringResource(
+                        if (expanded) R.string.settings_cd_collapse else R.string.settings_cd_expand,
+                    ),
                 )
             }
 
             if (expanded) {
                 HorizontalDivider()
                 SettingsSwitchRow(
-                    title = "Pro Preview Mode",
-                    subtitle = "Toggle Free <-> Pro Preview to test 555 Sim, Divider, PCB, BOM & AI Advisor",
+                    title = stringResource(R.string.settings_pro_preview_title),
+                    subtitle = stringResource(R.string.settings_pro_preview_desc),
                     checked = isPro,
                     testTag = "pro_preview_switch",
                     onCheckedChange = onToggleProPreview,
                 )
                 Text(
-                    text = "Channel: ${DistributionInfo.CHANNEL} • VersionCode: ${BuildConfig.VERSION_CODE}",
+                    text = stringResource(
+                        R.string.settings_channel_version_code,
+                        DistributionInfo.CHANNEL,
+                        BuildConfig.VERSION_CODE,
+                    ),
                     style = MonoCaptionStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -706,16 +798,21 @@ private fun SettingsActionRow(
     }
 }
 
+@Composable
 private fun formatSyncLabel(status: CloudSyncStatus, lastSyncedMs: Long?): String = when (status) {
-    CloudSyncStatus.SYNCING -> "Syncing..."
-    CloudSyncStatus.ERROR -> "Sync paused"
-    CloudSyncStatus.OFFLINE_ONLY -> "Offline only"
+    CloudSyncStatus.SYNCING -> stringResource(R.string.sync_status_syncing)
+    CloudSyncStatus.ERROR -> stringResource(R.string.sync_status_paused)
+    CloudSyncStatus.OFFLINE_ONLY -> stringResource(R.string.sync_status_offline)
     CloudSyncStatus.SYNCED -> {
         val time =
             lastSyncedMs?.let {
                 DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(it))
             }
-        if (time != null) "Synced $time" else "Synced"
+        if (time != null) {
+            stringResource(R.string.sync_status_synced_time, time)
+        } else {
+            stringResource(R.string.sync_status_synced)
+        }
     }
-    CloudSyncStatus.IDLE -> "Ready to sync"
+    CloudSyncStatus.IDLE -> stringResource(R.string.sync_status_ready)
 }

@@ -21,8 +21,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.domain.engine.EngineeringFormat
 import io.appfactory.ohmbench.domain.model.AdvisorTopic
 import io.appfactory.ohmbench.domain.model.FilterTopology
@@ -54,7 +56,7 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 ProBadgeChip(isProUnlocked = true)
-                Text("555 Timer Oscilloscope", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.timer_555_title), style = MaterialTheme.typography.titleMedium)
             }
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -72,7 +74,7 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                             )
                         },
                         modifier = Modifier.testTag("timer_mode_${mode.name.lowercase()}"),
-                        label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { Text(stringResource(mode.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     )
                 }
             }
@@ -82,7 +84,7 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                     onValueChange = {
                         viewModel.updateTimer(uiState.timerMode, it, uiState.timerR2Input, uiState.timerCapUfInput)
                     },
-                    label = { Text("R1 (Ω/k)", maxLines = 1) },
+                    label = { Text(stringResource(R.string.timer_label_r1), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -92,7 +94,7 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                         onValueChange = {
                             viewModel.updateTimer(uiState.timerMode, uiState.timerR1Input, it, uiState.timerCapUfInput)
                         },
-                        label = { Text("R2 (Ω/k)", maxLines = 1) },
+                        label = { Text(stringResource(R.string.timer_label_r2), maxLines = 1) },
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
@@ -102,7 +104,7 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                     onValueChange = {
                         viewModel.updateTimer(uiState.timerMode, uiState.timerR1Input, uiState.timerR2Input, it)
                     },
-                    label = { Text("C (µF)", maxLines = 1) },
+                    label = { Text(stringResource(R.string.timer_label_c), maxLines = 1) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -118,21 +120,37 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
 private fun Timer555MetricsBlock(res: io.appfactory.ohmbench.domain.model.Timer555Result, onSave: () -> Unit) {
     Timer555OscilloscopeCanvas(samples = res.samples)
     Text(
-        text = "Green: Pin 3 OUT  |  Cyan: Pin 2/6 Vcap  |  Gold: 1/3 & 2/3 Vcc",
+        text = stringResource(R.string.timer_legend),
         style = MonoCaptionStyle,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        MetricPill("Freq", EngineeringFormat.formatFrequency(res.frequencyHz), Modifier.weight(1f))
-        MetricPill("Duty", EngineeringFormat.formatPercent(res.dutyCyclePercent), Modifier.weight(1f))
+        MetricPill(
+            stringResource(R.string.timer_metric_freq),
+            EngineeringFormat.formatFrequency(res.frequencyHz),
+            Modifier.weight(1f),
+        )
+        MetricPill(
+            stringResource(R.string.timer_metric_duty),
+            EngineeringFormat.formatPercent(res.dutyCyclePercent),
+            Modifier.weight(1f),
+        )
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        MetricPill("T-High", EngineeringFormat.formatTime(res.highTimeSec), Modifier.weight(1f))
-        MetricPill("T-Low", EngineeringFormat.formatTime(res.lowTimeSec), Modifier.weight(1f))
+        MetricPill(
+            stringResource(R.string.timer_metric_thigh),
+            EngineeringFormat.formatTime(res.highTimeSec),
+            Modifier.weight(1f),
+        )
+        MetricPill(
+            stringResource(R.string.timer_metric_tlow),
+            EngineeringFormat.formatTime(res.lowTimeSec),
+            Modifier.weight(1f),
+        )
     }
     Button(onClick = onSave) {
         Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
-        Text("Save 555 Timing", modifier = Modifier.padding(start = 6.dp))
+        Text(stringResource(R.string.timer_save_button), modifier = Modifier.padding(start = 6.dp))
     }
 }
 
@@ -143,7 +161,7 @@ private fun FilterBodeSimulatorCard(uiState: LabUiState, viewModel: LabViewModel
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("RC / RL / LC Filter Bode Plot", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.filter_bode_title), style = MaterialTheme.typography.titleMedium)
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -159,7 +177,7 @@ private fun FilterBodeSimulatorCard(uiState: LabUiState, viewModel: LabViewModel
                                 uiState.filterIndMhInput,
                             )
                         },
-                        label = { Text(topo.label, maxLines = 1) },
+                        label = { Text(stringResource(topo.labelRes), maxLines = 1) },
                     )
                 }
             }
@@ -167,12 +185,20 @@ private fun FilterBodeSimulatorCard(uiState: LabUiState, viewModel: LabViewModel
             uiState.filterResult?.let { res ->
                 BodePlotCanvas(points = res.bodePoints)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricPill("Cutoff / f0", EngineeringFormat.formatFrequency(res.cutoffHz), Modifier.weight(1f))
-                    MetricPill("Tau (τ)", EngineeringFormat.formatTime(res.timeConstantSec), Modifier.weight(1f))
+                    MetricPill(
+                        stringResource(R.string.filter_metric_cutoff),
+                        EngineeringFormat.formatFrequency(res.cutoffHz),
+                        Modifier.weight(1f),
+                    )
+                    MetricPill(
+                        stringResource(R.string.filter_metric_tau),
+                        EngineeringFormat.formatTime(res.timeConstantSec),
+                        Modifier.weight(1f),
+                    )
                 }
                 Button(onClick = viewModel::saveFilterToBench, modifier = Modifier.testTag("filter_save_button")) {
                     Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
-                    Text("Save Filter Spec", modifier = Modifier.padding(start = 6.dp))
+                    Text(stringResource(R.string.filter_save_button), modifier = Modifier.padding(start = 6.dp))
                 }
             }
         }
@@ -192,7 +218,7 @@ private fun FilterInputsRow(uiState: LabUiState, viewModel: LabViewModel) {
                     uiState.filterIndMhInput,
                 )
             },
-            label = { Text("R (Ω/k)", maxLines = 1) },
+            label = { Text(stringResource(R.string.filter_label_r), maxLines = 1) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
@@ -206,7 +232,7 @@ private fun FilterInputsRow(uiState: LabUiState, viewModel: LabViewModel) {
                     uiState.filterIndMhInput,
                 )
             },
-            label = { Text("C (nF)", maxLines = 1) },
+            label = { Text(stringResource(R.string.filter_label_c), maxLines = 1) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
@@ -220,7 +246,7 @@ private fun FilterInputsRow(uiState: LabUiState, viewModel: LabViewModel) {
                     l,
                 )
             },
-            label = { Text("L (mH)", maxLines = 1) },
+            label = { Text(stringResource(R.string.filter_label_l), maxLines = 1) },
             singleLine = true,
             modifier = Modifier.weight(1f),
         )
@@ -239,15 +265,12 @@ fun AiAdvisorProSection(uiState: LabUiState, isCloudConfigured: Boolean, viewMod
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 ProBadgeChip(isProUnlocked = true)
-                Text("AI Circuit & Component Advisor", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.lab_gate_ai_title), style = MaterialTheme.typography.titleMedium)
             }
             Text(
-                text =
-                if (isCloudConfigured) {
-                    "Engine: Firebase AI Logic (Gemini) with offline fallback"
-                } else {
-                    "Engine: 100% Offline Lab Heuristic Advisor (zero cloud required)"
-                },
+                text = stringResource(
+                    if (isCloudConfigured) R.string.advisor_engine_cloud else R.string.advisor_engine_offline,
+                ),
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -263,7 +286,7 @@ fun AiAdvisorProSection(uiState: LabUiState, isCloudConfigured: Boolean, viewMod
                         uiState.advisorCurrentMa,
                     )
                 },
-                label = { Text("Target Value (e.g. 3.75k, 220, 1kHz)", maxLines = 1) },
+                label = { Text(stringResource(R.string.advisor_label_target), maxLines = 1) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -278,7 +301,7 @@ fun AiAdvisorProSection(uiState: LabUiState, isCloudConfigured: Boolean, viewMod
                         uiState.advisorCurrentMa,
                     )
                 },
-                label = { Text("Circuit Notes (rail, package, tolerance)", maxLines = 1) },
+                label = { Text(stringResource(R.string.advisor_label_notes), maxLines = 1) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -292,7 +315,7 @@ fun AiAdvisorProSection(uiState: LabUiState, isCloudConfigured: Boolean, viewMod
                 } else {
                     Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
                 }
-                Text("Analyze Circuit", modifier = Modifier.padding(start = 6.dp))
+                Text(stringResource(R.string.advisor_btn_analyze), modifier = Modifier.padding(start = 6.dp))
             }
 
             uiState.advisorResponse?.let { resp ->
@@ -320,7 +343,7 @@ private fun AdvisorTopicChipsRow(uiState: LabUiState, viewModel: LabViewModel) {
                         uiState.advisorCurrentMa,
                     )
                 },
-                label = { Text(topic.label, maxLines = 1) },
+                label = { Text(stringResource(topic.labelRes), maxLines = 1) },
             )
         }
     }
@@ -333,7 +356,7 @@ private fun AdvisorResponseBlock(resp: io.appfactory.ohmbench.domain.model.Advis
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
-            text = "${resp.title} [${resp.source.badge}]",
+            text = "${resp.title} [${stringResource(resp.source.badgeRes)}]",
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.secondary,
         )

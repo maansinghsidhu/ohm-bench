@@ -1,0 +1,25 @@
+OhmBench (`io.appfactory.ohmbench`) é a sua bancada eletrônica offline definitiva, projetada para engenheiros elétricos, makers, hobbistas e estudantes. Seja depurando uma PCB no laboratório, projetando um circuito analógico ou calculando valores precisos de resistores, o OhmBench oferece cálculos instantâneos sem internet e sem anúncios.
+
+### 🛠️ Recursos gratuitos principais
+- **Decodificador de Código de Cores**: Decodifique na hora resistores de 4, 5 e 6 faixas com tolerâncias e coeficientes de temperatura.
+- **Decodificador de Resistores SMD**: Decodifique códigos EIA-24, EIA-96 e de 3/4 dígitos sem esforço.
+- **Calculadora da Lei de Ohm**: Calcule Tensão ($V$), Corrente ($I$), Resistência ($R$) e Potência ($P$) inserindo quaisquer duas variáveis.
+- **Calculadora de Divisor de Tensão**: Encontre rapidamente tensões de saída e pares ótimos de resistores.
+- **Calculadora de Resistor LED**: Calcule valores exatos de resistores limitadores de corrente em série.
+
+### ⚡ Ferramentas avançadas Pro
+- **Calculadora de Timer 555**: Projete circuitos astáveis e monoestáveis com frequência, período e ciclo de trabalho em tempo real.
+- **Largura de Trilha PCB**: Estime larguras seguras para camadas internas e externas seguindo os padrões IPC-2221.
+- **Gerenciador BOM e Exportação CSV/PDF**: Monte, organize e exporte listas de materiais com designadores e invólucros.
+- **Arquivo de Cálculos Salvos**: Salve e revise cálculos frequentes a qualquer momento.
+
+### 🚀 Superpoderes nativos do Android
+- **Widget Glance**: Coloque um decodificador rápido ou Lei de Ohm na sua tela inicial.
+- **Bloco de Configurações Rápidas**: Acesse as ferramentas direto do painel de notificações.
+- **Atalhos do App**: Pressione e segure o ícone para abrir suas calculadoras favoritas.
+
+### 🔒 Garantia de Privacidade e Código Aberto
+- **100% Offline**: Funciona totalmente offline sem permissões de rede na versão FOSS.
+- **Backup e Sincronização Opcionais**: Login opcional com Google ou e-mail na versão Play.
+- **Zero Anúncios e Rastreadores**: Interface Material 3 limpa sem telemetria.
+- **Código Aberto**: Construído de forma transparente sob a licença Apache 2.0.

@@ -1,5 +1,6 @@
 package io.appfactory.ohmbench
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -14,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.ohmbench.data.local.ThemeMode
 import io.appfactory.ohmbench.data.local.UserPrefs
+import io.appfactory.ohmbench.platform.AppLocaleManager
 import io.appfactory.ohmbench.ui.AppRoot
 import io.appfactory.ohmbench.ui.theme.OhmBenchTheme
 
@@ -22,6 +24,10 @@ class MainActivity : ComponentActivity() {
         (application as? OhmBenchApplication)?.container ?: AppContainer(applicationContext)
     }
     private val activeRoute = mutableStateOf(ROUTE_RESISTOR)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -15,12 +15,14 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.ui.theme.IbmPlexMonoFamily
 import io.appfactory.ohmbench.ui.theme.SmdCeramicBody
 import io.appfactory.ohmbench.ui.theme.SmdSolderPad
@@ -29,6 +31,7 @@ import io.appfactory.ohmbench.ui.theme.SmdSolderPad
 fun SmdChipCanvas(codeText: String, isValid: Boolean, modifier: Modifier = Modifier) {
     val accent = if (isValid) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error
     val display = codeText.ifBlank { "---" }.uppercase().take(6)
+    val cdText = stringResource(R.string.smd_canvas_cd, display)
 
     Box(
         modifier =
@@ -36,7 +39,7 @@ fun SmdChipCanvas(codeText: String, isValid: Boolean, modifier: Modifier = Modif
             .fillMaxWidth()
             .height(112.dp)
             .testTag("smd_chip_canvas")
-            .semantics { contentDescription = "SMD resistor chip marked $display" },
+            .semantics { contentDescription = cdText },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.matchParentSize()) {

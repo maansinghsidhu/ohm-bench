@@ -17,8 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.platform.AccountState
 import io.appfactory.ohmbench.platform.AppTier
 import io.appfactory.ohmbench.platform.DistributionInfo
@@ -31,13 +33,15 @@ fun BenchSettingsCard(uiState: BenchUiState, onOpenSettings: () -> Unit, onOpenS
     val isPro = uiState.tier == AppTier.PRO
     val accountSummary =
         when (val account = uiState.accountState) {
-            is AccountState.SignedIn -> "${account.displayName} (${account.provider.label})"
+            is AccountState.SignedIn -> "${account.displayName} (${stringResource(account.provider.labelRes)})"
             AccountState.SignedOut ->
-                if (DistributionInfo.IS_FOSS) {
-                    "Offline local storage (100% FOSS)"
-                } else {
-                    "Offline local mode • Optional cloud sync"
-                }
+                stringResource(
+                    if (DistributionInfo.IS_FOSS) {
+                        R.string.bench_account_summary_foss
+                    } else {
+                        R.string.bench_account_summary_play_offline
+                    },
+                )
         }
 
     SilkscreenCard(modifier = Modifier.testTag("bench_settings_card")) {
@@ -51,7 +55,10 @@ fun BenchSettingsCard(uiState: BenchUiState, onOpenSettings: () -> Unit, onOpenS
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Workbench & Account", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = stringResource(R.string.bench_settings_card_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                     Text(
                         text = accountSummary,
                         style = MonoCaptionStyle,
@@ -72,7 +79,7 @@ fun BenchSettingsCard(uiState: BenchUiState, onOpenSettings: () -> Unit, onOpenS
                 ) {
                     Icon(Icons.Outlined.Settings, contentDescription = null)
                     Text(
-                        text = "Settings",
+                        text = stringResource(R.string.bench_btn_settings),
                         modifier = Modifier.padding(start = 6.dp),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -84,7 +91,7 @@ fun BenchSettingsCard(uiState: BenchUiState, onOpenSettings: () -> Unit, onOpenS
                 ) {
                     Icon(Icons.Outlined.WorkspacePremium, contentDescription = null)
                     Text(
-                        text = if (isPro) "Pro Plan" else "Plans",
+                        text = stringResource(if (isPro) R.string.bench_btn_pro_plan else R.string.bench_btn_plans),
                         modifier = Modifier.padding(start = 6.dp),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

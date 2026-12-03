@@ -20,9 +20,11 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.domain.model.BandCount
 import io.appfactory.ohmbench.domain.model.ResistorColor
 import io.appfactory.ohmbench.ui.theme.CarbonFilmBody
@@ -47,6 +49,9 @@ fun AxialResistorCanvas(
     val currentHaptics by rememberUpdatedState(hapticsEnabled)
     val highlightColor = MaterialTheme.colorScheme.primary
     val borderColor = MaterialTheme.colorScheme.outline
+    val bandCountLabel = stringResource(bandCount.labelRes)
+    val bandNames = bands.map { stringResource(it.displayNameRes) }.joinToString()
+    val cdText = stringResource(R.string.resistor_canvas_cd, bandCountLabel, bandNames)
 
     Canvas(
         modifier =
@@ -54,10 +59,7 @@ fun AxialResistorCanvas(
             .fillMaxWidth()
             .height(128.dp)
             .testTag("resistor_body_canvas")
-            .semantics {
-                val names = bands.joinToString { it.displayName }
-                contentDescription = "Interactive ${bandCount.label} axial resistor with bands $names"
-            }.pointerInput(Unit) {
+            .semantics { contentDescription = cdText }.pointerInput(Unit) {
                 detectTapGestures { tapOffset ->
                     val positions = bandPositions(currentBandCount, size.width.toFloat())
                     val nearest = positions.indices.minByOrNull { abs(positions[it] - tapOffset.x) }
