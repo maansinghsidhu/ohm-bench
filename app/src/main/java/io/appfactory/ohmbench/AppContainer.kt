@@ -23,6 +23,7 @@ class AppContainer(context: Context) {
         BenchRepository(
             savedCalculationDao = database.savedCalculationDao(),
             bomItemDao = database.bomItemDao(),
+            database = database,
         )
     }
     val userPrefsRepository: UserPrefsRepository by lazy { UserPrefsRepository(appContext) }

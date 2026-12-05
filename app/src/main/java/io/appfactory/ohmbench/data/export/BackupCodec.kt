@@ -3,6 +3,7 @@ package io.appfactory.ohmbench.data.export
 import io.appfactory.ohmbench.data.local.db.BomItemEntity
 import io.appfactory.ohmbench.data.local.db.SavedCalculationEntity
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -75,4 +76,15 @@ object BackupCodec {
     fun encode(snapshot: OhmBenchBackupSnapshot): String = json.encodeToString(snapshot)
 
     fun decode(rawJson: String): OhmBenchBackupSnapshot = json.decodeFromString(rawJson)
+
+    fun decodeOrNull(rawJson: String): OhmBenchBackupSnapshot? {
+        if (rawJson.isBlank()) return null
+        return try {
+            decode(rawJson)
+        } catch (_: SerializationException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+    }
 }

@@ -1,25 +1,25 @@
-OhmBench (`io.appfactory.ohmbench`) es tu banco de trabajo electrónico definitivo sin conexión, diseñado para ingenieros eléctricos, makers, aficionados y estudiantes. Ya sea depurando una PCB en el laboratorio, diseñando un circuito analógico o calculando valores exactos de resistencias, OhmBench ofrece cálculos instantáneos y precisos sin internet ni anuncios.
+OhmBench (io.appfactory.ohmbench) es tu banco de trabajo electrónico definitivo sin conexión, diseñado para ingenieros eléctricos, makers, aficionados y estudiantes. Ya sea depurando una PCB en el laboratorio, diseñando un circuito analógico o calculando valores exactos de resistencias, OhmBench ofrece cálculos instantáneos y precisos sin internet ni anuncios.
 
-### 🛠️ Funciones gratuitas principales
-- **Decodificador de código de colores**: Decodifica al instante resistencias de 4, 5 y 6 bandas con valores exactos, tolerancias y coeficientes de temperatura.
-- **Decodificador SMD**: Decodifica fácilmente códigos de montaje superficial EIA-24, EIA-96 y de 3/4 dígitos.
-- **Calculadora de Ley de Ohm**: Calcula Tensión ($V$), Corriente ($I$), Resistencia ($R$) y Potencia ($P$) introduciendo cualquier par de variables.
-- **Calculadora de Divisor de Tensión**: Determina rápidamente tensiones de salida y pares óptimos.
-- **Calculadora de Resistencia LED**: Calcula el valor exacto de la resistencia limitadora de corriente.
+🛠️ Funciones gratuitas principales
+• Decodificador de código de colores: Decodifica al instante resistencias de 4, 5 y 6 bandas con valores exactos, tolerancias y coeficientes de temperatura.
+• Decodificador SMD: Decodifica fácilmente códigos de montaje superficial EIA-24, EIA-96 y de 3/4 dígitos.
+• Calculadora de Ley de Ohm: Calcula Tensión (V), Corriente (I), Resistencia (R) y Potencia (P) introduciendo cualquier par de variables.
+• Calculadora de Resistencia LED: Calcula el valor exacto de la resistencia limitadora de corriente.
+• Archivo de Cálculos Guardados: Guarda y consulta tus cálculos frecuentes en cualquier momento.
 
-### ⚡ Herramientas avanzadas Pro
-- **Simulador de Temporizador 555**: Diseña circuitos astables y monoestables con cálculos de frecuencia, periodo y ciclo de trabajo en tiempo real.
-- **Calculadora de Ancho de Pista PCB**: Estima anchos seguros para capas externas e internas según la norma IPC-2221.
-- **Gestor BOM y Exportación CSV/PDF**: Crea, organiza y exporta listas de materiales con designadores y encapsulados.
-- **Archivo de Cálculos Guardados**: Guarda y consulta tus cálculos frecuentes en cualquier momento.
+⚡ Herramientas avanzadas Pro
+• Calculadora de Divisor de Tensión: Determina rápidamente tensiones de salida y pares óptimos de la serie E.
+• Simulador de Temporizador 555: Diseña circuitos astables y monoestables con cálculos de frecuencia, periodo y ciclo de trabajo en tiempo real.
+• Calculadora de Ancho de Pista PCB: Estima anchos seguros para capas externas e internas según la norma IPC-2221.
+• Gestor BOM y Exportación CSV/PDF: Crea, organiza y exporta listas de materiales con designadores y encapsulados.
 
-### 🚀 Funciones nativas de Android
-- **Widget Glance**: Coloca un acceso rápido de resistencias o ley de Ohm en tu pantalla de inicio.
-- **Mosaico de Ajustes Rápidos**: Accede al banco al instante desde el panel de notificaciones.
-- **Accesos Directos**: Mantén pulsado el icono para abrir tu calculadora favorita.
+🚀 Funciones nativas de Android
+• Widget Glance: Coloca un acceso rápido de resistencias o ley de Ohm en tu pantalla de inicio.
+• Mosaico de Ajustes Rápidos: Accede al banco al instante desde el panel de notificaciones.
+• Accesos Directos: Mantén pulsado el icono para abrir tu calculadora favorita.
 
-### 🔒 Privacidad y Código Abierto
-- **100% Sin Conexión**: Funciona totalmente offline sin permisos de red en la variante FOSS.
-- **Sincronización Opcional**: Inicio de sesión opcional con Google o correo y copia en la nube en la variante Play.
-- **Cero Anuncios y Rastreadores**: Interfaz Material 3 limpia sin telemetría.
-- **Código Abierto**: Licencia Apache 2.0 transparente.
+🔒 Privacidad y Código Abierto
+• 100% Sin Conexión: Funciona totalmente offline sin permisos de red en la variante FOSS.
+• Sincronización Opcional: Inicio de sesión opcional con Google o correo y copia en la nube en la variante Play.
+• Cero Anuncios y Rastreadores: Interfaz Material 3 limpia sin telemetría.
+• Código Abierto: Licencia Apache 2.0 transparente.

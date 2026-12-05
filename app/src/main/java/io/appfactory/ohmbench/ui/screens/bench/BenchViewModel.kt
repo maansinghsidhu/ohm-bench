@@ -3,6 +3,7 @@
 package io.appfactory.ohmbench.ui.screens.bench
 
 import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.ohmbench.R
@@ -26,11 +27,13 @@ import io.appfactory.ohmbench.platform.DeleteAccountResult
 import io.appfactory.ohmbench.platform.EntitlementRepository
 import io.appfactory.ohmbench.platform.EntitlementSource
 import io.appfactory.ohmbench.ui.UiText
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -70,6 +73,7 @@ data class BenchUiState(
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
     val isBillingLive: Boolean = false,
     val userPrefs: UserPrefs = UserPrefs(),
+    val prefsLoaded: Boolean = false,
     val accountState: AccountState = AccountState.SignedOut,
     val authCapabilities: AuthCapabilities = AuthCapabilities(isSignInSupported = false),
     val syncState: CloudSyncState = CloudSyncState(),
@@ -86,8 +90,9 @@ class BenchViewModel(
     private val entitlementRepository: EntitlementRepository,
     private val accountAuthRepository: AccountAuthRepository,
     private val cloudSyncRepository: CloudSyncRepository,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
-    private val bomDraft = MutableStateFlow(BomDraft())
+    private val bomDraft = MutableStateFlow(restoreBomDraft(savedStateHandle))
     private val exportMessage = MutableStateFlow<UiText?>(null)
     private val statusMessage = MutableStateFlow<UiText?>(null)
     private val authStatus = MutableStateFlow(AuthUiStatus())
@@ -129,6 +134,7 @@ class BenchViewModel(
                 entitlementSource = core.source,
                 isBillingLive = entitlementRepository.isBillingLive,
                 userPrefs = core.prefs,
+                prefsLoaded = true,
                 accountState = acc.accountState,
                 authCapabilities = accountAuthRepository.capabilities,
                 syncState = acc.syncState,
@@ -145,6 +151,7 @@ class BenchViewModel(
             BenchUiState(
                 isBillingLive = entitlementRepository.isBillingLive,
                 authCapabilities = accountAuthRepository.capabilities,
+                bomDraft = bomDraft.value,
             ),
         )
 
@@ -204,6 +211,7 @@ class BenchViewModel(
     }
 
     fun updateBomDraft(draft: BomDraft) {
+        persistBomDraft(savedStateHandle, draft)
         bomDraft.value = draft
         exportMessage.value = null
     }
@@ -223,7 +231,11 @@ class BenchViewModel(
                     createdAtEpochMs = System.currentTimeMillis(),
                 ),
             )
-            bomDraft.update { it.copy(refDes = incrementRefDes(it.refDes)) }
+            bomDraft.update { current ->
+                val next = current.copy(refDes = incrementRefDes(current.refDes))
+                persistBomDraft(savedStateHandle, next)
+                next
+            }
             exportMessage.value = UiText.Resource(R.string.bench_export_bom_added, d.refDes, d.value)
         }
     }
@@ -240,51 +252,78 @@ class BenchViewModel(
     }
 
     fun exportCsv(context: Context, onReady: (File) -> Unit = {}) {
-        val items = uiState.value.bomItems
         viewModelScope.launch {
-            val file = withContext(Dispatchers.IO) { BomExporter.writeCsvFile(context, items) }
-            exportMessage.value = UiText.Resource(R.string.bench_export_csv_done, items.size, file.name)
-            ShareHelper.shareExportFile(
-                context,
-                file,
-                "text/csv",
-                context.getString(R.string.bench_export_csv_chooser),
-            )
-            onReady(file)
+            @Suppress("TooGenericExceptionCaught")
+            try {
+                val (items, file) =
+                    withContext(Dispatchers.IO) {
+                        val currentItems = benchRepository.bomItems.first()
+                        currentItems to BomExporter.writeCsvFile(context, currentItems)
+                    }
+                exportMessage.value = UiText.Resource(R.string.bench_export_csv_done, items.size, file.name)
+                ShareHelper.shareExportFile(
+                    context,
+                    file,
+                    "text/csv",
+                    context.getString(R.string.bench_export_csv_chooser),
+                )
+                onReady(file)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                exportMessage.value = UiText.Dynamic(EXPORT_ERROR_MESSAGE)
+            }
         }
     }
 
     fun exportPdf(context: Context, onReady: (File) -> Unit = {}) {
-        val items = uiState.value.bomItems
-        val calcs = uiState.value.calculations
         viewModelScope.launch {
-            val file = withContext(Dispatchers.IO) { BomExporter.writeSchematicSpecPdf(context, items, calcs) }
-            exportMessage.value = UiText.Resource(R.string.bench_export_pdf_done, file.name)
-            ShareHelper.shareExportFile(
-                context,
-                file,
-                "application/pdf",
-                context.getString(R.string.bench_export_pdf_chooser),
-            )
-            onReady(file)
+            @Suppress("TooGenericExceptionCaught")
+            try {
+                val file =
+                    withContext(Dispatchers.IO) {
+                        val items = benchRepository.bomItems.first()
+                        val calcs = benchRepository.calculations.first()
+                        BomExporter.writeSchematicSpecPdf(context, items, calcs)
+                    }
+                exportMessage.value = UiText.Resource(R.string.bench_export_pdf_done, file.name)
+                ShareHelper.shareExportFile(
+                    context,
+                    file,
+                    "application/pdf",
+                    context.getString(R.string.bench_export_pdf_chooser),
+                )
+                onReady(file)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                exportMessage.value = UiText.Dynamic(EXPORT_ERROR_MESSAGE)
+            }
         }
     }
 
     fun exportJsonBackup(context: Context, onReady: (File) -> Unit = {}) {
         viewModelScope.launch {
-            val file =
-                withContext(Dispatchers.IO) {
-                    val snapshot = benchRepository.snapshot()
-                    BomExporter.writeJsonBackupFile(context, snapshot)
-                }
-            statusMessage.value = UiText.Resource(R.string.bench_export_json_done, file.name)
-            ShareHelper.shareExportFile(
-                context,
-                file,
-                "application/json",
-                context.getString(R.string.bench_export_json_chooser),
-            )
-            onReady(file)
+            @Suppress("TooGenericExceptionCaught")
+            try {
+                val file =
+                    withContext(Dispatchers.IO) {
+                        val snapshot = benchRepository.snapshot()
+                        BomExporter.writeJsonBackupFile(context, snapshot)
+                    }
+                statusMessage.value = UiText.Resource(R.string.bench_export_json_done, file.name)
+                ShareHelper.shareExportFile(
+                    context,
+                    file,
+                    "application/json",
+                    context.getString(R.string.bench_export_json_chooser),
+                )
+                onReady(file)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                statusMessage.value = UiText.Dynamic(EXPORT_ERROR_MESSAGE)
+            }
         }
     }
 
@@ -507,6 +546,31 @@ class BenchViewModel(
         val authStatus: AuthUiStatus,
         val deleteState: DeleteAccountUiState,
     )
+
+    private companion object {
+        const val KEY_BOM_PROJECT = "bench_bom_project"
+        const val KEY_BOM_REFDES = "bench_bom_refdes"
+        const val KEY_BOM_VALUE = "bench_bom_value"
+        const val KEY_BOM_PACKAGE = "bench_bom_package"
+        const val KEY_BOM_QUANTITY = "bench_bom_quantity"
+        const val EXPORT_ERROR_MESSAGE = "Unable to export file right now. Please try again."
+
+        fun restoreBomDraft(handle: SavedStateHandle): BomDraft = BomDraft(
+            projectName = handle.get<String>(KEY_BOM_PROJECT) ?: "555 Blinker",
+            refDes = handle.get<String>(KEY_BOM_REFDES) ?: "R1",
+            value = handle.get<String>(KEY_BOM_VALUE) ?: "10 kΩ 1%",
+            packageType = handle.get<String>(KEY_BOM_PACKAGE) ?: "0805",
+            quantity = handle.get<String>(KEY_BOM_QUANTITY) ?: "2",
+        )
+
+        fun persistBomDraft(handle: SavedStateHandle, draft: BomDraft) {
+            handle[KEY_BOM_PROJECT] = draft.projectName
+            handle[KEY_BOM_REFDES] = draft.refDes
+            handle[KEY_BOM_VALUE] = draft.value
+            handle[KEY_BOM_PACKAGE] = draft.packageType
+            handle[KEY_BOM_QUANTITY] = draft.quantity
+        }
+    }
 }
 
 private fun incrementRefDes(current: String): String {

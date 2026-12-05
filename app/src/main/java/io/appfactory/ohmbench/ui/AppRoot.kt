@@ -28,6 +28,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -44,14 +45,19 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.ohmbench.AppContainer
 import io.appfactory.ohmbench.MainActivity
 import io.appfactory.ohmbench.OhmBenchApplication
 import io.appfactory.ohmbench.R
+import io.appfactory.ohmbench.domain.model.BandCount
+import io.appfactory.ohmbench.domain.model.ESeries
 import io.appfactory.ohmbench.platform.AppTier
 import io.appfactory.ohmbench.platform.DistributionInfo
 import io.appfactory.ohmbench.ui.components.ProBadgeChip
@@ -99,21 +105,27 @@ private class RootViewModels(
 
 private class OhmBenchViewModelFactory(private val container: AppContainer) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
-    override fun <T : ViewModel> create(modelClass: Class<T>): T = when (modelClass) {
-        ResistorViewModel::class.java ->
-            ResistorViewModel(container.benchRepository, container.userPrefsRepository) as T
-        SmdViewModel::class.java -> SmdViewModel(container.benchRepository) as T
-        CalcViewModel::class.java -> CalcViewModel(container.benchRepository) as T
-        LabViewModel::class.java -> LabViewModel(container.aiAdvisorRepository, container.benchRepository) as T
-        BenchViewModel::class.java ->
-            BenchViewModel(
-                benchRepository = container.benchRepository,
-                userPrefsRepository = container.userPrefsRepository,
-                entitlementRepository = container.entitlementRepository,
-                accountAuthRepository = container.accountAuthRepository,
-                cloudSyncRepository = container.cloudSyncRepository,
-            ) as T
-        else -> error("Unknown ViewModel class: ${modelClass.name}")
+    override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
+        val savedStateHandle =
+            runCatching { extras.createSavedStateHandle() }.getOrElse { SavedStateHandle() }
+        return when (modelClass) {
+            ResistorViewModel::class.java ->
+                ResistorViewModel(container.benchRepository, container.userPrefsRepository, savedStateHandle) as T
+            SmdViewModel::class.java -> SmdViewModel(container.benchRepository, savedStateHandle) as T
+            CalcViewModel::class.java -> CalcViewModel(container.benchRepository, savedStateHandle) as T
+            LabViewModel::class.java ->
+                LabViewModel(container.aiAdvisorRepository, container.benchRepository, savedStateHandle) as T
+            BenchViewModel::class.java ->
+                BenchViewModel(
+                    benchRepository = container.benchRepository,
+                    userPrefsRepository = container.userPrefsRepository,
+                    entitlementRepository = container.entitlementRepository,
+                    accountAuthRepository = container.accountAuthRepository,
+                    cloudSyncRepository = container.cloudSyncRepository,
+                    savedStateHandle = savedStateHandle,
+                ) as T
+            else -> error("Unknown ViewModel class: ${modelClass.name}")
+        }
     }
 }
 
@@ -123,6 +135,7 @@ fun AppRoot(
     modifier: Modifier = Modifier,
     container: AppContainer? = null,
     initialRoute: String = MainActivity.ROUTE_RESISTOR,
+    routeNonce: Int = 0,
 ) {
     val context = LocalContext.current
     val resolved =
@@ -150,9 +163,13 @@ fun AppRoot(
 
     SyncRouteAndPrefEffects(
         initialRoute = initialRoute,
+        routeNonce = routeNonce,
         benchState = benchState,
         vms = vms,
-        onRouteResolved = { currentRoute = it },
+        onRouteResolved = { resolvedRoute ->
+            currentRoute = resolvedRoute
+            overlayScreen = OverlayScreen.NONE
+        },
     )
 
     val popOverlay: () -> Unit = {
@@ -194,13 +211,16 @@ fun AppRoot(
 @Composable
 private fun SyncRouteAndPrefEffects(
     initialRoute: String,
+    routeNonce: Int,
     benchState: BenchUiState,
     vms: RootViewModels,
     onRouteResolved: (String) -> Unit,
 ) {
     var lastHandledRoute by rememberSaveable { mutableStateOf<String?>(null) }
-    LaunchedEffect(initialRoute) {
-        if (initialRoute != lastHandledRoute) {
+    var lastHandledNonce by rememberSaveable { mutableIntStateOf(-1) }
+    LaunchedEffect(initialRoute, routeNonce) {
+        if (routeNonce != lastHandledNonce || initialRoute != lastHandledRoute) {
+            lastHandledNonce = routeNonce
             lastHandledRoute = initialRoute
             if (initialRoute == MainActivity.ROUTE_LED) {
                 vms.calc.selectTool(CalcTool.LED_RESISTOR)
@@ -210,19 +230,33 @@ private fun SyncRouteAndPrefEffects(
             }
         }
     }
-    var lastAppliedBandCount by rememberSaveable { mutableStateOf(benchState.userPrefs.defaultBandCount) }
-    LaunchedEffect(benchState.userPrefs.defaultBandCount) {
-        if (benchState.userPrefs.defaultBandCount != lastAppliedBandCount) {
-            lastAppliedBandCount = benchState.userPrefs.defaultBandCount
-            vms.resistor.selectBandCount(benchState.userPrefs.defaultBandCount)
+
+    var lastLoadedBandCount by rememberSaveable { mutableStateOf<BandCount?>(null) }
+    LaunchedEffect(benchState.prefsLoaded, benchState.userPrefs.defaultBandCount) {
+        if (benchState.prefsLoaded) {
+            val prefBandCount = benchState.userPrefs.defaultBandCount
+            if (lastLoadedBandCount == null) {
+                lastLoadedBandCount = prefBandCount
+                vms.resistor.applyDefaultBandCount(prefBandCount)
+            } else if (prefBandCount != lastLoadedBandCount) {
+                lastLoadedBandCount = prefBandCount
+                vms.resistor.selectBandCount(prefBandCount)
+            }
         }
     }
-    var lastAppliedESeries by rememberSaveable { mutableStateOf(benchState.userPrefs.defaultESeries) }
-    LaunchedEffect(benchState.userPrefs.defaultESeries) {
-        if (benchState.userPrefs.defaultESeries != lastAppliedESeries) {
-            lastAppliedESeries = benchState.userPrefs.defaultESeries
-            val calcState = vms.calc.uiState.value
-            vms.calc.updateDividerInputs(calcState.divVinInput, calcState.divVoutInput, lastAppliedESeries)
+
+    var lastLoadedESeries by rememberSaveable { mutableStateOf<ESeries?>(null) }
+    LaunchedEffect(benchState.prefsLoaded, benchState.userPrefs.defaultESeries) {
+        if (benchState.prefsLoaded) {
+            val prefESeries = benchState.userPrefs.defaultESeries
+            if (lastLoadedESeries == null) {
+                lastLoadedESeries = prefESeries
+                vms.calc.applyDefaultESeries(prefESeries)
+            } else if (prefESeries != lastLoadedESeries) {
+                lastLoadedESeries = prefESeries
+                val calcState = vms.calc.uiState.value
+                vms.calc.updateDividerInputs(calcState.divVinInput, calcState.divVoutInput, prefESeries)
+            }
         }
     }
 }

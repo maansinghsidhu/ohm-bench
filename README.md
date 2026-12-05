@@ -30,14 +30,14 @@
 - **Resistor Color Code Decoder**: Support for 4-band, 5-band, and 6-band resistors with tolerance and temperature coefficient calculations.
 - **SMD Resistor Code Decoder**: EIA-24, EIA-96, and 3-digit/4-digit surface mount device resistor decoding.
 - **Ohm's Law Calculator**: Instantly compute Voltage, Current, Resistance, and Power ($V = I \times R$, $P = V \times I$).
-- **Voltage Divider Calculator**: Calculate output voltage and resistor ratios.
 - **LED Resistor Calculator**: Determine exact current-limiting resistor values for LEDs given source and forward voltages.
+- **Saved Calculations Archive**: Keep a persistent history of frequent workbench computations.
 
 ### Pro Features (Unlockable via Free/Pro Preview Switcher)
+- **Voltage Divider Calculator**: Calculate optimal E-series resistor pairs, output voltages, and resistor ratios.
 - **Advanced 555 Timer Calculator**: Astable and monostable circuit design with component frequency/duty-cycle optimization.
 - **PCB Trace Width Calculator**: IPC-2221 compliant trace width calculator for internal and external layers.
 - **Bill of Materials (BOM) Manager**: Organize components, reference designators, and quantities with CSV/PDF export.
-- **Saved Calculations Archive**: Keep a persistent history of frequent workbench computations.
 
 ---
 

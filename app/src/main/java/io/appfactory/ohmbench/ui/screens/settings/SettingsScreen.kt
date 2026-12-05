@@ -50,6 +50,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -292,6 +293,33 @@ private fun AccountAndSyncSection(
                         )
                 }
             }
+            if (!DistributionInfo.IS_FOSS) {
+                AccountPolicyLinksRow()
+            }
+        }
+    }
+}
+
+@Composable
+private fun AccountPolicyLinksRow() {
+    val context = LocalContext.current
+    val privacyUrl = stringResource(R.string.privacy_policy_url)
+    val deleteUrl = stringResource(R.string.delete_account_url)
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        TextButton(
+            onClick = { ShareHelper.openExternalUrl(context, privacyUrl) },
+            modifier = Modifier.testTag("settings_account_privacy_web_button"),
+        ) {
+            Text(stringResource(R.string.settings_privacy_title), maxLines = 1)
+        }
+        TextButton(
+            onClick = { ShareHelper.openExternalUrl(context, deleteUrl) },
+            modifier = Modifier.testTag("settings_account_delete_web_button"),
+        ) {
+            Text(stringResource(R.string.settings_btn_delete_account), maxLines = 1)
         }
     }
 }

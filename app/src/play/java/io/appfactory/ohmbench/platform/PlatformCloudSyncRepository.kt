@@ -30,7 +30,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.SerializationException
 import java.io.IOException
 import java.nio.charset.StandardCharsets
 
@@ -198,21 +197,8 @@ private const val MAX_PAYLOAD_BYTES = 500_000
 private val LAST_SYNCED_MS_KEY = longPreferencesKey("last_synced_at_ms")
 private val SYNCED_COUNT_KEY = intPreferencesKey("synced_item_count")
 
-private suspend fun mergeRemoteBackup(benchRepository: BenchRepository, remoteJson: String?): Int {
-    val snapshot =
-        if (remoteJson.isNullOrBlank()) {
-            null
-        } else {
-            try {
-                BackupCodec.decode(remoteJson)
-            } catch (_: SerializationException) {
-                null
-            } catch (_: IllegalArgumentException) {
-                null
-            }
-        }
-    return if (snapshot == null) 0 else benchRepository.mergeRemoteBackup(snapshot)
-}
+private suspend fun mergeRemoteBackup(benchRepository: BenchRepository, remoteJson: String?): Int =
+    if (remoteJson.isNullOrBlank()) 0 else benchRepository.mergeRemoteBackupJson(remoteJson)
 
 private suspend fun applyRemotePrefsIfNewer(
     userPrefsRepository: UserPrefsRepository,

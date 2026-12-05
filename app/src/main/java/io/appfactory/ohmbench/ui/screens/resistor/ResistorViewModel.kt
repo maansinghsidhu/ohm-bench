@@ -1,5 +1,6 @@
 package io.appfactory.ohmbench.ui.screens.resistor
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.ohmbench.R
@@ -31,29 +32,28 @@ data class ResistorUiState(
 class ResistorViewModel(
     private val benchRepository: BenchRepository,
     private val userPrefsRepository: UserPrefsRepository,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(ResistorUiState())
+    private val _uiState = MutableStateFlow(restoreInitialState(savedStateHandle))
     val uiState: StateFlow<ResistorUiState> = _uiState.asStateFlow()
 
-    fun selectBandCount(bandCount: BandCount) {
-        val defaults = ResistorEngine.defaultBands(bandCount)
-        val decoded = ResistorEngine.decode(bandCount, defaults)
-        _uiState.update {
-            it.copy(
-                bandCount = bandCount,
-                bands = defaults,
-                selectedBandIndex = 0,
-                result = decoded,
-                reverseError = null,
-                savedBannerMessage = null,
-            )
+    val hasUserSelectedBandCount: Boolean
+        get() = savedStateHandle.get<Boolean>(KEY_USER_SELECTED_BAND_COUNT) ?: false
+
+    fun applyDefaultBandCount(bandCount: BandCount) {
+        if (!hasUserSelectedBandCount && _uiState.value.bandCount != bandCount) {
+            updateBandCountState(bandCount = bandCount, markUserSelected = false)
         }
-        persistLatestForWidget(decoded)
+    }
+
+    fun selectBandCount(bandCount: BandCount) {
+        updateBandCountState(bandCount = bandCount, markUserSelected = true)
     }
 
     fun selectBandIndex(index: Int) {
         _uiState.update { state ->
             val clamped = index.coerceIn(0, state.bandCount.count - 1)
+            savedStateHandle[KEY_SELECTED_BAND_INDEX] = clamped
             state.copy(selectedBandIndex = clamped, savedBannerMessage = null)
         }
     }
@@ -63,6 +63,7 @@ class ResistorViewModel(
             val idx = state.selectedBandIndex.coerceIn(0, state.bands.lastIndex)
             val updated = state.bands.toMutableList().apply { this[idx] = color }
             val decoded = ResistorEngine.decode(state.bandCount, updated)
+            savedStateHandle[KEY_BANDS] = ArrayList(updated.map { it.name })
             persistLatestForWidget(decoded)
             state.copy(
                 bands = updated,
@@ -74,6 +75,7 @@ class ResistorViewModel(
     }
 
     fun updateReverseInput(value: String) {
+        savedStateHandle[KEY_REVERSE_INPUT] = value
         _uiState.update { it.copy(reverseInput = value, reverseError = null) }
     }
 
@@ -90,6 +92,7 @@ class ResistorViewModel(
             return
         }
         val decoded = ResistorEngine.decode(state.bandCount, encoded)
+        savedStateHandle[KEY_BANDS] = ArrayList(encoded.map { it.name })
         _uiState.update {
             it.copy(
                 bands = encoded,
@@ -116,6 +119,28 @@ class ResistorViewModel(
         }
     }
 
+    private fun updateBandCountState(bandCount: BandCount, markUserSelected: Boolean) {
+        val defaults = ResistorEngine.defaultBands(bandCount)
+        val decoded = ResistorEngine.decode(bandCount, defaults)
+        if (markUserSelected) {
+            savedStateHandle[KEY_USER_SELECTED_BAND_COUNT] = true
+        }
+        savedStateHandle[KEY_BAND_COUNT] = bandCount.name
+        savedStateHandle[KEY_BANDS] = ArrayList(defaults.map { it.name })
+        savedStateHandle[KEY_SELECTED_BAND_INDEX] = 0
+        _uiState.update {
+            it.copy(
+                bandCount = bandCount,
+                bands = defaults,
+                selectedBandIndex = 0,
+                result = decoded,
+                reverseError = null,
+                savedBannerMessage = null,
+            )
+        }
+        persistLatestForWidget(decoded)
+    }
+
     private fun persistLatestForWidget(decoded: ResistorDecodeResult) {
         val ohmsText = EngineeringFormat.formatResistance(decoded.ohms)
         val tolText = EngineeringFormat.trimNumber(decoded.tolerancePercent)
@@ -123,6 +148,37 @@ class ResistorViewModel(
         val bandsLabel = decoded.bands.joinToString(" • ") { it.displayName }
         viewModelScope.launch {
             userPrefsRepository.saveLastDecodedResistor(reading, bandsLabel)
+        }
+    }
+
+    private companion object {
+        const val KEY_BAND_COUNT = "resistor_band_count"
+        const val KEY_BANDS = "resistor_bands"
+        const val KEY_SELECTED_BAND_INDEX = "resistor_selected_band_index"
+        const val KEY_REVERSE_INPUT = "resistor_reverse_input"
+        const val KEY_USER_SELECTED_BAND_COUNT = "resistor_user_selected_band_count"
+
+        fun restoreInitialState(handle: SavedStateHandle): ResistorUiState {
+            val bandCount =
+                handle
+                    .get<String>(KEY_BAND_COUNT)
+                    ?.let { name -> runCatching { BandCount.valueOf(name) }.getOrNull() }
+                    ?: BandCount.FOUR
+            val restoredBands =
+                handle
+                    .get<List<String>>(KEY_BANDS)
+                    ?.mapNotNull { name -> runCatching { ResistorColor.valueOf(name) }.getOrNull() }
+                    ?.takeIf { it.size == bandCount.count }
+                    ?: ResistorEngine.defaultBands(bandCount)
+            val selectedIndex = (handle.get<Int>(KEY_SELECTED_BAND_INDEX) ?: 0).coerceIn(0, bandCount.count - 1)
+            val reverseInput = handle.get<String>(KEY_REVERSE_INPUT) ?: ""
+            return ResistorUiState(
+                bandCount = bandCount,
+                bands = restoredBands,
+                selectedBandIndex = selectedIndex,
+                result = ResistorEngine.decode(bandCount, restoredBands),
+                reverseInput = reverseInput,
+            )
         }
     }
 }

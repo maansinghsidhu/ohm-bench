@@ -17,7 +17,7 @@ F-Droid、IzzyOnDroid、GitHub Releases で配布される `foss` ビルドは *
 アカウントログインは完全に任意です。Google Play 版で Google またはメールでサインインした場合、保存した計算と BOM 項目を専用のクラウド領域 (`ohm-bench` Firestore データベース) に同期できます。任意の回路アドバイザーで **分析** をタップした場合に限り、入力したプロンプトと部品値が Firebase AI Logic へ送信されます。**設定** からいつでもログアウトやアカウント・同期データの完全削除が可能です。
 
 ## 5. ローカル管理とデータポータビリティ
-CSV、PDF、JSON でのエクスポートやアプリ内での即時削除により、常にユーザー自身がデータを完全に管理できます。
+CSV、PDF、JSON でのエクスポートやアプリ内での即時削除、または [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#ohm-bench) を通じて、常にユーザー自身がデータを完全に管理できます。[Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#ohm-bench) もあわせてご確認ください。
 
 ## 6. 技術上の免責事項
 OhmBench は参考および設計支援ツールです。基板製造や通電の前には必ずメーカーのデータシートおよび電気規格で公差、定格電力、放熱、安全クリアランスを確認してください。

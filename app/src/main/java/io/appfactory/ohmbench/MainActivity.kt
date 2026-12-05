@@ -11,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.ohmbench.data.local.ThemeMode
@@ -24,6 +25,7 @@ class MainActivity : ComponentActivity() {
         (application as? OhmBenchApplication)?.container ?: AppContainer(applicationContext)
     }
     private val activeRoute = mutableStateOf(ROUTE_RESISTOR)
+    private val routeEventNonce = mutableIntStateOf(0)
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
@@ -33,6 +35,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         activeRoute.value = extractRoute(intent)
+        routeEventNonce.intValue = savedInstanceState?.getInt(STATE_ROUTE_NONCE) ?: 1
 
         setContent {
             val prefs by container.userPrefsRepository.prefs.collectAsStateWithLifecycle(initialValue = UserPrefs())
@@ -55,20 +58,28 @@ class MainActivity : ComponentActivity() {
                 AppRoot(
                     container = container,
                     initialRoute = activeRoute.value,
+                    routeNonce = routeEventNonce.intValue,
                 )
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_ROUTE_NONCE, routeEventNonce.intValue)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         activeRoute.value = extractRoute(intent)
+        routeEventNonce.intValue += 1
     }
 
     private fun extractRoute(intent: Intent?): String = intent?.getStringExtra(EXTRA_ROUTE) ?: ROUTE_RESISTOR
 
     companion object {
+        private const val STATE_ROUTE_NONCE = "io.appfactory.ohmbench.STATE_ROUTE_NONCE"
         const val EXTRA_ROUTE = "io.appfactory.ohmbench.EXTRA_ROUTE"
         const val ROUTE_RESISTOR = "resistor"
         const val ROUTE_SMD = "smd"

@@ -17,7 +17,7 @@ OhmBench **不包含任何广告 SDK**、**行为分析工具** 或 **第三方�
 账户登录完全可选。如果您在 Google Play 版本中选择使用 Google 或邮箱登录，您保存的计算和 BOM 清单可同步到您的隔离云端空间（Firestore 中的 `ohm-bench` 数据库）。仅当您在可选的电路顾问中主动点击 **分析** 时，您提交的提示与元器件参数才会发送至 Firebase AI Logic。您可随时在 **设置** 中退出登录或永久删除云端账户及同步数据。
 
 ## 5. 本地存储控制与数据可迁移性
-您可以随时通过应用内直接导出 CSV、PDF 或 JSON，并可随时清除或永久删除账户与本地记录。
+您可以随时通过应用内直接导出 CSV、PDF 或 JSON，并可随时清除或通过 [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#ohm-bench) 永久删除账户与本地记录。您也可以查阅我们的 [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#ohm-bench)。
 
 ## 6. 工程免责声明
 OhmBench 为参考和辅助计算工具。在制板或通电测试前，请务必对照器件厂商数据手册及相关电气安全标准核实容差、功率降额、散热与安全间距。

@@ -17,7 +17,7 @@ F-Droid, IzzyOnDroid 및 GitHub Releases를 통해 배포되는 오픈 소스 `f
 계정 로그인은 전적으로 선택 사항입니다. Google Play 빌드에서 Google 또는 이메일로 로그인하면 저장된 계산과 BOM 항목을 격리된 클라우드 공간(`ohm-bench` Firestore 데이터베이스)에 동기화할 수 있습니다. 선택적 회로 어드바이저에서 **분석**을 직접 누른 경우에만 입력한 프롬프트와 부품 값이 Firebase AI Logic으로 전송됩니다. **설정**에서 언제든지 로그아웃하거나 계정과 동기화된 데이터를 영구 삭제할 수 있습니다.
 
 ## 5. 로컬 제어 및 데이터 이동성
-CSV, PDF 또는 JSON 내보내기와 앱 내 직접 삭제 기능을 통해 언제든 데이터를 완전히 제어할 수 있습니다.
+CSV, PDF 또는 JSON 내보내기와 앱 내 직접 삭제 또는 [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#ohm-bench)을 통해 언제든 데이터를 완전히 제어할 수 있습니다. [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#ohm-bench)도 확인할 수 있습니다.
 
 ## 6. 엔지니어링 면책 조항
 OhmBench는 참고 및 설계 보조 계산 도구입니다. 하드웨어를 제작하거나 전원을 인가하기 전 반드시 제조사 데이터시트와 관련 전기 규격에서 부품 허용 오차, 정격 전력, 방열 및 안전 이격거리를 확인하세요.

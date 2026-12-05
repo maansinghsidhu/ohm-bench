@@ -178,7 +178,7 @@ object SmdResistorEngine {
             } else {
                 null
             }
-        return base?.let { num ->
+        return base?.takeIf { it.isFinite() && it >= 0.0 }?.let { num ->
             val marker = code[markerIndex]
             val unitScale =
                 when (marker) {
@@ -187,14 +187,18 @@ object SmdResistorEngine {
                     else -> 1.0
                 }
             val ohms = num * unitScale
-            SmdDecodeResult(
-                rawCode = rawInput,
-                normalizedCode = code,
-                ohms = ohms,
-                format = SmdCodeFormat.R_NOTATION,
-                toleranceHint = "±1% to ±5%",
-                explanation = "Decimal marker '$marker' denotes ${EngineeringFormat.formatResistance(ohms)}.",
-            )
+            if (!ohms.isFinite() || ohms < 0.0) {
+                null
+            } else {
+                SmdDecodeResult(
+                    rawCode = rawInput,
+                    normalizedCode = code,
+                    ohms = ohms,
+                    format = SmdCodeFormat.R_NOTATION,
+                    toleranceHint = "±1% to ±5%",
+                    explanation = "Decimal marker '$marker' denotes ${EngineeringFormat.formatResistance(ohms)}.",
+                )
+            }
         }
     }
 

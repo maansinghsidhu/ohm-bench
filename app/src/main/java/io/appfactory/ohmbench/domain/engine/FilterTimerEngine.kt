@@ -33,12 +33,21 @@ object FilterTimerEngine {
         return solved
             ?.takeIf { (cutoffHz, tau) -> isPositive(cutoffHz) && isPositive(tau) }
             ?.let { (cutoffHz, tau) ->
-                FilterResult(
-                    topology = topology,
-                    cutoffHz = cutoffHz,
-                    timeConstantSec = tau,
-                    bodePoints = generateBodePoints(topology, cutoffHz),
-                )
+                val bodePoints = generateBodePoints(topology, cutoffHz)
+                val allFinite =
+                    bodePoints.all {
+                        it.frequencyHz.isFinite() && it.gainDb.isFinite() && it.phaseDeg.isFinite()
+                    }
+                if (allFinite) {
+                    FilterResult(
+                        topology = topology,
+                        cutoffHz = cutoffHz,
+                        timeConstantSec = tau,
+                        bodePoints = bodePoints,
+                    )
+                } else {
+                    null
+                }
             }
     }
 
@@ -62,8 +71,10 @@ object FilterTimerEngine {
             }
         FilterTopology.LC_RESONANT ->
             if (validL != null && validC != null) {
-                val fc = 1.0 / (2.0 * PI * sqrt(validL * validC))
-                fc to (1.0 / (2.0 * PI * fc))
+                val lcSqrt = sqrt(validL) * sqrt(validC)
+                val fc = if (lcSqrt.isFinite() && lcSqrt > 0.0) 1.0 / (2.0 * PI * lcSqrt) else Double.NaN
+                val tau = if (fc.isFinite() && fc > 0.0) 1.0 / (2.0 * PI * fc) else Double.NaN
+                if (fc.isFinite() && tau.isFinite()) fc to tau else null
             } else {
                 null
             }
@@ -92,8 +103,9 @@ object FilterTimerEngine {
                     FilterTopology.LC_RESONANT -> {
                         val q = 4.0
                         val denom = sqrt((1.0 - ratio * ratio).pow(2) + (ratio / q).pow(2))
-                        val m = (1.0 / denom).coerceIn(0.01, 10.0)
-                        val phase = -atan((ratio / q) / (1.0 - ratio * ratio + 1e-9)) * 180.0 / PI
+                        val m = if (denom.isFinite() && denom > 0.0) (1.0 / denom).coerceIn(0.01, 10.0) else 0.01
+                        val rawPhase = -atan((ratio / q) / (1.0 - ratio * ratio + 1e-9)) * 180.0 / PI
+                        val phase = if (rawPhase.isFinite()) rawPhase else 0.0
                         m to phase
                     }
                 }

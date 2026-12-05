@@ -17,7 +17,7 @@ La compilación `foss` de código abierto (distribuida en F-Droid, IzzyOnDroid y
 El inicio de sesión es estrictamente opcional. Si inicias sesión con Google o correo electrónico en la versión de Google Play, tus cálculos y elementos BOM pueden sincronizarse con tu espacio aislado (`ohm-bench` en Firestore). Si pulsas **Analizar** en el asesor de circuitos opcional, solo se envían a Firebase AI Logic los parámetros que envíes. Puedes cerrar sesión o eliminar tu cuenta y datos en la nube en cualquier momento desde **Ajustes**.
 
 ## 5. Control local y portabilidad de datos
-Conservas el control total sobre tus datos en todo momento mediante exportación a CSV, PDF o JSON y eliminación inmediata de cuenta o historial desde la app.
+Conservas el control total sobre tus datos en todo momento mediante exportación a CSV, PDF o JSON y eliminación inmediata de cuenta o historial desde la app o en el [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#ohm-bench). También puedes consultar la [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#ohm-bench).
 
 ## 6. Aviso técnico
 OhmBench es una herramienta de referencia y cálculo. Verifica siempre tolerancias, disipación térmica y distancias de seguridad en hojas de datos del fabricante antes de fabricar o energizar circuitos.

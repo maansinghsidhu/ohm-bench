@@ -3,11 +3,14 @@ package io.appfactory.ohmbench.ui.screens.settings
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -43,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import io.appfactory.ohmbench.R
 import io.appfactory.ohmbench.platform.AppLocaleManager
 import io.appfactory.ohmbench.platform.AuthProvider
+import io.appfactory.ohmbench.platform.DistributionInfo
 import io.appfactory.ohmbench.ui.screens.bench.DeleteAccountStep
 import io.appfactory.ohmbench.ui.screens.bench.DeleteAccountUiState
 
@@ -175,6 +179,16 @@ private fun DeleteStepOneDialog(
                         text = stringResource(R.string.dialog_delete1_checkbox),
                         style = MaterialTheme.typography.bodySmall,
                     )
+                }
+                if (!DistributionInfo.IS_FOSS) {
+                    val context = LocalContext.current
+                    val deleteUrl = stringResource(R.string.delete_account_url)
+                    TextButton(
+                        onClick = { openExternalWebUrl(context, deleteUrl) },
+                        modifier = Modifier.testTag("delete_account_web_link_button"),
+                    ) {
+                        Text(stringResource(R.string.settings_btn_delete_account))
+                    }
                 }
             }
         },
@@ -316,6 +330,7 @@ private fun DeleteReauthDialog(
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun LegalDocumentDialog(docType: LegalDocumentType, isFoss: Boolean, onDismiss: () -> Unit) {
+    val context = LocalContext.current
     val body =
         when (docType) {
             LegalDocumentType.PRIVACY_POLICY ->
@@ -331,6 +346,23 @@ fun LegalDocumentDialog(docType: LegalDocumentType, isFoss: Boolean, onDismiss: 
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(body, style = MaterialTheme.typography.bodySmall)
+                if (!isFoss && docType == LegalDocumentType.PRIVACY_POLICY) {
+                    val privacyUrl = stringResource(R.string.privacy_policy_url)
+                    val deleteUrl = stringResource(R.string.delete_account_url)
+                    Spacer(Modifier.height(10.dp))
+                    TextButton(
+                        onClick = { openExternalWebUrl(context, privacyUrl) },
+                        modifier = Modifier.testTag("legal_privacy_web_button"),
+                    ) {
+                        Text(stringResource(R.string.settings_privacy_title))
+                    }
+                    TextButton(
+                        onClick = { openExternalWebUrl(context, deleteUrl) },
+                        modifier = Modifier.testTag("legal_delete_account_web_button"),
+                    ) {
+                        Text(stringResource(R.string.settings_btn_delete_account))
+                    }
+                }
             }
         },
         confirmButton = {
@@ -388,6 +420,16 @@ fun LanguagePickerDialog(onDismiss: () -> Unit) {
             }
         },
     )
+}
+
+private fun openExternalWebUrl(context: Context, url: String) {
+    runCatching {
+        val intent =
+            Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        context.startActivity(intent)
+    }
 }
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {

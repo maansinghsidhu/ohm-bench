@@ -1,6 +1,7 @@
 package io.appfactory.ohmbench.ui.screens.calc
 
 import androidx.annotation.StringRes
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.ohmbench.R
@@ -74,22 +75,41 @@ data class CalcUiState(
     val savedBanner: UiText? = null,
 )
 
-class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() {
-    private val _uiState = MutableStateFlow(CalcUiState())
+class CalcViewModel(
+    private val benchRepository: BenchRepository,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+) : ViewModel() {
+    private val _uiState = MutableStateFlow(restoreInitialState(savedStateHandle))
     val uiState: StateFlow<CalcUiState> = _uiState.asStateFlow()
 
+    val hasUserSelectedESeries: Boolean
+        get() = savedStateHandle.get<Boolean>(KEY_USER_SELECTED_ESERIES) ?: false
+
     fun selectTool(tool: CalcTool) {
+        savedStateHandle[KEY_ACTIVE_TOOL] = tool.name
         _uiState.update { it.copy(activeTool = tool, savedBanner = null) }
     }
 
+    fun applyDefaultESeries(series: ESeries) {
+        if (!hasUserSelectedESeries && _uiState.value.divSeries != series) {
+            val state = _uiState.value
+            val matches =
+                VoltageDividerEngine.findOptimalPairs(
+                    vin = state.divVinInput.toDoubleOrNull() ?: 0.0,
+                    targetVout = state.divVoutInput.toDoubleOrNull() ?: 0.0,
+                    series = series,
+                )
+            savedStateHandle[KEY_DIV_SERIES] = series.name
+            _uiState.update { it.copy(divSeries = series, divMatches = matches) }
+        }
+    }
+
     fun updateOhmsInputs(v: String, iMa: String, r: String, p: String) {
-        val solved =
-            OhmsLawLedEngine.solveOhmsLaw(
-                voltageV = v.toDoubleOrNull(),
-                currentA = iMa.toDoubleOrNull()?.div(1000.0),
-                resistanceOhms = EngineeringFormat.parseResistanceInput(r),
-                powerW = p.toDoubleOrNull(),
-            )
+        savedStateHandle[KEY_VOLTAGE] = v
+        savedStateHandle[KEY_CURRENT_MA] = iMa
+        savedStateHandle[KEY_RESISTANCE] = r
+        savedStateHandle[KEY_POWER] = p
+        val solved = solveOhms(v, iMa, r, p)
         _uiState.update {
             it.copy(
                 voltageInput = v,
@@ -103,12 +123,9 @@ class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() 
     }
 
     fun updateSeriesParallel(rawValues: String, capacitorMode: Boolean) {
-        val parsed =
-            rawValues
-                .split(",", " ", ";")
-                .mapNotNull { it.trim().toDoubleOrNull() }
-                .filter { it > 0.0 }
-        val res = OhmsLawLedEngine.solveSeriesParallel(parsed, capacitorMode)
+        savedStateHandle[KEY_SP_VALUES] = rawValues
+        savedStateHandle[KEY_SP_CAP_MODE] = capacitorMode
+        val res = solveSeriesParallel(rawValues, capacitorMode)
         _uiState.update {
             it.copy(
                 spValuesInput = rawValues,
@@ -120,13 +137,11 @@ class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() 
     }
 
     fun updateLedInputs(supply: String, forward: String, currentMa: String, count: String) {
-        val res =
-            OhmsLawLedEngine.solveLedResistor(
-                supplyVoltageV = supply.toDoubleOrNull() ?: 0.0,
-                ledForwardVoltageV = forward.toDoubleOrNull() ?: 0.0,
-                ledCurrentMa = currentMa.toDoubleOrNull() ?: 0.0,
-                ledCountInSeries = count.toIntOrNull() ?: 1,
-            )
+        savedStateHandle[KEY_LED_SUPPLY] = supply
+        savedStateHandle[KEY_LED_FORWARD] = forward
+        savedStateHandle[KEY_LED_CURRENT_MA] = currentMa
+        savedStateHandle[KEY_LED_COUNT] = count
+        val res = solveLed(supply, forward, currentMa, count)
         _uiState.update {
             it.copy(
                 ledSupplyInput = supply,
@@ -140,12 +155,11 @@ class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() 
     }
 
     fun updateDividerInputs(vin: String, vout: String, series: ESeries) {
-        val matches =
-            VoltageDividerEngine.findOptimalPairs(
-                vin = vin.toDoubleOrNull() ?: 0.0,
-                targetVout = vout.toDoubleOrNull() ?: 0.0,
-                series = series,
-            )
+        savedStateHandle[KEY_USER_SELECTED_ESERIES] = true
+        savedStateHandle[KEY_DIV_VIN] = vin
+        savedStateHandle[KEY_DIV_VOUT] = vout
+        savedStateHandle[KEY_DIV_SERIES] = series.name
+        val matches = solveDivider(vin, vout, series)
         _uiState.update {
             it.copy(
                 divVinInput = vin,
@@ -158,12 +172,10 @@ class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() 
     }
 
     fun updatePcbInputs(currentA: String, tempRiseC: String, copperOz: String) {
-        val res =
-            PcbBatteryEngine.solvePcbTrace(
-                currentAmps = currentA.toDoubleOrNull() ?: 0.0,
-                tempRiseC = tempRiseC.toDoubleOrNull() ?: 0.0,
-                copperWeightOz = copperOz.toDoubleOrNull() ?: 0.0,
-            )
+        savedStateHandle[KEY_PCB_CURRENT] = currentA
+        savedStateHandle[KEY_PCB_TEMP_RISE] = tempRiseC
+        savedStateHandle[KEY_PCB_COPPER_OZ] = copperOz
+        val res = solvePcb(currentA, tempRiseC, copperOz)
         _uiState.update {
             it.copy(
                 pcbCurrentInput = currentA,
@@ -176,13 +188,11 @@ class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() 
     }
 
     fun updateBatteryInputs(capMah: String, activeMa: String, sleepMa: String, dutyPct: String) {
-        val res =
-            PcbBatteryEngine.solveBatteryLife(
-                capacityMah = capMah.toDoubleOrNull() ?: 0.0,
-                activeCurrentMa = activeMa.toDoubleOrNull() ?: 0.0,
-                sleepCurrentMa = sleepMa.toDoubleOrNull() ?: 0.0,
-                activeDutyPercent = dutyPct.toDoubleOrNull() ?: 100.0,
-            )
+        savedStateHandle[KEY_BATT_CAP] = capMah
+        savedStateHandle[KEY_BATT_ACTIVE_MA] = activeMa
+        savedStateHandle[KEY_BATT_SLEEP_MA] = sleepMa
+        savedStateHandle[KEY_BATT_DUTY] = dutyPct
+        val res = solveBattery(capMah, activeMa, sleepMa, dutyPct)
         _uiState.update {
             it.copy(
                 battCapInput = capMah,
@@ -274,6 +284,143 @@ class CalcViewModel(private val benchRepository: BenchRepository) : ViewModel() 
                     "${_uiState.value.battDutyInput}% duty",
             )
             _uiState.update { it.copy(savedBanner = UiText.Resource(R.string.calc_saved_battery_banner)) }
+        }
+    }
+
+    private companion object {
+        const val KEY_ACTIVE_TOOL = "calc_active_tool"
+        const val KEY_VOLTAGE = "calc_voltage"
+        const val KEY_CURRENT_MA = "calc_current_ma"
+        const val KEY_RESISTANCE = "calc_resistance"
+        const val KEY_POWER = "calc_power"
+        const val KEY_SP_VALUES = "calc_sp_values"
+        const val KEY_SP_CAP_MODE = "calc_sp_cap_mode"
+        const val KEY_LED_SUPPLY = "calc_led_supply"
+        const val KEY_LED_FORWARD = "calc_led_forward"
+        const val KEY_LED_CURRENT_MA = "calc_led_current_ma"
+        const val KEY_LED_COUNT = "calc_led_count"
+        const val KEY_DIV_VIN = "calc_div_vin"
+        const val KEY_DIV_VOUT = "calc_div_vout"
+        const val KEY_DIV_SERIES = "calc_div_series"
+        const val KEY_USER_SELECTED_ESERIES = "calc_user_selected_eseries"
+        const val KEY_PCB_CURRENT = "calc_pcb_current"
+        const val KEY_PCB_TEMP_RISE = "calc_pcb_temp_rise"
+        const val KEY_PCB_COPPER_OZ = "calc_pcb_copper_oz"
+        const val KEY_BATT_CAP = "calc_batt_cap"
+        const val KEY_BATT_ACTIVE_MA = "calc_batt_active_ma"
+        const val KEY_BATT_SLEEP_MA = "calc_batt_sleep_ma"
+        const val KEY_BATT_DUTY = "calc_batt_duty"
+
+        fun solveOhms(v: String, iMa: String, r: String, p: String): OhmsLawResult? = OhmsLawLedEngine.solveOhmsLaw(
+            voltageV = v.toDoubleOrNull(),
+            currentA = iMa.toDoubleOrNull()?.div(1000.0),
+            resistanceOhms = EngineeringFormat.parseResistanceInput(r),
+            powerW = p.toDoubleOrNull(),
+        )
+
+        fun solveSeriesParallel(rawValues: String, capacitorMode: Boolean): SeriesParallelResult? {
+            val parsed =
+                rawValues
+                    .split(",", " ", ";")
+                    .mapNotNull { it.trim().toDoubleOrNull() }
+                    .filter { it.isFinite() && it > 0.0 }
+            return OhmsLawLedEngine.solveSeriesParallel(parsed, capacitorMode)
+        }
+
+        fun solveLed(supply: String, forward: String, currentMa: String, count: String): LedResistorResult? =
+            OhmsLawLedEngine.solveLedResistor(
+                supplyVoltageV = supply.toDoubleOrNull() ?: 0.0,
+                ledForwardVoltageV = forward.toDoubleOrNull() ?: 0.0,
+                ledCurrentMa = currentMa.toDoubleOrNull() ?: 0.0,
+                ledCountInSeries = count.toIntOrNull() ?: 1,
+            )
+
+        fun solveDivider(vin: String, vout: String, series: ESeries): List<VoltageDividerMatch> =
+            VoltageDividerEngine.findOptimalPairs(
+                vin = vin.toDoubleOrNull() ?: 0.0,
+                targetVout = vout.toDoubleOrNull() ?: 0.0,
+                series = series,
+            )
+
+        fun solvePcb(currentA: String, tempRiseC: String, copperOz: String): PcbTraceResult? =
+            PcbBatteryEngine.solvePcbTrace(
+                currentAmps = currentA.toDoubleOrNull() ?: 0.0,
+                tempRiseC = tempRiseC.toDoubleOrNull() ?: 0.0,
+                copperWeightOz = copperOz.toDoubleOrNull() ?: 0.0,
+            )
+
+        fun solveBattery(
+            capMah: String,
+            activeMa: String,
+            sleepMa: String,
+            dutyPct: String,
+        ): BatteryLifeResult? = PcbBatteryEngine.solveBatteryLife(
+            capacityMah = capMah.toDoubleOrNull() ?: 0.0,
+            activeCurrentMa = activeMa.toDoubleOrNull() ?: 0.0,
+            sleepCurrentMa = sleepMa.toDoubleOrNull() ?: 0.0,
+            activeDutyPercent = dutyPct.toDoubleOrNull() ?: 100.0,
+        )
+
+        fun restoreInitialState(handle: SavedStateHandle): CalcUiState {
+            val activeTool =
+                handle
+                    .get<String>(KEY_ACTIVE_TOOL)
+                    ?.let { name -> runCatching { CalcTool.valueOf(name) }.getOrNull() }
+                    ?: CalcTool.OHMS_LAW
+            val v = handle.get<String>(KEY_VOLTAGE) ?: "5"
+            val iMa = handle.get<String>(KEY_CURRENT_MA) ?: "20"
+            val r = handle.get<String>(KEY_RESISTANCE) ?: ""
+            val p = handle.get<String>(KEY_POWER) ?: ""
+            val spValues = handle.get<String>(KEY_SP_VALUES) ?: "1000, 1000"
+            val spCap = handle.get<Boolean>(KEY_SP_CAP_MODE) ?: false
+            val ledSupply = handle.get<String>(KEY_LED_SUPPLY) ?: "5"
+            val ledForward = handle.get<String>(KEY_LED_FORWARD) ?: "2.0"
+            val ledCurrent = handle.get<String>(KEY_LED_CURRENT_MA) ?: "20"
+            val ledCount = handle.get<String>(KEY_LED_COUNT) ?: "1"
+            val divVin = handle.get<String>(KEY_DIV_VIN) ?: "5.0"
+            val divVout = handle.get<String>(KEY_DIV_VOUT) ?: "3.3"
+            val divSeries =
+                handle
+                    .get<String>(KEY_DIV_SERIES)
+                    ?.let { name -> runCatching { ESeries.valueOf(name) }.getOrNull() }
+                    ?: ESeries.E24
+            val pcbCur = handle.get<String>(KEY_PCB_CURRENT) ?: "1.5"
+            val pcbTemp = handle.get<String>(KEY_PCB_TEMP_RISE) ?: "10"
+            val pcbCu = handle.get<String>(KEY_PCB_COPPER_OZ) ?: "1.0"
+            val battCap = handle.get<String>(KEY_BATT_CAP) ?: "2000"
+            val battActive = handle.get<String>(KEY_BATT_ACTIVE_MA) ?: "45"
+            val battSleep = handle.get<String>(KEY_BATT_SLEEP_MA) ?: "0.5"
+            val battDuty = handle.get<String>(KEY_BATT_DUTY) ?: "20"
+
+            return CalcUiState(
+                activeTool = activeTool,
+                voltageInput = v,
+                currentMaInput = iMa,
+                resistanceInput = r,
+                powerInput = p,
+                ohmsResult = solveOhms(v, iMa, r, p),
+                spValuesInput = spValues,
+                spCapacitorMode = spCap,
+                spResult = solveSeriesParallel(spValues, spCap),
+                ledSupplyInput = ledSupply,
+                ledForwardInput = ledForward,
+                ledCurrentMaInput = ledCurrent,
+                ledCountInput = ledCount,
+                ledResult = solveLed(ledSupply, ledForward, ledCurrent, ledCount),
+                divVinInput = divVin,
+                divVoutInput = divVout,
+                divSeries = divSeries,
+                divMatches = solveDivider(divVin, divVout, divSeries),
+                pcbCurrentInput = pcbCur,
+                pcbTempRiseInput = pcbTemp,
+                pcbCopperOzInput = pcbCu,
+                pcbResult = solvePcb(pcbCur, pcbTemp, pcbCu),
+                battCapInput = battCap,
+                battActiveMaInput = battActive,
+                battSleepMaInput = battSleep,
+                battDutyInput = battDuty,
+                battResult = solveBattery(battCap, battActive, battSleep, battDuty),
+            )
         }
     }
 }

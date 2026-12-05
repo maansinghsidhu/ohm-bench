@@ -17,7 +17,7 @@ F-Droid, IzzyOnDroid ve GitHub Releases üzerinden dağıtılan açık kaynak `f
 Hesap girişi tamamen isteğe bağlıdır. Google Play sürümünde Google veya E-posta ile giriş yaparsanız kayıtlı hesaplamalarınız ve BOM öğeleriniz yalıtılmış bulut alanınıza (`ohm-bench` Firestore veritabanı) senkronize edilebilir. İsteğe bağlı Devre Danışmanı'nda yalnızca **Analiz Et** düğmesine bastığınızda girdiğiniz istem ve bileşen değerleri Firebase AI Logic'e gönderilir. **Ayarlar** içinden dilediğiniz zaman çıkış yapabilir veya hesabınızı ve bulut verilerinizi kalıcı olarak silebilirsiniz.
 
 ## 5. Yerel Kontrol ve Veri Taşınabilirliği
-Uygulama içinden CSV, PDF veya JSON dışa aktarma ve tek dokunuşla silme seçenekleriyle verileriniz üzerinde her zaman tam kontrole sahipsiniz.
+Uygulama içinden CSV, PDF veya JSON dışa aktarma, tek dokunuşla silme veya [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#ohm-bench) üzerinden verileriniz üzerinde her zaman tam kontrole sahipsiniz. Ayrıca [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#ohm-bench) sayfasını da inceleyebilirsiniz.
 
 ## 6. Mühendislik Sorumluluk Reddi
 OhmBench bir referans ve hesaplama destek aracıdır. Donanım üretmeden veya enerji vermeden önce bileşen toleranslarını, güç azaltımını, ısı dağılımını ve PCB güvenlik mesafelerini mutlaka üretici veri sayfalarından doğrulayın.

@@ -17,7 +17,7 @@ Build sumber terbuka `foss` (didistribusikan melalui F-Droid, IzzyOnDroid, dan G
 Masuk akun bersifat sepenuhnya opsional. Jika Anda masuk dengan Google atau Email di versi Google Play, perhitungan tersimpan dan item BOM Anda dapat disinkronkan ke ruang cloud terisolasi (`ohm-bench` di Firestore). Hanya jika Anda mengetuk **Analisis** di Penasihat Rangkaian opsional, prompt dan nilai komponen yang Anda kirimkan akan dikirim ke Firebase AI Logic. Anda dapat keluar atau menghapus akun dan data cloud secara permanen kapan saja melalui **Pengaturan**.
 
 ## 5. Kontrol Penyimpanan Lokal & Portabilitas Data
-Anda memegang kendali penuh atas data kapan saja melalui ekspor CSV, PDF, atau JSON serta penghapusan langsung di dalam aplikasi.
+Anda memegang kendali penuh atas data kapan saja melalui ekspor CSV, PDF, atau JSON serta penghapusan langsung di dalam aplikasi atau melalui [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#ohm-bench). Anda juga dapat meninjau [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#ohm-bench).
 
 ## 6. Penafian Teknis
 OhmBench adalah alat bantu referensi dan perhitungan meja kerja. Selalu verifikasi toleransi komponen, penurunan daya, disipasi termal, dan jarak aman PCB terhadap datasheet pabrikan sebelum memproduksi atau memberi daya pada perangkat keras.

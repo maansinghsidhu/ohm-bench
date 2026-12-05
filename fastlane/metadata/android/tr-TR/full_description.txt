@@ -1,25 +1,25 @@
-OhmBench (`io.appfactory.ohmbench`), elektrik-elektronik mühendisleri, maker'lar, hobiciler ve öğrenciler için özel olarak geliştirilmiş çevrimdışı elektronik çalışma tezgahınızdır. Laboratuvarda PCB hata ayıklarken, analog devre tasarlarken veya yolda hassas direnç değerleri hesaplarken internet ve reklam olmadan anında doğru sonuçlar sunar.
+OhmBench (io.appfactory.ohmbench), elektrik-elektronik mühendisleri, maker'lar, hobiciler ve öğrenciler için özel olarak geliştirilmiş çevrimdışı elektronik çalışma tezgahınızdır. Laboratuvarda PCB hata ayıklarken, analog devre tasarlarken veya yolda hassas direnç değerleri hesaplarken internet ve reklam olmadan anında doğru sonuçlar sunar.
 
-### 🛠️ Ücretsiz Temel Özellikler
-- **Direnç Renk Kodu Çözücü**: 4, 5 ve 6 bantlı dirençlerin değer, tolerans ve sıcaklık katsayısını anında hesaplayın.
-- **SMD Direnç Çözücü**: EIA-24, EIA-96 ve 3/4 haneli yüzey montajlı direnç kodlarını zahmetsizce çözün.
-- **Ohm Yasası Hesaplayıcı**: Bilinen herhangi iki değeri girerek Gerilim ($V$), Akım ($I$), Direnç ($R$) ve Güç ($P$) değerlerini bulun.
-- **Gerilim Bölücü Hesaplayıcı**: Çıkış gerilimlerini ve direnç bölme oranlarını hızla belirleyin.
-- **LED Direnci Hesaplayıcı**: Doğru seri akım sınırlama direncini hesaplayarak LED'lerin yanmasını önleyin.
+🛠️ Ücretsiz Temel Özellikler
+• Direnç Renk Kodu Çözücü: 4, 5 ve 6 bantlı dirençlerin değer, tolerans ve sıcaklık katsayısını anında hesaplayın.
+• SMD Direnç Çözücü: EIA-24, EIA-96 ve 3/4 haneli yüzey montajlı direnç kodlarını zahmetsizce çözün.
+• Ohm Yasası Hesaplayıcı: Bilinen herhangi iki değeri girerek Gerilim (V), Akım (I), Direnç (R) ve Güç (P) değerlerini bulun.
+• LED Direnci Hesaplayıcı: Doğru seri akım sınırlama direncini hesaplayarak LED'lerin yanmasını önleyin.
+• Kayıtlı Hesaplamalar Arşivi: Sık kullanılan hesaplamaları kaydedin ve dilediğiniz zaman inceleyin.
 
-### ⚡ Pro Gelişmiş Tezgah Araçları
-- **555 Zamanlayıcı Hesaplayıcı**: Gerçek zamanlı frekans, periyot ve görev döngüsü hesaplamalarıyla kararsız ve tek kararlı devreler tasarlayın.
-- **PCB Hat Genişliği Hesaplayıcı**: IPC-2221 standartlarına uygun güvenli sıcaklık artışı için gereken hat genişliğini tahmin edin.
-- **BOM Yöneticisi ve CSV/PDF Dışa Aktarma**: Referans işaretleyicileri ve kılıf bilgileriyle malzeme listeleri oluşturun ve dışa aktarın.
-- **Kayıtlı Hesaplamalar Arşivi**: Sık kullanılan hesaplamaları kaydedin ve dilediğiniz zaman inceleyin.
+⚡ Pro Gelişmiş Tezgah Araçları
+• Gerilim Bölücü Hesaplayıcı: En uygun E-serisi direnç çiftlerini, çıkış gerilimlerini ve bölme oranlarını hızla belirleyin.
+• 555 Zamanlayıcı Hesaplayıcı: Gerçek zamanlı frekans, periyot ve görev döngüsü hesaplamalarıyla kararsız ve tek kararlı devreler tasarlayın.
+• PCB Hat Genişliği Hesaplayıcı: IPC-2221 standartlarına uygun güvenli sıcaklık artışı için gereken hat genişliğini tahmin edin.
+• BOM Yöneticisi ve CSV/PDF Dışa Aktarma: Referans işaretleyicileri ve kılıf bilgileriyle malzeme listeleri oluşturun ve dışa aktarın.
 
-### 🚀 Yerel Android Özellikleri
-- **Glance Widget**: Ana ekranınıza hızlı bir direnç çözücü veya Ohm yasası hesaplayıcı ekleyin.
-- **Hızlı Ayarlar Kutucuğu**: Bildirim panelinden çalışma tezgahı araçlarına anında erişin.
-- **Uygulama Kısayolları**: Favori hesaplayıcılarınıza doğrudan geçmek için uygulama simgesine uzun basın.
+🚀 Yerel Android Özellikleri
+• Glance Widget: Ana ekranınıza hızlı bir direnç çözücü veya Ohm yasası hesaplayıcı ekleyin.
+• Hızlı Ayarlar Kutucuğu: Bildirim panelinden çalışma tezgahı araçlarına anında erişin.
+• Uygulama Kısayolları: Favori hesaplayıcılarınıza doğrudan geçmek için uygulama simgesine uzun basın.
 
-### 🔒 Gizlilik ve Açık Kaynak Garantisi
-- **%100 Çevrimdışı Öncelikli**: FOSS sürümünde ağ izni gerektirmeden tamamen çevrimdışı çalışır.
-- **İsteğe Bağlı Bulut Yedekleme**: Play sürümünde isteğe bağlı Google / E-posta ile giriş ve bulut yedekleme sunar.
-- **Sıfır Reklam ve İzleyici**: Rahatsız edici reklamlar veya telemetri içermeyen temiz Material 3 arayüzü.
-- **Açık Kaynak**: Apache 2.0 lisansı altında şeffaf biçimde geliştirilmiştir.
+🔒 Gizlilik ve Açık Kaynak Garantisi
+• %100 Çevrimdışı Öncelikli: FOSS sürümünde ağ izni gerektirmeden tamamen çevrimdışı çalışır.
+• İsteğe Bağlı Bulut Yedekleme: Play sürümünde isteğe bağlı Google / E-posta ile giriş ve bulut yedekleme sunar.
+• Sıfır Reklam ve İzleyici: Rahatsız edici reklamlar veya telemetri içermeyen temiz Material 3 arayüzü.
+• Açık Kaynak: Apache 2.0 lisansı altında şeffaf biçimde geliştirilmiştir.

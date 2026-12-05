@@ -1,5 +1,6 @@
 package io.appfactory.ohmbench.ui.screens.smd
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.ohmbench.R
@@ -20,12 +21,16 @@ data class SmdUiState(
     val savedBanner: UiText? = null,
 )
 
-class SmdViewModel(private val benchRepository: BenchRepository) : ViewModel() {
-    private val _uiState = MutableStateFlow(SmdUiState())
+class SmdViewModel(
+    private val benchRepository: BenchRepository,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+) : ViewModel() {
+    private val _uiState = MutableStateFlow(restoreInitialState(savedStateHandle))
     val uiState: StateFlow<SmdUiState> = _uiState.asStateFlow()
 
     fun updateCode(raw: String) {
         val cleaned = raw.uppercase().filter { it.isLetterOrDigit() }.take(6)
+        savedStateHandle[KEY_CODE_INPUT] = cleaned
         _uiState.update {
             it.copy(
                 codeInput = cleaned,
@@ -47,6 +52,18 @@ class SmdViewModel(private val benchRepository: BenchRepository) : ViewModel() {
             _uiState.update {
                 it.copy(savedBanner = UiText.Resource(R.string.smd_saved_banner, decoded.normalizedCode))
             }
+        }
+    }
+
+    private companion object {
+        const val KEY_CODE_INPUT = "smd_code_input"
+
+        fun restoreInitialState(handle: SavedStateHandle): SmdUiState {
+            val code = handle.get<String>(KEY_CODE_INPUT) ?: "472"
+            return SmdUiState(
+                codeInput = code,
+                result = SmdResistorEngine.decode(code),
+            )
         }
     }
 }

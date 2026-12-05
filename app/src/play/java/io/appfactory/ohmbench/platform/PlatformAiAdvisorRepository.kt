@@ -9,6 +9,7 @@ import io.appfactory.ohmbench.domain.engine.CircuitAdvisorEngine
 import io.appfactory.ohmbench.domain.model.AdvisorRequest
 import io.appfactory.ohmbench.domain.model.AdvisorResponse
 import io.appfactory.ohmbench.domain.model.AdvisorSource
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -30,7 +31,8 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
         if (!isCloudAiConfigured) return fallback
 
         return withContext(Dispatchers.IO) {
-            runCatching {
+            @Suppress("TooGenericExceptionCaught")
+            try {
                 val model =
                     Firebase
                         .ai(backend = GenerativeBackend.googleAI())
@@ -47,7 +49,11 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
                 } else {
                     parseGeminiResponse(request, text, fallback)
                 }
-            }.getOrElse { fallback }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                fallback
+            }
         }
     }
 

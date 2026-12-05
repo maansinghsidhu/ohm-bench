@@ -12,6 +12,8 @@
     <string name="play_subscriptions_url" translatable="false">https://play.google.com/store/account/subscriptions</string>
     <string name="play_store_url" translatable="false">https://play.google.com/store/apps/details?id=io.appfactory.ohmbench</string>
     <string name="github_repo_url" translatable="false">https://github.com/maansinghsidhu/ohm-bench</string>
+    <string name="privacy_policy_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#ohm-bench</string>
+    <string name="delete_account_url" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#ohm-bench</string>
     <string name="support_email" translatable="false">support@appfactory.io</string>
 
     <!-- Widget -->

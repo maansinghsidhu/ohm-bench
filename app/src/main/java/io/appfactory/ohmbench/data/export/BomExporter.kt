@@ -48,14 +48,17 @@ object BomExporter {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
         val file = File(dir, "ohmbench-schematic-spec.pdf")
         val document = PdfDocument()
-        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-        val page = document.startPage(pageInfo)
-        drawSpecSheet(page.canvas, items, calculations)
-        document.finishPage(page)
-        FileOutputStream(file).use { out ->
-            document.writeTo(out)
+        try {
+            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+            val page = document.startPage(pageInfo)
+            drawSpecSheet(page.canvas, items, calculations)
+            document.finishPage(page)
+            FileOutputStream(file).use { out ->
+                document.writeTo(out)
+            }
+        } finally {
+            document.close()
         }
-        document.close()
         return file
     }
 
@@ -117,9 +120,23 @@ object BomExporter {
         }
     }
 
+    private val formulaPrefixes = setOf('=', '+', '-', '@', '\t', '\r')
+
     private fun escapeCsv(value: String): String {
-        val escaped = value.replace("\"", "\"\"")
-        return if (escaped.contains(',') || escaped.contains('"') || escaped.contains('\n')) {
+        val trimmedStart = value.trimStart()
+        val neutralized =
+            if (value.isNotEmpty() && (value[0] in formulaPrefixes || trimmedStart.firstOrNull() in formulaPrefixes)) {
+                "'$value"
+            } else {
+                value
+            }
+        val escaped = neutralized.replace("\"", "\"\"")
+        return if (
+            escaped.contains(',') ||
+            escaped.contains('"') ||
+            escaped.contains('\n') ||
+            escaped.contains('\r')
+        ) {
             "\"$escaped\""
         } else {
             escaped

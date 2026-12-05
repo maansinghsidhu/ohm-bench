@@ -1,25 +1,25 @@
-OhmBench (`io.appfactory.ohmbench`) est votre établi électronique hors ligne ultime, conçu pour les ingénieurs, makers, amateurs et étudiants. Que vous débuggiez un PCB en labo, conceviez un circuit analogique ou calculiez des valeurs de résistances précises, OhmBench offre des calculs instantanés sans internet ni publicité.
+OhmBench (io.appfactory.ohmbench) est votre établi électronique hors ligne ultime, conçu pour les ingénieurs, makers, amateurs et étudiants. Que vous débuggiez un PCB en labo, conceviez un circuit analogique ou calculiez des valeurs de résistances précises, OhmBench offre des calculs instantanés sans internet ni publicité.
 
-### 🛠️ Fonctionnalités gratuites principales
-- **Décodeur de code couleur**: Décodez instantanément les résistances à 4, 5 et 6 anneaux avec tolérances et coefficients de température.
-- **Décodeur de résistances CMS**: Décodez facilement les codes EIA-24, EIA-96 et à 3/4 chiffres.
-- **Calculateur Loi d'Ohm**: Calculez Tension ($V$), Courant ($I$), Résistance ($R$) et Puissance ($P$) à partir de deux grandeurs connues.
-- **Calculateur de pont diviseur**: Déterminez rapidement la tension de sortie et les paires normalisées optimales.
-- **Calculateur de résistance LED**: Protégez vos LED en calculant la résistance série exacte.
+🛠️ Fonctionnalités gratuites principales
+• Décodeur de code couleur : Décodez instantanément les résistances à 4, 5 et 6 anneaux avec tolérances et coefficients de température.
+• Décodeur de résistances CMS : Décodez facilement les codes EIA-24, EIA-96 et à 3/4 chiffres.
+• Calculateur Loi d'Ohm : Calculez Tension (V), Courant (I), Résistance (R) et Puissance (P) à partir de deux grandeurs connues.
+• Calculateur de résistance LED : Protégez vos LED en calculant la résistance série exacte.
+• Archive des calculs : Enregistrez et consultez vos calculs fréquents à tout moment.
 
-### ⚡ Outils avancés Pro
-- **Simulateur Timer 555**: Concevez des circuits astables et monostables avec fréquence, période et rapport cyclique en temps réel.
-- **Largeur de piste PCB**: Estimez la largeur de piste requise selon la norme IPC-2221.
-- **Gestionnaire BOM & Export CSV/PDF**: Créez, organisez et exportez vos nomenclatures avec repères et boîtiers.
-- **Archive des calculs**: Enregistrez et consultez vos calculs fréquents à tout moment.
+⚡ Outils avancés Pro
+• Calculateur de pont diviseur : Déterminez rapidement la tension de sortie et les paires normalisées optimales.
+• Simulateur Timer 555 : Concevez des circuits astables et monostables avec fréquence, période et rapport cyclique en temps réel.
+• Largeur de piste PCB : Estimez la largeur de piste requise selon la norme IPC-2221.
+• Gestionnaire BOM & Export CSV/PDF : Créez, organisez et exportez vos nomenclatures avec repères et boîtiers.
 
-### 🚀 Fonctions natives Android
-- **Widget Glance**: Affichez un décodeur rapide ou la loi d'Ohm sur votre écran d'accueil.
-- **Tuile Paramètres rapides**: Accédez aux outils directement depuis le panneau de notifications.
-- **Raccourcis d'application**: Appuyez longuement sur l'icône pour ouvrir vos outils favoris.
+🚀 Fonctions natives Android
+• Widget Glance : Affichez un décodeur rapide ou la loi d'Ohm sur votre écran d'accueil.
+• Tuile Paramètres rapides : Accédez aux outils directement depuis le panneau de notifications.
+• Raccourcis d'application : Appuyez longuement sur l'icône pour ouvrir vos outils favoris.
 
-### 🔒 Confidentialité & Open Source
-- **100% Hors ligne**: Fonctionne entièrement hors ligne sans permission réseau dans la version FOSS.
-- **Synchro Cloud optionnelle**: Connexion facultative Google ou e-mail dans la version Play.
-- **Zéro pub & Zéro traceur**: Interface Material 3 épurée sans télémétrie.
-- **Open Source**: Sous licence transparente Apache 2.0.
+🔒 Confidentialité & Open Source
+• 100% Hors ligne : Fonctionne entièrement hors ligne sans permission réseau dans la version FOSS.
+• Synchro Cloud optionnelle : Connexion facultative Google ou e-mail dans la version Play.
+• Zéro pub & Zéro traceur : Interface Material 3 épurée sans télémétrie.
+• Open Source : Sous licence transparente Apache 2.0.

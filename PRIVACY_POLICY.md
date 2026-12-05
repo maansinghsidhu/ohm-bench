@@ -14,13 +14,14 @@ OhmBench contains **no advertising SDKs**, **no behavioral analytics**, and **no
 The open-source `foss` build (distributed on F-Droid, IzzyOnDroid, and GitHub Releases) declares **zero `INTERNET` permission**. Your saved resistors, BOM items, and preferences remain exclusively in local device storage.
 
 ## 4. Optional Cloud Sync & AI Circuit Advisor (`play` Flavor)
-Account sign-in is strictly optional. If you sign in with Google or Email in the Google Play build, your saved calculations and BOM items can sync to your isolated cloud workspace (`ohm-bench` Firestore database). If you explicitly tap **Analyze** in the optional Circuit Advisor, only the prompt and component values you submit are sent to Firebase AI Logic. You can sign out or permanently delete your cloud account and synced data anytime from **Settings**.
+Account sign-in is strictly optional. If you sign in with Google or Email in the Google Play build, your saved calculations and BOM items can sync to your isolated cloud workspace (`ohm-bench` Firestore database). If you explicitly tap **Analyze** in the optional Circuit Advisor, only the prompt and component values you submit are sent to Firebase AI Logic. You can sign out or permanently delete your cloud account and synced data anytime from **Settings** or via our online [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#ohm-bench).
 
 ## 5. Local Storage Control & Data Portability
 You retain full control over your data at all times:
 - Export your BOM and saved calculations as CSV, PDF, or JSON directly from the **Bench** and **Settings** screens.
 - Clear saved calculations or BOM items directly in the app.
-- Permanently delete your local or cloud account from **Settings**.
+- Permanently delete your local or cloud account from **Settings** or the [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#ohm-bench).
+- Review our hosted [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#ohm-bench).
 
 ## 6. Engineering Disclaimer
 OhmBench is a reference and workbench calculation aid. Always verify component tolerances, power derating, thermal dissipation, and PCB safety clearances against manufacturer datasheets and applicable electrical standards before fabrication or energizing hardware.
