@@ -362,35 +362,27 @@ class CalcViewModel(
         )
 
         fun restoreInitialState(handle: SavedStateHandle): CalcUiState {
-            val activeTool =
-                handle
-                    .get<String>(KEY_ACTIVE_TOOL)
-                    ?.let { name -> runCatching { CalcTool.valueOf(name) }.getOrNull() }
-                    ?: CalcTool.OHMS_LAW
-            val v = handle.get<String>(KEY_VOLTAGE) ?: "5"
-            val iMa = handle.get<String>(KEY_CURRENT_MA) ?: "20"
-            val r = handle.get<String>(KEY_RESISTANCE) ?: ""
-            val p = handle.get<String>(KEY_POWER) ?: ""
-            val spValues = handle.get<String>(KEY_SP_VALUES) ?: "1000, 1000"
+            val activeTool = handle.enumOr(KEY_ACTIVE_TOOL, CalcTool.OHMS_LAW)
+            val v = handle.str(KEY_VOLTAGE, "5")
+            val iMa = handle.str(KEY_CURRENT_MA, "20")
+            val r = handle.str(KEY_RESISTANCE, "")
+            val p = handle.str(KEY_POWER, "")
+            val spValues = handle.str(KEY_SP_VALUES, "1000, 1000")
             val spCap = handle.get<Boolean>(KEY_SP_CAP_MODE) ?: false
-            val ledSupply = handle.get<String>(KEY_LED_SUPPLY) ?: "5"
-            val ledForward = handle.get<String>(KEY_LED_FORWARD) ?: "2.0"
-            val ledCurrent = handle.get<String>(KEY_LED_CURRENT_MA) ?: "20"
-            val ledCount = handle.get<String>(KEY_LED_COUNT) ?: "1"
-            val divVin = handle.get<String>(KEY_DIV_VIN) ?: "5.0"
-            val divVout = handle.get<String>(KEY_DIV_VOUT) ?: "3.3"
-            val divSeries =
-                handle
-                    .get<String>(KEY_DIV_SERIES)
-                    ?.let { name -> runCatching { ESeries.valueOf(name) }.getOrNull() }
-                    ?: ESeries.E24
-            val pcbCur = handle.get<String>(KEY_PCB_CURRENT) ?: "1.5"
-            val pcbTemp = handle.get<String>(KEY_PCB_TEMP_RISE) ?: "10"
-            val pcbCu = handle.get<String>(KEY_PCB_COPPER_OZ) ?: "1.0"
-            val battCap = handle.get<String>(KEY_BATT_CAP) ?: "2000"
-            val battActive = handle.get<String>(KEY_BATT_ACTIVE_MA) ?: "45"
-            val battSleep = handle.get<String>(KEY_BATT_SLEEP_MA) ?: "0.5"
-            val battDuty = handle.get<String>(KEY_BATT_DUTY) ?: "20"
+            val ledSupply = handle.str(KEY_LED_SUPPLY, "5")
+            val ledForward = handle.str(KEY_LED_FORWARD, "2.0")
+            val ledCurrent = handle.str(KEY_LED_CURRENT_MA, "20")
+            val ledCount = handle.str(KEY_LED_COUNT, "1")
+            val divVin = handle.str(KEY_DIV_VIN, "5.0")
+            val divVout = handle.str(KEY_DIV_VOUT, "3.3")
+            val divSeries = handle.enumOr(KEY_DIV_SERIES, ESeries.E24)
+            val pcbCur = handle.str(KEY_PCB_CURRENT, "1.5")
+            val pcbTemp = handle.str(KEY_PCB_TEMP_RISE, "10")
+            val pcbCu = handle.str(KEY_PCB_COPPER_OZ, "1.0")
+            val battCap = handle.str(KEY_BATT_CAP, "2000")
+            val battActive = handle.str(KEY_BATT_ACTIVE_MA, "45")
+            val battSleep = handle.str(KEY_BATT_SLEEP_MA, "0.5")
+            val battDuty = handle.str(KEY_BATT_DUTY, "20")
 
             return CalcUiState(
                 activeTool = activeTool,
@@ -423,4 +415,11 @@ class CalcViewModel(
             )
         }
     }
+}
+
+private fun SavedStateHandle.str(key: String, fallback: String): String = get<String>(key) ?: fallback
+
+private inline fun <reified T : Enum<T>> SavedStateHandle.enumOr(key: String, fallback: T): T {
+    val raw = get<String>(key) ?: return fallback
+    return runCatching { enumValueOf<T>(raw) }.getOrDefault(fallback)
 }

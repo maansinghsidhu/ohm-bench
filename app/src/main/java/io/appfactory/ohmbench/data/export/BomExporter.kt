@@ -121,25 +121,16 @@ object BomExporter {
     }
 
     private val formulaPrefixes = setOf('=', '+', '-', '@', '\t', '\r')
+    private val csvQuoteChars = setOf(',', '"', '\n', '\r')
 
     private fun escapeCsv(value: String): String {
-        val trimmedStart = value.trimStart()
-        val neutralized =
-            if (value.isNotEmpty() && (value[0] in formulaPrefixes || trimmedStart.firstOrNull() in formulaPrefixes)) {
-                "'$value"
-            } else {
-                value
-            }
+        val neutralized = if (startsWithFormulaPrefix(value)) "'$value" else value
         val escaped = neutralized.replace("\"", "\"\"")
-        return if (
-            escaped.contains(',') ||
-            escaped.contains('"') ||
-            escaped.contains('\n') ||
-            escaped.contains('\r')
-        ) {
-            "\"$escaped\""
-        } else {
-            escaped
-        }
+        return if (needsCsvQuoting(escaped)) "\"$escaped\"" else escaped
     }
+
+    private fun startsWithFormulaPrefix(value: String): Boolean =
+        value.firstOrNull() in formulaPrefixes || value.trimStart().firstOrNull() in formulaPrefixes
+
+    private fun needsCsvQuoting(escaped: String): Boolean = escaped.any { it in csvQuoteChars }
 }

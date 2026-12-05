@@ -1,6 +1,8 @@
 package io.appfactory.ohmbench.data.repository
 
 import androidx.room.withTransaction
+import io.appfactory.ohmbench.data.export.BackupBomItemDto
+import io.appfactory.ohmbench.data.export.BackupCalculationDto
 import io.appfactory.ohmbench.data.export.BackupCodec
 import io.appfactory.ohmbench.data.export.OhmBenchBackupSnapshot
 import io.appfactory.ohmbench.data.local.db.BomItemDao
@@ -31,66 +33,9 @@ class BenchRepository(
 
     suspend fun mergeRemoteBackup(snapshot: OhmBenchBackupSnapshot): Int {
         if (snapshot.schemaVersion != SUPPORTED_SCHEMA_VERSION) return 0
-        return runInTransaction {
-            mergeSnapshotInTransaction(snapshot)
+        return runInDatabaseTransaction(database) {
+            mergeSnapshotInTransaction(savedCalculationDao, bomItemDao, snapshot)
         }
-    }
-
-    private suspend fun mergeSnapshotInTransaction(snapshot: OhmBenchBackupSnapshot): Int {
-        val existingCalcs =
-            calculations
-                .first()
-                .map { Triple(it.category, it.title, it.createdAtEpochMs) }
-                .toHashSet()
-        val existingBoms =
-            bomItems
-                .first()
-                .map { Triple(it.projectName, it.referenceDesignator, it.createdAtEpochMs) }
-                .toHashSet()
-
-        var restored = 0
-        for (calc in snapshot.calculations) {
-            val safeCategory = calc.category.trim().take(MAX_CATEGORY_LENGTH)
-            val safeTitle = calc.title.trim().take(MAX_TITLE_LENGTH)
-            if (safeCategory.isNotBlank() && safeTitle.isNotBlank() && isValidTimestamp(calc.createdAtEpochMs)) {
-                val key = Triple(safeCategory, safeTitle, calc.createdAtEpochMs)
-                if (existingCalcs.add(key)) {
-                    savedCalculationDao.insert(
-                        SavedCalculationEntity(
-                            category = safeCategory,
-                            title = safeTitle,
-                            summary = calc.summary.trim().take(MAX_SUMMARY_LENGTH),
-                            detailJson = calc.detailJson.trim().take(MAX_DETAIL_JSON_LENGTH).ifBlank { "{}" },
-                            createdAtEpochMs = calc.createdAtEpochMs,
-                        ),
-                    )
-                    restored++
-                }
-            }
-        }
-        for (bom in snapshot.bomItems) {
-            val safeProject = bom.projectName.trim().take(MAX_PROJECT_NAME_LENGTH).ifBlank { "Bench Project" }
-            val safeRefDes = bom.referenceDesignator.trim().take(MAX_REF_DES_LENGTH).ifBlank { "R1" }
-            val safeValue = bom.componentValue.trim().take(MAX_COMPONENT_VALUE_LENGTH)
-            if (safeValue.isNotBlank() && isValidTimestamp(bom.createdAtEpochMs)) {
-                val key = Triple(safeProject, safeRefDes, bom.createdAtEpochMs)
-                if (existingBoms.add(key)) {
-                    bomItemDao.insert(
-                        BomItemEntity(
-                            projectName = safeProject,
-                            referenceDesignator = safeRefDes,
-                            componentValue = safeValue,
-                            packageType = bom.packageType.trim().take(MAX_PACKAGE_TYPE_LENGTH).ifBlank { "0805" },
-                            quantity = bom.quantity.coerceIn(1, MAX_BOM_QUANTITY),
-                            notes = bom.notes.trim().take(MAX_NOTES_LENGTH),
-                            createdAtEpochMs = bom.createdAtEpochMs,
-                        ),
-                    )
-                    restored++
-                }
-            }
-        }
-        return restored
     }
 
     suspend fun saveCalculation(
@@ -100,20 +45,8 @@ class BenchRepository(
         detailJson: String = "{}",
         timestampMs: Long = System.currentTimeMillis(),
     ): Long {
-        val safeCategory = category.trim().take(MAX_CATEGORY_LENGTH)
-        val safeTitle = title.trim().take(MAX_TITLE_LENGTH)
-        if (safeCategory.isBlank() || safeTitle.isBlank()) return -1L
-        val safeTimestamp =
-            if (isValidTimestamp(timestampMs)) timestampMs else System.currentTimeMillis()
-        return savedCalculationDao.insert(
-            SavedCalculationEntity(
-                category = safeCategory,
-                title = safeTitle,
-                summary = summary.trim().take(MAX_SUMMARY_LENGTH),
-                detailJson = detailJson.trim().take(MAX_DETAIL_JSON_LENGTH).ifBlank { "{}" },
-                createdAtEpochMs = safeTimestamp,
-            ),
-        )
+        val entity = sanitizeCalculationEntity(category, title, summary, detailJson, timestampMs) ?: return -1L
+        return savedCalculationDao.insert(entity)
     }
 
     suspend fun deleteCalculation(id: Long) {
@@ -125,21 +58,8 @@ class BenchRepository(
     }
 
     suspend fun addBomItem(item: BomItemEntity): Long {
-        val safeValue = item.componentValue.trim().take(MAX_COMPONENT_VALUE_LENGTH)
-        if (safeValue.isBlank()) return -1L
-        val safeTimestamp =
-            if (isValidTimestamp(item.createdAtEpochMs)) item.createdAtEpochMs else System.currentTimeMillis()
-        return bomItemDao.insert(
-            item.copy(
-                projectName = item.projectName.trim().take(MAX_PROJECT_NAME_LENGTH).ifBlank { "Bench Project" },
-                referenceDesignator = item.referenceDesignator.trim().take(MAX_REF_DES_LENGTH).ifBlank { "R1" },
-                componentValue = safeValue,
-                packageType = item.packageType.trim().take(MAX_PACKAGE_TYPE_LENGTH).ifBlank { "0805" },
-                quantity = item.quantity.coerceIn(1, MAX_BOM_QUANTITY),
-                notes = item.notes.trim().take(MAX_NOTES_LENGTH),
-                createdAtEpochMs = safeTimestamp,
-            ),
-        )
+        val sanitized = sanitizeBomItemEntity(item) ?: return -1L
+        return bomItemDao.insert(sanitized)
     }
 
     suspend fun deleteBomItem(id: Long) {
@@ -151,32 +71,144 @@ class BenchRepository(
     }
 
     suspend fun clearAllData() {
-        runInTransaction {
+        runInDatabaseTransaction(database) {
             savedCalculationDao.clearAll()
             bomItemDao.clearAll()
         }
     }
+}
 
-    private suspend fun <R> runInTransaction(block: suspend () -> R): R = if (database != null) {
+private const val SUPPORTED_SCHEMA_VERSION = 1
+private const val MAX_CATEGORY_LENGTH = 64
+private const val MAX_TITLE_LENGTH = 128
+private const val MAX_SUMMARY_LENGTH = 256
+private const val MAX_DETAIL_JSON_LENGTH = 2048
+private const val MAX_PROJECT_NAME_LENGTH = 80
+private const val MAX_REF_DES_LENGTH = 24
+private const val MAX_COMPONENT_VALUE_LENGTH = 64
+private const val MAX_PACKAGE_TYPE_LENGTH = 24
+private const val MAX_NOTES_LENGTH = 256
+private const val MAX_BOM_QUANTITY = 100_000
+private const val MAX_VALID_TIMESTAMP_MS = 4_102_444_800_000L
+
+private suspend fun <R> runInDatabaseTransaction(database: OhmBenchDatabase?, block: suspend () -> R): R =
+    if (database != null) {
         database.withTransaction { block() }
     } else {
         block()
     }
 
-    private fun isValidTimestamp(timestampMs: Long): Boolean = timestampMs in 0L..MAX_VALID_TIMESTAMP_MS
+private suspend fun mergeSnapshotInTransaction(
+    savedCalculationDao: SavedCalculationDao,
+    bomItemDao: BomItemDao,
+    snapshot: OhmBenchBackupSnapshot,
+): Int {
+    val existingCalcs =
+        savedCalculationDao
+            .observeAll()
+            .first()
+            .map { Triple(it.category, it.title, it.createdAtEpochMs) }
+            .toHashSet()
+    val existingBoms =
+        bomItemDao
+            .observeAll()
+            .first()
+            .map { Triple(it.projectName, it.referenceDesignator, it.createdAtEpochMs) }
+            .toHashSet()
 
-    private companion object {
-        const val SUPPORTED_SCHEMA_VERSION = 1
-        const val MAX_CATEGORY_LENGTH = 64
-        const val MAX_TITLE_LENGTH = 128
-        const val MAX_SUMMARY_LENGTH = 256
-        const val MAX_DETAIL_JSON_LENGTH = 2048
-        const val MAX_PROJECT_NAME_LENGTH = 80
-        const val MAX_REF_DES_LENGTH = 24
-        const val MAX_COMPONENT_VALUE_LENGTH = 64
-        const val MAX_PACKAGE_TYPE_LENGTH = 24
-        const val MAX_NOTES_LENGTH = 256
-        const val MAX_BOM_QUANTITY = 100_000
-        const val MAX_VALID_TIMESTAMP_MS = 4_102_444_800_000L
+    val restoredCalcs = mergeCalculations(savedCalculationDao, existingCalcs, snapshot.calculations)
+    val restoredBoms = mergeBomItems(bomItemDao, existingBoms, snapshot.bomItems)
+    return restoredCalcs + restoredBoms
+}
+
+private suspend fun mergeCalculations(
+    dao: SavedCalculationDao,
+    existing: MutableSet<Triple<String, String, Long>>,
+    incoming: List<BackupCalculationDto>,
+): Int {
+    var restored = 0
+    for (calc in incoming) {
+        if (!isValidTimestamp(calc.createdAtEpochMs)) continue
+        val entity =
+            sanitizeCalculationEntity(
+                category = calc.category,
+                title = calc.title,
+                summary = calc.summary,
+                detailJson = calc.detailJson,
+                timestampMs = calc.createdAtEpochMs,
+            ) ?: continue
+        val key = Triple(entity.category, entity.title, entity.createdAtEpochMs)
+        if (existing.add(key)) {
+            dao.insert(entity)
+            restored++
+        }
     }
+    return restored
+}
+
+private suspend fun mergeBomItems(
+    dao: BomItemDao,
+    existing: MutableSet<Triple<String, String, Long>>,
+    incoming: List<BackupBomItemDto>,
+): Int {
+    var restored = 0
+    for (bom in incoming) {
+        if (!isValidTimestamp(bom.createdAtEpochMs)) continue
+        val entity =
+            sanitizeBomItemEntity(
+                BomItemEntity(
+                    projectName = bom.projectName,
+                    referenceDesignator = bom.referenceDesignator,
+                    componentValue = bom.componentValue,
+                    packageType = bom.packageType,
+                    quantity = bom.quantity,
+                    notes = bom.notes,
+                    createdAtEpochMs = bom.createdAtEpochMs,
+                ),
+            ) ?: continue
+        val key = Triple(entity.projectName, entity.referenceDesignator, entity.createdAtEpochMs)
+        if (existing.add(key)) {
+            dao.insert(entity)
+            restored++
+        }
+    }
+    return restored
+}
+
+private fun isValidTimestamp(timestampMs: Long): Boolean = timestampMs in 0L..MAX_VALID_TIMESTAMP_MS
+
+private fun sanitizeCalculationEntity(
+    category: String,
+    title: String,
+    summary: String,
+    detailJson: String,
+    timestampMs: Long,
+): SavedCalculationEntity? {
+    val safeCategory = category.trim().take(MAX_CATEGORY_LENGTH)
+    val safeTitle = title.trim().take(MAX_TITLE_LENGTH)
+    if (safeCategory.isBlank() || safeTitle.isBlank()) return null
+    val safeTimestamp = if (isValidTimestamp(timestampMs)) timestampMs else System.currentTimeMillis()
+    return SavedCalculationEntity(
+        category = safeCategory,
+        title = safeTitle,
+        summary = summary.trim().take(MAX_SUMMARY_LENGTH),
+        detailJson = detailJson.trim().take(MAX_DETAIL_JSON_LENGTH).ifBlank { "{}" },
+        createdAtEpochMs = safeTimestamp,
+    )
+}
+
+private fun sanitizeBomItemEntity(item: BomItemEntity): BomItemEntity? {
+    val safeValue = item.componentValue.trim().take(MAX_COMPONENT_VALUE_LENGTH)
+    if (safeValue.isBlank()) return null
+    val safeTimestamp =
+        if (isValidTimestamp(item.createdAtEpochMs)) item.createdAtEpochMs else System.currentTimeMillis()
+    return item.copy(
+        projectName = item.projectName.trim().take(MAX_PROJECT_NAME_LENGTH).ifBlank { "Bench Project" },
+        referenceDesignator = item.referenceDesignator.trim().take(MAX_REF_DES_LENGTH).ifBlank { "R1" },
+        componentValue = safeValue,
+        packageType = item.packageType.trim().take(MAX_PACKAGE_TYPE_LENGTH).ifBlank { "0805" },
+        quantity = item.quantity.coerceIn(1, MAX_BOM_QUANTITY),
+        notes = item.notes.trim().take(MAX_NOTES_LENGTH),
+        createdAtEpochMs = safeTimestamp,
+    )
 }

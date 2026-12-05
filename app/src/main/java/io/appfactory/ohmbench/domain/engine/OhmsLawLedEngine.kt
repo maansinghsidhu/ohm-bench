@@ -34,18 +34,18 @@ object OhmsLawLedEngine {
     }
 
     fun solveSeriesParallel(values: List<Double>, isCapacitorMode: Boolean): SeriesParallelResult? {
-        val positive = values.filter { it.isFinite() && it > 0.0 }
-        if (positive.isEmpty()) return null
-        val sum = positive.sum()
-        val reciprocalSum = positive.sumOf { 1.0 / it }
-        val reciprocal = if (reciprocalSum.isFinite() && reciprocalSum > 0.0) 1.0 / reciprocalSum else Double.NaN
-        if (!sum.isFinite() || sum <= 0.0 || !reciprocal.isFinite() || reciprocal <= 0.0) {
-            return null
-        }
-        return if (isCapacitorMode) {
-            SeriesParallelResult(seriesValue = reciprocal, parallelValue = sum, isCapacitorMode = true)
+        val positive = values.filter(::isPositiveFinite)
+        val sum = if (positive.isNotEmpty()) positive.sum() else Double.NaN
+        val reciprocalSum = if (positive.isNotEmpty()) positive.sumOf { 1.0 / it } else Double.NaN
+        val reciprocal = if (isPositiveFinite(reciprocalSum)) 1.0 / reciprocalSum else Double.NaN
+        return if (isPositiveFinite(sum) && isPositiveFinite(reciprocal)) {
+            if (isCapacitorMode) {
+                SeriesParallelResult(seriesValue = reciprocal, parallelValue = sum, isCapacitorMode = true)
+            } else {
+                SeriesParallelResult(seriesValue = sum, parallelValue = reciprocal, isCapacitorMode = false)
+            }
         } else {
-            SeriesParallelResult(seriesValue = sum, parallelValue = reciprocal, isCapacitorMode = false)
+            null
         }
     }
 
@@ -56,12 +56,11 @@ object OhmsLawLedEngine {
         ledCountInSeries: Int = 1,
     ): LedResistorResult? {
         val inputsValid =
-            positiveOrNull(supplyVoltageV) != null &&
-                positiveOrNull(ledForwardVoltageV) != null &&
-                positiveOrNull(ledCurrentMa) != null &&
+            isPositiveFinite(supplyVoltageV) &&
+                isPositiveFinite(ledForwardVoltageV) &&
+                isPositiveFinite(ledCurrentMa) &&
                 ledCountInSeries >= 1
-        if (!inputsValid) return null
-        val totalDrop = ledForwardVoltageV * ledCountInSeries
+        val totalDrop = if (inputsValid) ledForwardVoltageV * ledCountInSeries else Double.NaN
         return when {
             !totalDrop.isFinite() -> null
             supplyVoltageV <= totalDrop -> buildUnderVoltageLedResult(supplyVoltageV, totalDrop)
@@ -101,76 +100,74 @@ object OhmsLawLedEngine {
             else -> R.string.wattage_10_plus
         }
     }
+}
 
-    private fun positiveOrNull(value: Double?): Double? = value?.takeIf { it.isFinite() && it > 0.0 }
+private data class Quad(val v: Double, val i: Double, val r: Double, val p: Double)
 
-    private fun isValidQuad(quad: Quad): Boolean = quad.v.isFinite() &&
-        quad.v > 0.0 &&
-        quad.i.isFinite() &&
-        quad.i > 0.0 &&
-        quad.r.isFinite() &&
-        quad.r > 0.0 &&
-        quad.p.isFinite() &&
-        quad.p > 0.0
+private fun isPositiveFinite(value: Double): Boolean = value.isFinite() && value > 0.0
 
-    private fun solveVoltageBased(v: Double?, i: Double?, r: Double?, p: Double?): Quad? = when {
-        v != null && i != null -> Quad(v, i, v / i, v * i)
-        v != null && r != null -> Quad(v, v / r, r, (v * v) / r)
-        v != null && p != null -> Quad(v, p / v, (v * v) / p, p)
-        else -> null
-    }
+private fun positiveOrNull(value: Double?): Double? = value?.takeIf(::isPositiveFinite)
 
-    private fun solveNonVoltageBased(i: Double?, r: Double?, p: Double?): Quad? = when {
-        i != null && r != null -> Quad(i * r, i, r, i * i * r)
-        i != null && p != null -> Quad(p / i, i, p / (i * i), p)
-        r != null && p != null -> Quad(sqrt(p * r), sqrt(p / r), r, p)
-        else -> null
-    }
+private fun isValidQuad(quad: Quad): Boolean = listOf(quad.v, quad.i, quad.r, quad.p).all(::isPositiveFinite)
 
-    private fun buildUnderVoltageLedResult(supplyVoltageV: Double, totalDrop: Double): LedResistorResult =
+private fun solveVoltageBased(v: Double?, i: Double?, r: Double?, p: Double?): Quad? = when {
+    v != null && i != null -> Quad(v, i, v / i, v * i)
+    v != null && r != null -> Quad(v, v / r, r, (v * v) / r)
+    v != null && p != null -> Quad(v, p / v, (v * v) / p, p)
+    else -> null
+}
+
+private fun solveNonVoltageBased(i: Double?, r: Double?, p: Double?): Quad? = when {
+    i != null && r != null -> Quad(i * r, i, r, i * i * r)
+    i != null && p != null -> Quad(p / i, i, p / (i * i), p)
+    r != null && p != null -> Quad(sqrt(p * r), sqrt(p / r), r, p)
+    else -> null
+}
+
+private fun buildUnderVoltageLedResult(supplyVoltageV: Double, totalDrop: Double): LedResistorResult =
+    LedResistorResult(
+    exactOhms = 0.0,
+    nearestE24Ohms = 0.0,
+    actualCurrentMa = 0.0,
+    resistorPowerW = 0.0,
+    recommendedWattage = "N/A",
+    totalDropV = totalDrop,
+    warning =
+    "Supply voltage (${EngineeringFormat.formatVoltage(supplyVoltageV)}) must exceed total LED " +
+        "forward drop (${EngineeringFormat.formatVoltage(totalDrop)}).",
+)
+
+private fun buildNormalLedResult(supplyVoltageV: Double, totalDrop: Double, ledCurrentMa: Double): LedResistorResult? {
+    val voltageAcrossResistor = supplyVoltageV - totalDrop
+    val currentA = ledCurrentMa / 1000.0
+    val exactOhms = if (currentA > 0.0) voltageAcrossResistor / currentA else Double.NaN
+    val nearestE24 =
+        if (isPositiveFinite(exactOhms)) {
+            ResistorEngine.findNearestStandard(exactOhms, ESeries.E24).standardOhms
+        } else {
+            Double.NaN
+        }
+    val safeE24 = if (isPositiveFinite(nearestE24)) nearestE24 else exactOhms
+    val actualCurrentA = if (isPositiveFinite(safeE24)) voltageAcrossResistor / safeE24 else Double.NaN
+    val actualCurrentMa = actualCurrentA * 1000.0
+    val powerW = voltageAcrossResistor * actualCurrentA
+    val isResultValid = isPositiveFinite(exactOhms) && isPositiveFinite(actualCurrentMa) && powerW.isFinite()
+    return if (isResultValid) {
         LedResistorResult(
-            exactOhms = 0.0,
-            nearestE24Ohms = 0.0,
-            actualCurrentMa = 0.0,
-            resistorPowerW = 0.0,
-            recommendedWattage = "N/A",
-            totalDropV = totalDrop,
-            warning =
-            "Supply voltage (${EngineeringFormat.formatVoltage(supplyVoltageV)}) must exceed total LED " +
-                "forward drop (${EngineeringFormat.formatVoltage(totalDrop)}).",
-        )
-
-    private fun buildNormalLedResult(
-        supplyVoltageV: Double,
-        totalDrop: Double,
-        ledCurrentMa: Double,
-    ): LedResistorResult? {
-        val voltageAcrossResistor = supplyVoltageV - totalDrop
-        val currentA = ledCurrentMa / 1000.0
-        val exactOhms = if (currentA > 0.0) voltageAcrossResistor / currentA else Double.NaN
-        if (!exactOhms.isFinite() || exactOhms <= 0.0) return null
-        val nearestE24 = ResistorEngine.findNearestStandard(exactOhms, ESeries.E24).standardOhms
-        val safeE24 = if (nearestE24.isFinite() && nearestE24 > 0.0) nearestE24 else exactOhms
-        val actualCurrentA = voltageAcrossResistor / safeE24
-        val actualCurrentMa = actualCurrentA * 1000.0
-        val powerW = voltageAcrossResistor * actualCurrentA
-        if (!actualCurrentMa.isFinite() || !powerW.isFinite()) return null
-        val warning =
-            if (voltageAcrossResistor < 0.5) {
-                "Small headroom (< 0.5 V): LED current will be sensitive to supply drift."
-            } else {
-                null
-            }
-        return LedResistorResult(
             exactOhms = exactOhms,
             nearestE24Ohms = safeE24,
             actualCurrentMa = actualCurrentMa,
             resistorPowerW = powerW,
-            recommendedWattage = recommendResistorWattage(powerW),
+            recommendedWattage = OhmsLawLedEngine.recommendResistorWattage(powerW),
             totalDropV = totalDrop,
-            warning = warning,
+            warning =
+            if (voltageAcrossResistor < 0.5) {
+                "Small headroom (< 0.5 V): LED current will be sensitive to supply drift."
+            } else {
+                null
+            },
         )
+    } else {
+        null
     }
-
-    private data class Quad(val v: Double, val i: Double, val r: Double, val p: Double)
 }

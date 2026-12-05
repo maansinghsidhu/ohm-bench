@@ -228,37 +228,21 @@ class LabViewModel(
         }
 
         fun restoreInitialState(handle: SavedStateHandle): LabUiState {
-            val activeTab =
-                handle
-                    .get<String>(KEY_ACTIVE_TAB)
-                    ?.let { name -> runCatching { LabTab.valueOf(name) }.getOrNull() }
-                    ?: LabTab.PINOUTS
-            val pinoutQuery = handle.get<String>(KEY_PINOUT_QUERY) ?: ""
-            val timerMode =
-                handle
-                    .get<String>(KEY_TIMER_MODE)
-                    ?.let { name -> runCatching { Timer555Mode.valueOf(name) }.getOrNull() }
-                    ?: Timer555Mode.ASTABLE
-            val timerR1 = handle.get<String>(KEY_TIMER_R1) ?: "10k"
-            val timerR2 = handle.get<String>(KEY_TIMER_R2) ?: "47k"
-            val timerCap = handle.get<String>(KEY_TIMER_CAP) ?: "10"
-            val filterTopology =
-                handle
-                    .get<String>(KEY_FILTER_TOPOLOGY)
-                    ?.let { name -> runCatching { FilterTopology.valueOf(name) }.getOrNull() }
-                    ?: FilterTopology.RC_LOW_PASS
-            val filterR = handle.get<String>(KEY_FILTER_R) ?: "10k"
-            val filterCap = handle.get<String>(KEY_FILTER_CAP) ?: "100"
-            val filterInd = handle.get<String>(KEY_FILTER_IND) ?: "10"
-            val advisorTopic =
-                handle
-                    .get<String>(KEY_ADVISOR_TOPIC)
-                    ?.let { name -> runCatching { AdvisorTopic.valueOf(name) }.getOrNull() }
-                    ?: AdvisorTopic.RESISTOR_SUBSTITUTION
-            val advisorTarget = handle.get<String>(KEY_ADVISOR_TARGET) ?: "3.75k"
-            val advisorContext = handle.get<String>(KEY_ADVISOR_CONTEXT) ?: "Feedback divider on 5V rail"
-            val advisorSupply = handle.get<String>(KEY_ADVISOR_SUPPLY) ?: "5.0"
-            val advisorCurrent = handle.get<String>(KEY_ADVISOR_CURRENT) ?: "25"
+            val activeTab = handle.enumOr(KEY_ACTIVE_TAB, LabTab.PINOUTS)
+            val pinoutQuery = handle.str(KEY_PINOUT_QUERY, "")
+            val timerMode = handle.enumOr(KEY_TIMER_MODE, Timer555Mode.ASTABLE)
+            val timerR1 = handle.str(KEY_TIMER_R1, "10k")
+            val timerR2 = handle.str(KEY_TIMER_R2, "47k")
+            val timerCap = handle.str(KEY_TIMER_CAP, "10")
+            val filterTopology = handle.enumOr(KEY_FILTER_TOPOLOGY, FilterTopology.RC_LOW_PASS)
+            val filterR = handle.str(KEY_FILTER_R, "10k")
+            val filterCap = handle.str(KEY_FILTER_CAP, "100")
+            val filterInd = handle.str(KEY_FILTER_IND, "10")
+            val advisorTopic = handle.enumOr(KEY_ADVISOR_TOPIC, AdvisorTopic.RESISTOR_SUBSTITUTION)
+            val advisorTarget = handle.str(KEY_ADVISOR_TARGET, "3.75k")
+            val advisorContext = handle.str(KEY_ADVISOR_CONTEXT, "Feedback divider on 5V rail")
+            val advisorSupply = handle.str(KEY_ADVISOR_SUPPLY, "5.0")
+            val advisorCurrent = handle.str(KEY_ADVISOR_CURRENT, "25")
 
             return LabUiState(
                 activeTab = activeTab,
@@ -281,4 +265,11 @@ class LabViewModel(
             )
         }
     }
+}
+
+private fun SavedStateHandle.str(key: String, fallback: String): String = get<String>(key) ?: fallback
+
+private inline fun <reified T : Enum<T>> SavedStateHandle.enumOr(key: String, fallback: T): T {
+    val raw = get<String>(key) ?: return fallback
+    return runCatching { enumValueOf<T>(raw) }.getOrDefault(fallback)
 }

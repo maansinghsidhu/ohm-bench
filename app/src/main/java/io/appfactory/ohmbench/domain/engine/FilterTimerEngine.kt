@@ -57,27 +57,9 @@ object FilterTimerEngine {
         validC: Double?,
         validL: Double?,
     ): Pair<Double, Double>? = when (topology) {
-        FilterTopology.RC_LOW_PASS, FilterTopology.RC_HIGH_PASS ->
-            if (validR != null && validC != null) {
-                (1.0 / (2.0 * PI * validR * validC)) to (validR * validC)
-            } else {
-                null
-            }
-        FilterTopology.RL_LOW_PASS ->
-            if (validR != null && validL != null) {
-                (validR / (2.0 * PI * validL)) to (validL / validR)
-            } else {
-                null
-            }
-        FilterTopology.LC_RESONANT ->
-            if (validL != null && validC != null) {
-                val lcSqrt = sqrt(validL) * sqrt(validC)
-                val fc = if (lcSqrt.isFinite() && lcSqrt > 0.0) 1.0 / (2.0 * PI * lcSqrt) else Double.NaN
-                val tau = if (fc.isFinite() && fc > 0.0) 1.0 / (2.0 * PI * fc) else Double.NaN
-                if (fc.isFinite() && tau.isFinite()) fc to tau else null
-            } else {
-                null
-            }
+        FilterTopology.RC_LOW_PASS, FilterTopology.RC_HIGH_PASS -> computeRcCutoffAndTau(validR, validC)
+        FilterTopology.RL_LOW_PASS -> computeRlCutoffAndTau(validR, validL)
+        FilterTopology.LC_RESONANT -> computeLcCutoffAndTau(validL, validC)
     }
 
     private fun positiveOrNull(value: Double): Double? = value.takeIf { it.isFinite() && it > 0.0 }
@@ -210,4 +192,26 @@ object FilterTimerEngine {
             )
         }
     }
+}
+
+private fun computeRcCutoffAndTau(validR: Double?, validC: Double?): Pair<Double, Double>? =
+    if (validR != null && validC != null) {
+        (1.0 / (2.0 * PI * validR * validC)) to (validR * validC)
+    } else {
+        null
+    }
+
+private fun computeRlCutoffAndTau(validR: Double?, validL: Double?): Pair<Double, Double>? =
+    if (validR != null && validL != null) {
+        (validR / (2.0 * PI * validL)) to (validL / validR)
+    } else {
+        null
+    }
+
+private fun computeLcCutoffAndTau(validL: Double?, validC: Double?): Pair<Double, Double>? {
+    if (validL == null || validC == null) return null
+    val lcSqrt = sqrt(validL) * sqrt(validC)
+    val fc = if (lcSqrt.isFinite() && lcSqrt > 0.0) 1.0 / (2.0 * PI * lcSqrt) else Double.NaN
+    val tau = if (fc.isFinite() && fc > 0.0) 1.0 / (2.0 * PI * fc) else Double.NaN
+    return if (fc.isFinite() && tau.isFinite()) fc to tau else null
 }

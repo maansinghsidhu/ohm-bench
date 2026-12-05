@@ -165,31 +165,11 @@ object SmdResistorEngine {
 
     private fun decodeRNotation(rawInput: String, code: String): SmdDecodeResult? {
         val markerIndex = code.indexOfFirst { it == 'R' || it == 'K' || it == 'M' }
-        val rest = if (markerIndex >= 0) code.removeRange(markerIndex, markerIndex + 1) else ""
-        val base =
-            if (rest.isNotEmpty() && rest.all { it.isDigit() }) {
-                val numericString =
-                    when (markerIndex) {
-                        0 -> "0.$rest"
-                        code.lastIndex -> rest
-                        else -> "${code.substring(0, markerIndex)}.${code.substring(markerIndex + 1)}"
-                    }
-                numericString.toDoubleOrNull()
-            } else {
-                null
-            }
-        return base?.takeIf { it.isFinite() && it >= 0.0 }?.let { num ->
+        val base = if (markerIndex >= 0) parseRNotationNumeric(code, markerIndex) else null
+        return base?.let { num ->
             val marker = code[markerIndex]
-            val unitScale =
-                when (marker) {
-                    'K' -> 1_000.0
-                    'M' -> 1_000_000.0
-                    else -> 1.0
-                }
-            val ohms = num * unitScale
-            if (!ohms.isFinite() || ohms < 0.0) {
-                null
-            } else {
+            val ohms = num * rNotationScale(marker)
+            if (ohms.isFinite() && ohms >= 0.0) {
                 SmdDecodeResult(
                     rawCode = rawInput,
                     normalizedCode = code,
@@ -198,6 +178,8 @@ object SmdResistorEngine {
                     toleranceHint = "±1% to ±5%",
                     explanation = "Decimal marker '$marker' denotes ${EngineeringFormat.formatResistance(ohms)}.",
                 )
+            } else {
+                null
             }
         }
     }
@@ -237,4 +219,22 @@ object SmdResistorEngine {
     }
 
     val quickSampleCodes: List<String> = listOf("472", "103", "4R7", "01C", "1002", "68B", "000")
+}
+
+private fun parseRNotationNumeric(code: String, markerIndex: Int): Double? {
+    val rest = code.removeRange(markerIndex, markerIndex + 1)
+    if (rest.isEmpty() || !rest.all { it.isDigit() }) return null
+    val numericString =
+        when (markerIndex) {
+            0 -> "0.$rest"
+            code.lastIndex -> rest
+            else -> "${code.substring(0, markerIndex)}.${code.substring(markerIndex + 1)}"
+        }
+    return numericString.toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0.0 }
+}
+
+private fun rNotationScale(marker: Char): Double = when (marker) {
+    'K' -> 1_000.0
+    'M' -> 1_000_000.0
+    else -> 1.0
 }
