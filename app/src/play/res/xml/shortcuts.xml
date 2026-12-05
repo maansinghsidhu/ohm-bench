@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="resistor_bands"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_resistor"
+        android:shortcutShortLabel="@string/shortcut_resistor_short"
+        android:shortcutLongLabel="@string/shortcut_resistor_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.ohmbench"
+            android:targetClass="io.appfactory.ohmbench.MainActivity">
+            <extra android:name="io.appfactory.ohmbench.EXTRA_ROUTE" android:value="resistor" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="smd_decoder"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_resistor"
+        android:shortcutShortLabel="@string/shortcut_smd_short"
+        android:shortcutLongLabel="@string/shortcut_smd_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.ohmbench"
+            android:targetClass="io.appfactory.ohmbench.MainActivity">
+            <extra android:name="io.appfactory.ohmbench.EXTRA_ROUTE" android:value="smd" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="led_resistor"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_resistor"
+        android:shortcutShortLabel="@string/shortcut_led_short"
+        android:shortcutLongLabel="@string/shortcut_led_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.ohmbench"
+            android:targetClass="io.appfactory.ohmbench.MainActivity">
+            <extra android:name="io.appfactory.ohmbench.EXTRA_ROUTE" android:value="led" />
+        </intent>
+    </shortcut>
+</shortcuts>
