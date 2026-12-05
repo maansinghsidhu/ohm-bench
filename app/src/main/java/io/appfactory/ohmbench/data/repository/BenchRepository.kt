@@ -126,17 +126,22 @@ private suspend fun mergeCalculations(
     existing: MutableSet<Triple<String, String, Long>>,
     incoming: List<BackupCalculationDto>,
 ): Int {
+    val validEntities =
+        incoming
+            .asSequence()
+            .filter { isValidTimestamp(it.createdAtEpochMs) }
+            .mapNotNull { calc ->
+                sanitizeCalculationEntity(
+                    category = calc.category,
+                    title = calc.title,
+                    summary = calc.summary,
+                    detailJson = calc.detailJson,
+                    timestampMs = calc.createdAtEpochMs,
+                )
+            }
+            .toList()
     var restored = 0
-    for (calc in incoming) {
-        if (!isValidTimestamp(calc.createdAtEpochMs)) continue
-        val entity =
-            sanitizeCalculationEntity(
-                category = calc.category,
-                title = calc.title,
-                summary = calc.summary,
-                detailJson = calc.detailJson,
-                timestampMs = calc.createdAtEpochMs,
-            ) ?: continue
+    for (entity in validEntities) {
         val key = Triple(entity.category, entity.title, entity.createdAtEpochMs)
         if (existing.add(key)) {
             dao.insert(entity)
@@ -151,21 +156,26 @@ private suspend fun mergeBomItems(
     existing: MutableSet<Triple<String, String, Long>>,
     incoming: List<BackupBomItemDto>,
 ): Int {
+    val validEntities =
+        incoming
+            .asSequence()
+            .filter { isValidTimestamp(it.createdAtEpochMs) }
+            .mapNotNull { bom ->
+                sanitizeBomItemEntity(
+                    BomItemEntity(
+                        projectName = bom.projectName,
+                        referenceDesignator = bom.referenceDesignator,
+                        componentValue = bom.componentValue,
+                        packageType = bom.packageType,
+                        quantity = bom.quantity,
+                        notes = bom.notes,
+                        createdAtEpochMs = bom.createdAtEpochMs,
+                    ),
+                )
+            }
+            .toList()
     var restored = 0
-    for (bom in incoming) {
-        if (!isValidTimestamp(bom.createdAtEpochMs)) continue
-        val entity =
-            sanitizeBomItemEntity(
-                BomItemEntity(
-                    projectName = bom.projectName,
-                    referenceDesignator = bom.referenceDesignator,
-                    componentValue = bom.componentValue,
-                    packageType = bom.packageType,
-                    quantity = bom.quantity,
-                    notes = bom.notes,
-                    createdAtEpochMs = bom.createdAtEpochMs,
-                ),
-            ) ?: continue
+    for (entity in validEntities) {
         val key = Triple(entity.projectName, entity.referenceDesignator, entity.createdAtEpochMs)
         if (existing.add(key)) {
             dao.insert(entity)
