@@ -126,16 +126,16 @@ private fun solveNonVoltageBased(i: Double?, r: Double?, p: Double?): Quad? = wh
 
 private fun buildUnderVoltageLedResult(supplyVoltageV: Double, totalDrop: Double): LedResistorResult =
     LedResistorResult(
-    exactOhms = 0.0,
-    nearestE24Ohms = 0.0,
-    actualCurrentMa = 0.0,
-    resistorPowerW = 0.0,
-    recommendedWattage = "N/A",
-    totalDropV = totalDrop,
-    warning =
-    "Supply voltage (${EngineeringFormat.formatVoltage(supplyVoltageV)}) must exceed total LED " +
-        "forward drop (${EngineeringFormat.formatVoltage(totalDrop)}).",
-)
+        exactOhms = 0.0,
+        nearestE24Ohms = 0.0,
+        actualCurrentMa = 0.0,
+        resistorPowerW = 0.0,
+        recommendedWattage = "N/A",
+        totalDropV = totalDrop,
+        warning =
+        "Supply voltage (${EngineeringFormat.formatVoltage(supplyVoltageV)}) must exceed total LED " +
+            "forward drop (${EngineeringFormat.formatVoltage(totalDrop)}).",
+    )
 
 private fun buildNormalLedResult(supplyVoltageV: Double, totalDrop: Double, ledCurrentMa: Double): LedResistorResult? {
     val voltageAcrossResistor = supplyVoltageV - totalDrop

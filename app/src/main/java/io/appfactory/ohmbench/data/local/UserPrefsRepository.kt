@@ -72,26 +72,26 @@ class UserPrefsRepository(private val dataStore: DataStore<Preferences>) {
                     throw exception
                 }
             }.map { p ->
-            val mode =
-                runCatching { ThemeMode.valueOf(p[themeModeKey] ?: ThemeMode.SYSTEM.name) }
-                    .getOrDefault(ThemeMode.SYSTEM)
-            val bandCount =
-                runCatching { BandCount.valueOf(p[defaultBandCountKey] ?: BandCount.FOUR.name) }
-                    .getOrDefault(BandCount.FOUR)
-            val eSeries =
-                runCatching { ESeries.valueOf(p[defaultESeriesKey] ?: ESeries.E24.name) }
-                    .getOrDefault(ESeries.E24)
-            UserPrefs(
-                themeMode = mode,
-                dynamicColor = p[dynamicColorKey] ?: false,
-                onboardingDismissed = p[onboardingDismissedKey] ?: false,
-                lastDecodedResistor = p[lastResistorKey] ?: "10 kΩ ±5%",
-                lastDecodedBands = p[lastBandsKey] ?: "Brown • Black • Orange • Gold",
-                hapticsEnabled = p[hapticsEnabledKey] ?: true,
-                defaultBandCount = bandCount,
-                defaultESeries = eSeries,
-            )
-        }
+                val mode =
+                    runCatching { ThemeMode.valueOf(p[themeModeKey] ?: ThemeMode.SYSTEM.name) }
+                        .getOrDefault(ThemeMode.SYSTEM)
+                val bandCount =
+                    runCatching { BandCount.valueOf(p[defaultBandCountKey] ?: BandCount.FOUR.name) }
+                        .getOrDefault(BandCount.FOUR)
+                val eSeries =
+                    runCatching { ESeries.valueOf(p[defaultESeriesKey] ?: ESeries.E24.name) }
+                        .getOrDefault(ESeries.E24)
+                UserPrefs(
+                    themeMode = mode,
+                    dynamicColor = p[dynamicColorKey] ?: false,
+                    onboardingDismissed = p[onboardingDismissedKey] ?: false,
+                    lastDecodedResistor = p[lastResistorKey] ?: "10 kΩ ±5%",
+                    lastDecodedBands = p[lastBandsKey] ?: "Brown • Black • Orange • Gold",
+                    hapticsEnabled = p[hapticsEnabledKey] ?: true,
+                    defaultBandCount = bandCount,
+                    defaultESeries = eSeries,
+                )
+            }
 
     suspend fun snapshot(): UserPrefs = prefs.first()
 

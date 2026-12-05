@@ -349,17 +349,13 @@ class CalcViewModel(
                 copperWeightOz = copperOz.toDoubleOrNull() ?: 0.0,
             )
 
-        fun solveBattery(
-            capMah: String,
-            activeMa: String,
-            sleepMa: String,
-            dutyPct: String,
-        ): BatteryLifeResult? = PcbBatteryEngine.solveBatteryLife(
-            capacityMah = capMah.toDoubleOrNull() ?: 0.0,
-            activeCurrentMa = activeMa.toDoubleOrNull() ?: 0.0,
-            sleepCurrentMa = sleepMa.toDoubleOrNull() ?: 0.0,
-            activeDutyPercent = dutyPct.toDoubleOrNull() ?: 100.0,
-        )
+        fun solveBattery(capMah: String, activeMa: String, sleepMa: String, dutyPct: String): BatteryLifeResult? =
+            PcbBatteryEngine.solveBatteryLife(
+                capacityMah = capMah.toDoubleOrNull() ?: 0.0,
+                activeCurrentMa = activeMa.toDoubleOrNull() ?: 0.0,
+                sleepCurrentMa = sleepMa.toDoubleOrNull() ?: 0.0,
+                activeDutyPercent = dutyPct.toDoubleOrNull() ?: 100.0,
+            )
 
         fun restoreInitialState(handle: SavedStateHandle): CalcUiState {
             val activeTool = handle.enumOr(KEY_ACTIVE_TOOL, CalcTool.OHMS_LAW)
