@@ -223,7 +223,7 @@ object SmdResistorEngine {
 
 private fun parseRNotationNumeric(code: String, markerIndex: Int): Double? {
     val rest = code.removeRange(markerIndex, markerIndex + 1)
-    if (rest.isEmpty() || !rest.all { it.isDigit() }) return null
+    if (code.length > 32 || rest.isEmpty() || !rest.all { it.isDigit() }) return null
     val numericString =
         when (markerIndex) {
             0 -> "0.$rest"
