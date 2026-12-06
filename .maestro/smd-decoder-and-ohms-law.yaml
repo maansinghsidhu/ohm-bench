@@ -6,23 +6,118 @@ appId: io.appfactory.ohmbench
     id: "nav_smd"
 - assertVisible:
     text: "4.7 kΩ"
+- takeScreenshot: "btn_08_smd_default"
 - tapOn:
     id: "smd_sample_01C"
 - assertVisible:
     text: "10 kΩ"
 - assertVisible:
     text: "EIA-96.*"
-- takeScreenshot: "03-smd-eia96-decoder"
+- takeScreenshot: "btn_09_smd_eia96"
+- tapOn:
+    id: "smd_sample_4R7"
+- assertVisible:
+    text: "4.7 Ω"
+- takeScreenshot: "btn_10_smd_r_notation"
+- tapOn:
+    id: "smd_sample_1002"
+- assertVisible:
+    text: "10 kΩ"
+- takeScreenshot: "btn_11_smd_4digit"
+- tapOn:
+    id: "smd_sample_000"
+- assertVisible:
+    text: "0 Ω"
+- takeScreenshot: "btn_12_smd_zero_ohm"
+- tapOn:
+    id: "smd_code_input"
+- eraseText: 10
+- inputText: "473"
+- hideKeyboard
+- assertVisible:
+    text: "47 kΩ"
+- tapOn:
+    id: "smd_save_button"
+- assertVisible:
+    id: "smd_saved_banner"
+- takeScreenshot: "btn_13_smd_saved"
 - tapOn:
     id: "nav_calc"
 - assertVisible:
     text: "Ohm's Law & Power Solver.*"
 - assertVisible:
     text: "250 Ω"
+- takeScreenshot: "btn_14_calc_ohms_default"
+- scrollUntilVisible:
+    element:
+      id: "ohms_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "ohms_save_button"
+- assertVisible:
+    id: "calc_saved_banner"
+- tapOn:
+    id: "ohms_clear_button"
+- assertVisible:
+    id: "ohms_hint_enter_two"
+- takeScreenshot: "btn_15_calc_ohms_cleared"
+- tapOn:
+    id: "ohms_voltage_input"
+- inputText: "12"
+- hideKeyboard
+- tapOn:
+    id: "ohms_resistance_input"
+- inputText: "1k"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "ohms_solved_resistance"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- assertVisible:
+    text: "1 kΩ"
+- assertVisible:
+    text: "12 mA"
+- takeScreenshot: "btn_16_calc_ohms_solved"
+- scrollUntilVisible:
+    element:
+      id: "calc_tool_series_parallel"
+    direction: UP
+- tapOn:
+    id: "calc_tool_series_parallel"
+- assertVisible:
+    text: "2 kΩ"
+- tapOn:
+    id: "sp_capacitor_switch"
+- assertVisible:
+    text: "Capacitors.*"
+- takeScreenshot: "btn_17_calc_sp_cap_mode"
+- tapOn:
+    id: "sp_save_button"
+- assertVisible:
+    id: "calc_saved_banner"
 - tapOn:
     id: "calc_tool_led_resistor"
 - assertVisible:
     text: "LED Current-Limiting Resistor"
 - assertVisible:
     text: "150 Ω"
-- takeScreenshot: "04-ohms-law-and-led"
+- takeScreenshot: "btn_18_calc_led_default"
+- tapOn:
+    id: "led_preset_white"
+- scrollUntilVisible:
+    element:
+      id: "led_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- assertVisible:
+    text: "91 Ω"
+- tapOn:
+    id: "led_save_button"
+- assertVisible:
+    id: "calc_saved_banner"
+- takeScreenshot: "btn_19_calc_led_white"

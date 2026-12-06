@@ -4,8 +4,6 @@ appId: io.appfactory.ohmbench
     clearState: true
 - assertVisible:
     text: "OhmBench"
-- assertVisible:
-    text: "10 kΩ ±5%"
 - tapOn:
     id: "top_bar_settings_button"
 - assertVisible:
@@ -14,26 +12,72 @@ appId: io.appfactory.ohmbench
     id: "settings_account_card"
 - assertVisible:
     text: "100% Offline FOSS Edition"
-- takeScreenshot: "08-settings-hub"
+- takeScreenshot: "btn_31_settings_top"
+- scrollUntilVisible:
+    element:
+      id: "theme_mode_light"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "theme_mode_light"
+- takeScreenshot: "btn_32_settings_light_theme"
+- tapOn:
+    id: "theme_mode_dark"
+- takeScreenshot: "btn_33_settings_dark_theme"
+- scrollUntilVisible:
+    element:
+      id: "default_eseries_e96"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "dynamic_color_switch"
+- tapOn:
+    id: "dynamic_color_switch"
+- tapOn:
+    id: "settings_haptics_switch"
+- tapOn:
+    id: "default_band_5"
+- tapOn:
+    id: "default_eseries_e96"
+- scrollUntilVisible:
+    element:
+      id: "settings_language_card"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "settings_language_card"
+- assertVisible:
+    id: "language_dialog_cancel_button"
+- takeScreenshot: "btn_34_settings_language_dialog"
+- tapOn:
+    id: "language_dialog_cancel_button"
 - scrollUntilVisible:
     element:
       id: "settings_open_subscription_button"
-    direction: DOWN
+    direction: UP
 - tapOn:
     id: "settings_open_subscription_button"
 - assertVisible:
     id: "subscription_screen"
+- takeScreenshot: "btn_35_subscription_free"
 - scrollUntilVisible:
     element:
       id: "plan_card_yearly"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "plan_card_yearly"
-- takeScreenshot: "09-subscription-plans"
 - tapOn:
     id: "subscription_upgrade_button"
 - assertVisible:
     text: "OhmBench Pro Unlocked"
+- takeScreenshot: "btn_36_subscription_pro_unlocked"
+- tapOn:
+    id: "subscription_restore_button"
 - tapOn:
     id: "subscription_back_button"
 - assertVisible:
@@ -42,11 +86,49 @@ appId: io.appfactory.ohmbench
     element:
       id: "settings_privacy_button"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "settings_privacy_button"
 - assertVisible:
     id: "legal_dialog_title"
+- takeScreenshot: "btn_37_settings_privacy_dialog"
 - tapOn:
     id: "legal_dialog_close_button"
+- scrollUntilVisible:
+    element:
+      id: "settings_licenses_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "settings_licenses_button"
 - assertVisible:
-    id: "settings_screen"
+    id: "legal_dialog_title"
+- tapOn:
+    id: "legal_dialog_close_button"
+- scrollUntilVisible:
+    element:
+      id: "settings_developer_toggle"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "settings_developer_toggle"
+- scrollUntilVisible:
+    element:
+      id: "pro_preview_switch"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- assertVisible:
+    id: "pro_preview_switch"
+- takeScreenshot: "btn_38_settings_developer_expanded"
+- tapOn:
+    id: "pro_preview_switch"
+- tapOn:
+    id: "pro_preview_switch"
+- tapOn:
+    id: "settings_back_button"
+- assertVisible:
+    id: "top_bar_pro_badge"

@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ohmbench.R
@@ -54,14 +55,14 @@ fun VoltageDividerProSection(uiState: CalcUiState, viewModel: CalcViewModel) {
                     onValueChange = { viewModel.updateDividerInputs(it, uiState.divVoutInput, uiState.divSeries) },
                     label = { Text(stringResource(R.string.div_label_vin), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("div_vin_input"),
                 )
                 OutlinedTextField(
                     value = uiState.divVoutInput,
                     onValueChange = { viewModel.updateDividerInputs(uiState.divVinInput, it, uiState.divSeries) },
                     label = { Text(stringResource(R.string.div_label_vout), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("div_vout_input"),
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -69,6 +70,7 @@ fun VoltageDividerProSection(uiState: CalcUiState, viewModel: CalcViewModel) {
                     FilterChip(
                         selected = uiState.divSeries == series,
                         onClick = { viewModel.updateDividerInputs(uiState.divVinInput, uiState.divVoutInput, series) },
+                        modifier = Modifier.testTag("div_series_${series.name.lowercase()}"),
                         label = { Text(series.name, maxLines = 1) },
                     )
                 }
@@ -100,7 +102,7 @@ private fun VoltageDividerMatchesList(
                 text =
                 "R1: ${EngineeringFormat.formatResistance(match.r1Ohms)}  |  " +
                     "R2: ${EngineeringFormat.formatResistance(match.r2Ohms)}",
-                style = MonoMetricStyle,
+                style = MonoMetricStyle.copy(textDirection = TextDirection.Ltr),
                 color = MaterialTheme.colorScheme.secondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -119,7 +121,7 @@ private fun VoltageDividerMatchesList(
             )
         }
     }
-    Button(onClick = onSave) {
+    Button(onClick = onSave, modifier = Modifier.testTag("div_save_button")) {
         Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
         Text(stringResource(R.string.div_save_button), modifier = Modifier.padding(start = 6.dp))
     }
@@ -155,7 +157,7 @@ private fun PcbTraceCard(uiState: CalcUiState, viewModel: CalcViewModel) {
                     },
                     label = { Text(stringResource(R.string.pcb_label_current), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("pcb_current_input"),
                 )
                 OutlinedTextField(
                     value = uiState.pcbTempRiseInput,
@@ -164,7 +166,7 @@ private fun PcbTraceCard(uiState: CalcUiState, viewModel: CalcViewModel) {
                     },
                     label = { Text(stringResource(R.string.pcb_label_rise), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("pcb_rise_input"),
                 )
                 OutlinedTextField(
                     value = uiState.pcbCopperOzInput,
@@ -173,7 +175,7 @@ private fun PcbTraceCard(uiState: CalcUiState, viewModel: CalcViewModel) {
                     },
                     label = { Text(stringResource(R.string.pcb_label_copper), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("pcb_copper_input"),
                 )
             }
             uiState.pcbResult?.let { res ->
@@ -248,7 +250,7 @@ private fun BatteryInputsBlock(uiState: CalcUiState, viewModel: CalcViewModel) {
             },
             label = { Text(stringResource(R.string.batt_label_cap), maxLines = 1) },
             singleLine = true,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("batt_cap_input"),
         )
         OutlinedTextField(
             value = uiState.battActiveMaInput,
@@ -262,7 +264,7 @@ private fun BatteryInputsBlock(uiState: CalcUiState, viewModel: CalcViewModel) {
             },
             label = { Text(stringResource(R.string.batt_label_active), maxLines = 1) },
             singleLine = true,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("batt_active_input"),
         )
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -278,7 +280,7 @@ private fun BatteryInputsBlock(uiState: CalcUiState, viewModel: CalcViewModel) {
             },
             label = { Text(stringResource(R.string.batt_label_sleep), maxLines = 1) },
             singleLine = true,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("batt_sleep_input"),
         )
         OutlinedTextField(
             value = uiState.battDutyInput,
@@ -292,7 +294,7 @@ private fun BatteryInputsBlock(uiState: CalcUiState, viewModel: CalcViewModel) {
             },
             label = { Text(stringResource(R.string.batt_label_duty), maxLines = 1) },
             singleLine = true,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("batt_duty_input"),
         )
     }
 }

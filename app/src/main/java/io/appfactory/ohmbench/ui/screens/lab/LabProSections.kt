@@ -1,12 +1,12 @@
 package io.appfactory.ohmbench.ui.screens.lab
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.BookmarkAdd
@@ -44,6 +44,7 @@ fun SimulatorProSection(uiState: LabUiState, viewModel: LabViewModel) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) {
     SilkscreenCard(modifier = Modifier.testTag("pro_555_card")) {
@@ -58,9 +59,10 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                 ProBadgeChip(isProUnlocked = true)
                 Text(stringResource(R.string.timer_555_title), style = MaterialTheme.typography.titleMedium)
             }
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Timer555Mode.entries.forEach { mode ->
                     FilterChip(
@@ -86,7 +88,7 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                     },
                     label = { Text(stringResource(R.string.timer_label_r1), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("timer_r1_input"),
                 )
                 if (uiState.timerMode == Timer555Mode.ASTABLE) {
                     OutlinedTextField(
@@ -96,7 +98,7 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                         },
                         label = { Text(stringResource(R.string.timer_label_r2), maxLines = 1) },
                         singleLine = true,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).testTag("timer_r2_input"),
                     )
                 }
                 OutlinedTextField(
@@ -106,7 +108,7 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                     },
                     label = { Text(stringResource(R.string.timer_label_c), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("timer_cap_input"),
                 )
             }
             uiState.timerResult?.let { res ->
@@ -148,12 +150,13 @@ private fun Timer555MetricsBlock(res: io.appfactory.ohmbench.domain.model.Timer5
             Modifier.weight(1f),
         )
     }
-    Button(onClick = onSave) {
+    Button(onClick = onSave, modifier = Modifier.testTag("timer_save_button")) {
         Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
         Text(stringResource(R.string.timer_save_button), modifier = Modifier.padding(start = 6.dp))
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FilterBodeSimulatorCard(uiState: LabUiState, viewModel: LabViewModel) {
     SilkscreenCard(modifier = Modifier.testTag("pro_filter_card")) {
@@ -162,9 +165,10 @@ private fun FilterBodeSimulatorCard(uiState: LabUiState, viewModel: LabViewModel
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(stringResource(R.string.filter_bode_title), style = MaterialTheme.typography.titleMedium)
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 FilterTopology.entries.forEach { topo ->
                     FilterChip(
@@ -177,6 +181,7 @@ private fun FilterBodeSimulatorCard(uiState: LabUiState, viewModel: LabViewModel
                                 uiState.filterIndMhInput,
                             )
                         },
+                        modifier = Modifier.testTag("filter_topo_${topo.name.lowercase()}"),
                         label = { Text(stringResource(topo.labelRes), maxLines = 1) },
                     )
                 }
@@ -220,7 +225,7 @@ private fun FilterInputsRow(uiState: LabUiState, viewModel: LabViewModel) {
             },
             label = { Text(stringResource(R.string.filter_label_r), maxLines = 1) },
             singleLine = true,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("filter_r_input"),
         )
         OutlinedTextField(
             value = uiState.filterCapNfInput,
@@ -234,7 +239,7 @@ private fun FilterInputsRow(uiState: LabUiState, viewModel: LabViewModel) {
             },
             label = { Text(stringResource(R.string.filter_label_c), maxLines = 1) },
             singleLine = true,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("filter_cap_input"),
         )
         OutlinedTextField(
             value = uiState.filterIndMhInput,
@@ -248,7 +253,7 @@ private fun FilterInputsRow(uiState: LabUiState, viewModel: LabViewModel) {
             },
             label = { Text(stringResource(R.string.filter_label_l), maxLines = 1) },
             singleLine = true,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("filter_ind_input"),
         )
     }
 }
@@ -288,7 +293,7 @@ fun AiAdvisorProSection(uiState: LabUiState, isCloudConfigured: Boolean, viewMod
                 },
                 label = { Text(stringResource(R.string.advisor_label_target), maxLines = 1) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("advisor_target_input"),
             )
             OutlinedTextField(
                 value = uiState.advisorContext,
@@ -303,7 +308,7 @@ fun AiAdvisorProSection(uiState: LabUiState, isCloudConfigured: Boolean, viewMod
                 },
                 label = { Text(stringResource(R.string.advisor_label_notes), maxLines = 1) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("advisor_notes_input"),
             )
             Button(
                 onClick = viewModel::runAdvisor,
@@ -325,11 +330,13 @@ fun AiAdvisorProSection(uiState: LabUiState, isCloudConfigured: Boolean, viewMod
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AdvisorTopicChipsRow(uiState: LabUiState, viewModel: LabViewModel) {
-    Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         AdvisorTopic.entries.forEach { topic ->
             FilterChip(
@@ -343,6 +350,7 @@ private fun AdvisorTopicChipsRow(uiState: LabUiState, viewModel: LabViewModel) {
                         uiState.advisorCurrentMa,
                     )
                 },
+                modifier = Modifier.testTag("advisor_topic_${topic.name.lowercase()}"),
                 label = { Text(stringResource(topic.labelRes), maxLines = 1) },
             )
         }

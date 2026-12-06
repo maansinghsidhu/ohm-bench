@@ -3,47 +3,149 @@ appId: io.appfactory.ohmbench
 - launchApp:
     clearState: true
 - tapOn:
-    id: "nav_lab"
+    id: "nav_calc"
 - tapOn:
-    id: "lab_tab_simulator"
+    id: "calc_tool_voltage_divider"
 - assertVisible:
     id: "pro_gate_card"
+- takeScreenshot: "btn_20_calc_pro_gate"
 - tapOn:
     id: "pro_gate_unlock_button"
+- assertVisible:
+    id: "pro_divider_card"
+- takeScreenshot: "btn_21_calc_pro_divider"
+- tapOn:
+    id: "div_series_e96"
+- scrollUntilVisible:
+    element:
+      id: "div_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "div_save_button"
+- assertVisible:
+    id: "calc_saved_banner"
+- takeScreenshot: "btn_22_calc_pro_divider_e96"
+- scrollUntilVisible:
+    element:
+      id: "calc_tool_pcb_battery"
+    direction: UP
+- tapOn:
+    id: "calc_tool_pcb_battery"
+- assertVisible:
+    id: "pro_pcb_card"
+- takeScreenshot: "btn_23_calc_pro_pcb"
+- scrollUntilVisible:
+    element:
+      id: "pcb_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "pcb_save_button"
+- scrollUntilVisible:
+    element:
+      id: "calc_saved_banner"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- assertVisible:
+    id: "calc_saved_banner"
+- scrollUntilVisible:
+    element:
+      id: "battery_save_button"
+    direction: UP
+    visibilityPercentage: 100
+- tapOn:
+    id: "battery_save_button"
+- scrollUntilVisible:
+    element:
+      id: "calc_saved_banner"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- assertVisible:
+    id: "calc_saved_banner"
+- takeScreenshot: "btn_24_calc_pro_battery"
+- tapOn:
+    id: "nav_lab"
+- assertVisible:
+    id: "pinout_search_input"
+- takeScreenshot: "btn_25_lab_pinouts"
+- tapOn:
+    id: "pinout_search_input"
+- inputText: "ESP32"
+- hideKeyboard
+- assertVisible:
+    id: "pinout_card_esp32"
+- takeScreenshot: "btn_26_lab_pinouts_filtered"
+- tapOn:
+    id: "lab_tab_simulator"
 - assertVisible:
     id: "timer_555_oscilloscope_canvas"
 - assertVisible:
     text: "555 Timer Oscilloscope"
-- takeScreenshot: "05-pro-555-oscilloscope"
+- takeScreenshot: "btn_27_lab_555_astable"
+- tapOn:
+    id: "timer_mode_monostable"
+- assertVisible:
+    id: "timer_555_oscilloscope_canvas"
+- scrollUntilVisible:
+    element:
+      id: "timer_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "timer_save_button"
+- scrollUntilVisible:
+    element:
+      id: "lab_saved_banner"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- assertVisible:
+    id: "lab_saved_banner"
+- takeScreenshot: "btn_28_lab_555_monostable"
+- scrollUntilVisible:
+    element:
+      id: "filter_topo_rc_high_pass"
+    direction: UP
+    visibilityPercentage: 100
+- tapOn:
+    id: "filter_topo_rc_high_pass"
+- assertVisible:
+    id: "filter_bode_canvas"
+- scrollUntilVisible:
+    element:
+      id: "filter_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "filter_save_button"
+- scrollUntilVisible:
+    element:
+      id: "lab_saved_banner"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- assertVisible:
+    id: "lab_saved_banner"
+- takeScreenshot: "btn_29_lab_filter_bode"
+- scrollUntilVisible:
+    element:
+      id: "lab_tab_ai_advisor"
+    direction: UP
 - tapOn:
     id: "lab_tab_ai_advisor"
 - assertVisible:
     id: "ai_advisor_run_button"
 - tapOn:
+    id: "advisor_topic_thermal_derating"
+- tapOn:
     id: "ai_advisor_run_button"
 - assertVisible:
     id: "ai_advisor_response"
-- takeScreenshot: "06-pro-ai-advisor"
-- tapOn:
-    id: "nav_bench"
-- assertVisible:
-    id: "bench_settings_card"
-- assertVisible:
-    id: "pro_bom_card"
-- takeScreenshot: "07-bench-pro-bom-and-settings"
-- tapOn:
-    id: "top_bar_settings_button"
-- assertVisible:
-    id: "settings_screen"
-- scrollUntilVisible:
-    element:
-      id: "settings_developer_toggle"
-    direction: DOWN
-- tapOn:
-    id: "settings_developer_toggle"
-- scrollUntilVisible:
-    element:
-      id: "pro_preview_switch"
-    direction: DOWN
-- assertVisible:
-    id: "pro_preview_switch"
+- takeScreenshot: "btn_30_lab_ai_advisor"

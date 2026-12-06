@@ -479,4 +479,54 @@
     <string name="auth_reset_title">パスワード再設定</string>
     <string name="auth_reset_desc">再設定リンクを受け取るアカウントのメールアドレスを入力してください。</string>
     <string name="auth_reset_send">再設定リンクを送信</string>
+
+    <!-- Deep QA Localized Pinouts, Categories & Circuit Advisor -->
+    <string name="action_clear">クリア</string>
+    <string name="bench_export_error">現在ファイルをエクスポートできません。もう一度お試しください。</string>
+    <string name="bench_cat_capacitors">コンデンサ</string>
+    <string name="bench_cat_resistors">抵抗器</string>
+    <string name="bench_cat_pcb_trace">PCB配線</string>
+    <string name="bench_cat_battery">バッテリー</string>
+    <string name="bench_cat_timer_555">555タイマー</string>
+    <string name="bench_cat_filter">フィルタ</string>
+    <string name="pinout_pkg_to220_front">TO-220 (正面図)</string>
+    <string name="pinout_pkg_esp32_dual_row">30/38ピン 2列ヘッダ</string>
+    <string name="pinout_pkg_arduino_logic">ATmega328P (5 V ロジック)</string>
+    <string name="pinout_ne555_ratings">Vcc: 4.5–16 V | Iout: ±200 mA | しきい値: 2/3 Vcc</string>
+    <string name="pinout_lm317_ratings">Imax: 1.5 A | Vref: 1.25 V | ドロップアウト: ~2.0 V</string>
+    <string name="pinout_78xx_ratings">Imax: 1.0–1.5 A | ドロップアウト: ~2.0 V | タブ: GND</string>
+    <string name="pinout_mosfet_ratings">ゲートプルダウン: 10 kΩ | ゲート直列: 22–100 Ω | タブ: ドレイン</string>
+    <string name="pinout_esp32_ratings">ロジック: 3.3 V 専用 | I2C: 21/22 | SPI: 18/19/23/5</string>
+    <string name="pinout_arduino_ratings">ロジック: 5.0 V | Imax/ピン: 安全 20 mA (最大 40 mA)</string>
+    <string name="advisor_res_title">%1$s の E系列代替値</string>
+    <string name="advisor_res_summary">E12 / E24 / E96 標準値および2本並列の組み合わせから最適値を算出しました。</string>
+    <string name="advisor_res_rec_e96">E96 (1%%) 単体: %1$s (誤差 %2$s)</string>
+    <string name="advisor_res_rec_e24">E24 (5%%) 単体: %1$s (誤差 %2$s)</string>
+    <string name="advisor_res_rec_e12">E12 (10%%) 単体: %1$s (誤差 %2$s)</string>
+    <string name="advisor_res_rec_parallel">E24 2本並列: %1$s || %2$s = %3$s (誤差 %4$s)</string>
+    <string name="advisor_res_caution_1">同じ抵抗値の抵抗を2本並列にすると、許容電力は2倍になります。</string>
+    <string name="advisor_res_caution_2" formatted="false">高精度分圧やオペアンプ増幅には E96 1% 金属皮膜抵抗 (≤ 50 ppm/°C) を推奨します。</string>
+    <string name="advisor_therm_title">熱ディレーティング: 消費電力 %1$s</string>
+    <string name="advisor_therm_summary">%2$s に %1$s が流れる場合、2倍の安全率（最低定格 %3$s）を推奨します。</string>
+    <string name="advisor_therm_rec_pkg">推奨パッケージ: %1$s</string>
+    <string name="advisor_therm_rec_power">実消費電力: %1$s</string>
+    <string name="advisor_therm_rec_vdrop">部品両端の電圧降下: %1$s</string>
+    <string name="advisor_therm_caution_quarter">標準 1/4 W アキシャル定格を超えています。放熱のため基板から 3 mm 浮かせて実装してください。</string>
+    <string name="advisor_therm_caution_smd">この負荷では 0603/0805 SMD を避け、1206/2512 または2本並列を使用してください。</string>
+    <string name="advisor_therm_caution_ambient">周囲温度 70 °C 以上では、155 °C で 0 W になるよう直線的にディレーティングしてください。</string>
+    <string name="advisor_timer_title">555タイマー・RCフィルタ調整ガイド</string>
+    <string name="advisor_timer_summary">%1$s（目標: %2$s）向けの実践的な部品選定ガイドラインです。</string>
+    <string name="advisor_timer_rec_1">555 の Pin 7 放電過電流を防ぐため R1 &gt;= 1 kΩ を維持してください。</string>
+    <string name="advisor_timer_rec_2">コンデンサ漏れ電流による周波数ズレを防ぐため R1 + R2 &lt;= 1 MΩ に抑えてください。</string>
+    <string name="advisor_timer_rec_3" formatted="false">NE555 でデューティ比 &lt; 50% にするには R2 にショットキーダイオード (1N5819) を並列接続します。</string>
+    <string name="advisor_timer_rec_4">タイミング回路とフィルタには Y5V/Z5U ではなく C0G/NP0 セラミックまたはフィルムコンデンサを使用してください。</string>
+    <string name="advisor_timer_caution_1">NE555 の Pin 5 (CTRL) は 10 nF、Pin 8 (VCC) は 100 nF + 10 µF で必ずデカップリングしてください。</string>
+    <string name="advisor_timer_caution_2">後段の負荷インピーダンスが 10× R 未満の場合、ユニティゲインのオペアンプでバッファしてください。</string>
+    <string name="advisor_pcb_title">PCB銅箔・電源配線ガイド (%1$s)</string>
+    <string name="advisor_pcb_summary">IPC-2221 1 oz 銅箔・温度上昇 10 °C では外層幅 ≥ %1$s mil (%2$s mm) を推奨します。</string>
+    <string name="advisor_pcb_rec_1">外層 1 oz 配線幅: %1$s mil (%2$s mm)。</string>
+    <string name="advisor_pcb_rec_2">内層 1 oz 配線は放熱性が低いため約2倍の幅が必要です。</string>
+    <string name="advisor_pcb_rec_3">層間で 1 A 超を通す場合は 0.3 mm ビアを複数並列配置してください。</string>
+    <string name="advisor_pcb_caution_1">ループインダクタンスを抑えるため、大電流のリターン経路は途切れないGNDプレーン上に配置してください。</string>
+    <string name="advisor_pcb_caution_2" formatted="false">実使用時の終止電圧とレギュレータ損失を見込み、Li-Ion / NiMH 容量は 15% 割り引いて見積もってください。</string>
 </resources>

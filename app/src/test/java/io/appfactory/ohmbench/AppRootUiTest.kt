@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import io.appfactory.ohmbench.ui.AppRoot
 import io.appfactory.ohmbench.ui.theme.OhmBenchTheme
 import org.junit.Rule
@@ -120,5 +121,39 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("pro_preview_switch").assertDoesNotExist()
         composeRule.onNodeWithTag("settings_developer_toggle").performScrollTo().performClick()
         composeRule.onNodeWithTag("pro_preview_switch").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun calc_ohmsLawClearButtonClearsInputsAndSolvesNewPair() {
+        composeRule.setContent {
+            OhmBenchTheme {
+                AppRoot()
+            }
+        }
+
+        composeRule.onNodeWithTag("nav_calc").performClick()
+        composeRule.onNodeWithTag("ohms_solved_resistance").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("ohms_clear_button").performScrollTo().performClick()
+        composeRule.onNodeWithTag("ohms_hint_enter_two").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithTag("ohms_voltage_input").performScrollTo().performTextInput("12")
+        composeRule.onNodeWithTag("ohms_resistance_input").performScrollTo().performTextInput("1k")
+        composeRule.onNodeWithTag("ohms_solved_resistance").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("1 kΩ").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun settings_clearBenchDataDialogOpensAndClearsData() {
+        composeRule.setContent {
+            OhmBenchTheme {
+                AppRoot()
+            }
+        }
+
+        composeRule.onNodeWithTag("resistor_save_button").performClick()
+        composeRule.onNodeWithTag("top_bar_settings_button").performClick()
+        composeRule.onNodeWithTag("settings_clear_cache_button").performScrollTo().performClick()
+        composeRule.onNodeWithTag("confirm_clear_cache_button").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("confirm_clear_cache_button").assertDoesNotExist()
     }
 }

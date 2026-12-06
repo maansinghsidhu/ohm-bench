@@ -70,8 +70,8 @@
     <string name="band_role_multiplier">Pengali</string>
     <string name="band_role_tolerance">Toleransi</string>
     <string name="band_role_temp_co">Koef. Suhu</string>
-    <string name="smd_format_three_digit">3-Digit</string>
-    <string name="smd_format_four_digit">4-Digit</string>
+    <string name="smd_format_three_digit">3 Digit</string>
+    <string name="smd_format_four_digit">4 Digit</string>
     <string name="smd_format_r_notation">Notasi R</string>
     <string name="smd_format_eia_96" formatted="false">EIA-96 (1%)</string>
     <string name="smd_format_zero_ohm">Jumper 0 Ω</string>
@@ -183,7 +183,7 @@
     <string name="led_warning_under_voltage">Tegangan suplai (%1$s) harus melebihi total jatuh tegangan maju LED (%2$s).</string>
     <string name="led_warning_low_headroom">Headroom kecil (&lt; 0.5 V): arus LED akan sensitif terhadap perubahan suplai.</string>
     <string name="div_label_vin">Vin (V)</string>
-    <string name="div_label_vout">Target Vout (V)</string>
+    <string name="div_label_vout">Vout Target (V)</string>
     <string name="div_empty_hint">Masukkan Vin &gt; Target Vout &gt; 0 untuk menghitung pasangan resistor standar.</string>
     <string name="div_match_vout_format">Vout: %1$s (galat %2$s) • Iq: %3$s</string>
     <string name="div_save_button">Simpan Pasangan Terbaik</string>
@@ -231,7 +231,7 @@
     <string name="filter_label_r">R (Ω/k)</string>
     <string name="filter_label_c">C (nF)</string>
     <string name="filter_label_l">L (mH)</string>
-    <string name="filter_metric_cutoff">Cutoff / f0</string>
+    <string name="filter_metric_cutoff">Frekuensi Cutoff / f0</string>
     <string name="filter_metric_tau">Tau (τ)</string>
     <string name="filter_save_button">Simpan Spek Filter</string>
     <string name="filter_canvas_cd">Plot respons magnitudo Bode filter</string>
@@ -479,4 +479,54 @@
     <string name="auth_reset_title">Reset Kata Sandi</string>
     <string name="auth_reset_desc">Masukkan alamat email akun Anda untuk menerima tautan reset kata sandi.</string>
     <string name="auth_reset_send">Kirim Tautan Reset</string>
+
+    <!-- Deep QA Localized Pinouts, Categories & Circuit Advisor -->
+    <string name="action_clear">Hapus</string>
+    <string name="bench_export_error">Tidak dapat mengekspor file saat ini. Silakan coba lagi.</string>
+    <string name="bench_cat_capacitors">Kapasitor</string>
+    <string name="bench_cat_resistors">Resistor</string>
+    <string name="bench_cat_pcb_trace">Jalur PCB</string>
+    <string name="bench_cat_battery">Baterai</string>
+    <string name="bench_cat_timer_555">Timer 555</string>
+    <string name="bench_cat_filter">Filter</string>
+    <string name="pinout_pkg_to220_front">TO-220 (Tampak Depan)</string>
+    <string name="pinout_pkg_esp32_dual_row">30/38-Pin Dua Baris</string>
+    <string name="pinout_pkg_arduino_logic">ATmega328P (Logika 5 V)</string>
+    <string name="pinout_ne555_ratings">Vcc: 4,5–16 V | Iout: ±200 mA | Ambang: 2/3 Vcc</string>
+    <string name="pinout_lm317_ratings">Imax: 1,5 A | Vref: 1,25 V | Dropout: ~2,0 V</string>
+    <string name="pinout_78xx_ratings">Imax: 1,0–1,5 A | Dropout: ~2,0 V | Tab: GND</string>
+    <string name="pinout_mosfet_ratings">Pull-Down Gate: 10 kΩ | Seri Gate: 22–100 Ω | Tab: Drain</string>
+    <string name="pinout_esp32_ratings">Logika: HANYA 3,3 V | I2C: 21/22 | SPI: 18/19/23/5</string>
+    <string name="pinout_arduino_ratings">Logika: 5,0 V | Imax/pin: 20 mA aman (40 mA maks)</string>
+    <string name="advisor_res_title">Substitusi Seri-E untuk %1$s</string>
+    <string name="advisor_res_summary">Dicocokkan dengan tabel E12, E24, E96 dan kombinasi paralel 2 resistor.</string>
+    <string name="advisor_res_rec_e96">E96 (1%%) komponen tunggal: %1$s (galat %2$s)</string>
+    <string name="advisor_res_rec_e24">E24 (5%%) komponen tunggal: %1$s (galat %2$s)</string>
+    <string name="advisor_res_rec_e12">E12 (10%%) komponen tunggal: %1$s (galat %2$s)</string>
+    <string name="advisor_res_rec_parallel">Kombinasi paralel 2× E24: %1$s || %2$s = %3$s (galat %4$s)</string>
+    <string name="advisor_res_caution_1">Memparalelkan dua resistor yang sama menggandakan kapasitas disipasi daya total.</string>
+    <string name="advisor_res_caution_2" formatted="false">Untuk pembagi tegangan presisi atau op-amp, pilih film logam E96 1% (≤ 50 ppm/°C).</string>
+    <string name="advisor_therm_title">Derating Termal: Disipasi %1$s</string>
+    <string name="advisor_therm_summary">Pada %1$s melewati %2$s, terapkan margin aman 2× (rating minimum %3$s).</string>
+    <string name="advisor_therm_rec_pkg">Paket yang disarankan: %1$s</string>
+    <string name="advisor_therm_rec_power">Daya terdisipasi aktual: %1$s</string>
+    <string name="advisor_therm_rec_vdrop">Jatuh tegangan pada komponen: %1$s</string>
+    <string name="advisor_therm_caution_quarter">Disipasi melebihi rating aksial 1/4 W — naikkan resistor 3 mm dari PCB untuk aliran udara.</string>
+    <string name="advisor_therm_caution_smd">Hindari paket SMD 0603/0805 pada beban ini; gunakan 1206/2512 atau paralelkan dua resistor.</string>
+    <string name="advisor_therm_caution_ambient">Di atas suhu ruang 70 °C, turunkan rating resistor secara linear hingga 0 W pada 155 °C.</string>
+    <string name="advisor_timer_title">Penyetelan Timer 555 &amp; Filter RC</string>
+    <string name="advisor_timer_summary">Panduan pemilihan komponen praktis untuk %1$s (target: %2$s).</string>
+    <string name="advisor_timer_rec_1">Jaga R1 555 &gt;= 1 kΩ untuk mencegah arus pelepasan berlebih pada Pin 7.</string>
+    <string name="advisor_timer_rec_2">Jaga R1 + R2 &lt;= 1 MΩ agar kebocoran kapasitor tidak menggeser frekuensi.</string>
+    <string name="advisor_timer_rec_3" formatted="false">Untuk duty &lt; 50% pada NE555, tambahkan dioda Schottky (1N5819) paralel dengan R2.</string>
+    <string name="advisor_timer_rec_4">Gunakan kapasitor keramik C0G/NP0 atau film untuk pewaktuan dan filter, bukan Y5V/Z5U.</string>
+    <string name="advisor_timer_caution_1">Selalu decouple Pin 5 (CTRL) ke GND dengan 10 nF dan Pin 8 (VCC) dengan 100 nF + 10 µF.</string>
+    <string name="advisor_timer_caution_2">Buffer filter RC pasif dengan op-amp unity-gain jika impedansi beban hilir &lt; 10× R.</string>
+    <string name="advisor_pcb_title">Panduan Tembaga PCB &amp; Rel Daya (%1$s)</string>
+    <string name="advisor_pcb_summary">IPC-2221 tembaga 1 oz pada kenaikan 10 °C menyarankan lebar luar ≥ %1$s mil (%2$s mm).</string>
+    <string name="advisor_pcb_rec_1">Jalur luar 1 oz: %1$s mil (%2$s mm).</string>
+    <string name="advisor_pcb_rec_2">Lapisan dalam 1 oz butuh ~2× lebar karena pendinginan konveksi lebih rendah.</string>
+    <string name="advisor_pcb_rec_3">Pasang beberapa via 0,3 mm secara paralel saat mengalirkan &gt; 1 A antar lapisan.</string>
+    <string name="advisor_pcb_caution_1">Jaga jalur balik arus tinggi di atas bidang ground utuh untuk meminimalkan induktansi loop.</string>
+    <string name="advisor_pcb_caution_2" formatted="false">Kurangi kapasitas baterai Li-Ion / NiMH sebesar 15% untuk tegangan cutoff dan rugi regulator.</string>
 </resources>

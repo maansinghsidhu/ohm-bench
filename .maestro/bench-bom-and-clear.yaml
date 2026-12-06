@@ -1,0 +1,87 @@
+appId: io.appfactory.ohmbench
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "resistor_save_button"
+- assertVisible:
+    id: "resistor_saved_banner"
+- tapOn:
+    id: "nav_bench"
+- assertVisible:
+    id: "bench_settings_card"
+- assertVisible:
+    id: "pro_gate_card"
+- scrollUntilVisible:
+    element:
+      id: "calc_item_row_0"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- takeScreenshot: "btn_39_bench_free_saved"
+- scrollUntilVisible:
+    element:
+      id: "pro_gate_unlock_button"
+    direction: UP
+- tapOn:
+    id: "pro_gate_unlock_button"
+- assertVisible:
+    id: "pro_bom_card"
+- scrollUntilVisible:
+    element:
+      id: "bom_add_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "bom_add_button"
+- assertVisible:
+    id: "bom_export_message"
+- assertVisible:
+    id: "bom_item_row_0"
+- takeScreenshot: "btn_40_bench_bom_added"
+- tapOn:
+    id: "bom_delete_button_0"
+- assertNotVisible:
+    id: "bom_item_row_0"
+- tapOn:
+    id: "bom_add_button"
+- assertVisible:
+    id: "bom_item_row_0"
+- scrollUntilVisible:
+    element:
+      id: "calc_delete_button_0"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "calc_delete_button_0"
+- assertNotVisible:
+    id: "calc_item_row_0"
+- takeScreenshot: "btn_41_bench_calc_deleted"
+- scrollUntilVisible:
+    element:
+      id: "bench_open_settings_button"
+    direction: UP
+- tapOn:
+    id: "bench_open_settings_button"
+- assertVisible:
+    id: "settings_screen"
+- scrollUntilVisible:
+    element:
+      id: "settings_clear_cache_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- tapOn:
+    id: "settings_clear_cache_button"
+- assertVisible:
+    id: "confirm_clear_cache_button"
+- takeScreenshot: "btn_42_settings_clear_dialog"
+- tapOn:
+    id: "confirm_clear_cache_button"
+- tapOn:
+    id: "settings_back_button"
+- assertNotVisible:
+    id: "bom_item_row_0"
+- takeScreenshot: "btn_43_bench_cleared"

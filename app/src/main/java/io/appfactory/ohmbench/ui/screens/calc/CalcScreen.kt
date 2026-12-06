@@ -3,6 +3,8 @@ package io.appfactory.ohmbench.ui.screens.calc
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +20,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -93,17 +96,20 @@ fun CalcScreen(
                 text = msg.asString(),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("calc_saved_banner"),
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CalcToolSelectorRow(activeTool: CalcTool, isProUnlocked: Boolean, onSelect: (CalcTool) -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         CalcTool.entries.forEach { tool ->
             FilterChip(
@@ -139,7 +145,11 @@ private fun OhmsLawSection(uiState: CalcUiState, viewModel: CalcViewModel) {
                 overflow = TextOverflow.Ellipsis,
             )
             OhmsInputsGrid(uiState = uiState, viewModel = viewModel)
-            OhmsResultBlock(result = uiState.ohmsResult, onSave = viewModel::saveActiveCalculation)
+            OhmsResultBlock(
+                result = uiState.ohmsResult,
+                onSave = viewModel::saveActiveCalculation,
+                onClear = { viewModel.updateOhmsInputs("", "", "", "") },
+            )
         }
     }
 }
@@ -214,13 +224,17 @@ private fun OhmsInputField(
 }
 
 @Composable
-private fun OhmsResultBlock(result: OhmsLawResult?, onSave: () -> Unit) {
+private fun OhmsResultBlock(result: OhmsLawResult?, onSave: () -> Unit, onClear: () -> Unit) {
     if (result == null) {
         Text(
             text = stringResource(R.string.ohms_hint_enter_two),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.testTag("ohms_hint_enter_two"),
         )
+        OutlinedButton(onClick = onClear, modifier = Modifier.testTag("ohms_clear_button")) {
+            Text(stringResource(R.string.action_clear), maxLines = 1)
+        }
         return
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -252,9 +266,14 @@ private fun OhmsResultBlock(result: OhmsLawResult?, onSave: () -> Unit) {
         stringResource(OhmsLawLedEngine.recommendWattageRes(result.powerW)),
         Modifier.fillMaxWidth(),
     )
-    Button(onClick = onSave, modifier = Modifier.testTag("ohms_save_button")) {
-        Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
-        Text(stringResource(R.string.action_save_to_bench), modifier = Modifier.padding(start = 6.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = onSave, modifier = Modifier.testTag("ohms_save_button")) {
+            Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
+            Text(stringResource(R.string.action_save_to_bench), modifier = Modifier.padding(start = 6.dp))
+        }
+        OutlinedButton(onClick = onClear, modifier = Modifier.testTag("ohms_clear_button")) {
+            Text(stringResource(R.string.action_clear), maxLines = 1)
+        }
     }
 }
 
@@ -309,8 +328,16 @@ private fun SeriesParallelSection(uiState: CalcUiState, viewModel: CalcViewModel
                         { EngineeringFormat.formatResistance(it) }
                     }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    MetricPill(stringResource(R.string.sp_metric_series), fmt(res.seriesValue), Modifier.weight(1f))
-                    MetricPill(stringResource(R.string.sp_metric_parallel), fmt(res.parallelValue), Modifier.weight(1f))
+                    MetricPill(
+                        stringResource(R.string.sp_metric_series),
+                        fmt(res.seriesValue),
+                        Modifier.weight(1f).testTag("sp_series_pill"),
+                    )
+                    MetricPill(
+                        stringResource(R.string.sp_metric_parallel),
+                        fmt(res.parallelValue),
+                        Modifier.weight(1f).testTag("sp_parallel_pill"),
+                    )
                 }
                 Button(onClick = viewModel::saveActiveCalculation, modifier = Modifier.testTag("sp_save_button")) {
                     Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
@@ -357,7 +384,7 @@ private fun LedResistorSection(uiState: CalcUiState, viewModel: CalcViewModel) {
                     },
                     label = { Text(stringResource(R.string.led_label_vf), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("led_forward_input"),
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -373,7 +400,7 @@ private fun LedResistorSection(uiState: CalcUiState, viewModel: CalcViewModel) {
                     },
                     label = { Text(stringResource(R.string.led_label_if), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("led_current_input"),
                 )
                 OutlinedTextField(
                     value = uiState.ledCountInput,
@@ -387,7 +414,7 @@ private fun LedResistorSection(uiState: CalcUiState, viewModel: CalcViewModel) {
                     },
                     label = { Text(stringResource(R.string.led_label_count), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("led_count_input"),
                 )
             }
             LedResultBlock(
@@ -407,11 +434,11 @@ private fun LedPresetChipsRow(uiState: CalcUiState, viewModel: CalcViewModel) {
     ) {
         val presets =
             listOf(
-                R.string.led_preset_red to "2.0",
-                R.string.led_preset_green to "2.2",
-                R.string.led_preset_white to "3.2",
+                Triple("red", R.string.led_preset_red, "2.0"),
+                Triple("green", R.string.led_preset_green, "2.2"),
+                Triple("white", R.string.led_preset_white, "3.2"),
             )
-        presets.forEach { (labelRes, vf) ->
+        presets.forEach { (tagSuffix, labelRes, vf) ->
             AssistChip(
                 onClick = {
                     viewModel.updateLedInputs(
@@ -421,6 +448,7 @@ private fun LedPresetChipsRow(uiState: CalcUiState, viewModel: CalcViewModel) {
                         uiState.ledCountInput,
                     )
                 },
+                modifier = Modifier.testTag("led_preset_$tagSuffix"),
                 label = { Text(stringResource(labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
@@ -469,7 +497,7 @@ private fun LedResultBlock(result: LedResistorResult?, supplyVoltageV: Double, o
             }
         MetricPill(stringResource(R.string.led_metric_wattage), wattageText, Modifier.weight(1f))
     }
-    Button(onClick = onSave) {
+    Button(onClick = onSave, modifier = Modifier.testTag("led_save_button")) {
         Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
         Text(stringResource(R.string.led_save_button), modifier = Modifier.padding(start = 6.dp))
     }

@@ -274,8 +274,8 @@
     <string name="pinout_esp32_p1">Standard-I2C-Daten (4.7 kΩ Pull-up auf 3.3 V)</string>
     <string name="pinout_esp32_p2">Standard-I2C-Takt (4.7 kΩ Pull-up auf 3.3 V)</string>
     <string name="pinout_esp32_p3">VSPI-Takt</string>
-    <string name="pinout_esp32_p4">VSPI Master Out</string>
-    <string name="pinout_esp32_p5">VSPI Master In</string>
+    <string name="pinout_esp32_p4">VSPI Master-Ausgang (MOSI)</string>
+    <string name="pinout_esp32_p5">VSPI Master-Eingang (MISO)</string>
     <string name="pinout_esp32_p6">Nur-Eingangs-Pins (kein interner Pull-up)</string>
     <string name="pinout_arduino_title">Arduino Uno / Nano Header</string>
     <string name="pinout_arduino_summary">Klassischer 5-V-Prototyping-Header für I2C, SPI, UART &amp; PWM.</string>
@@ -479,4 +479,54 @@
     <string name="auth_reset_title">Passwort zurücksetzen</string>
     <string name="auth_reset_desc">Geben Sie Ihre Konto-E-Mail ein, um einen Link zum Zurücksetzen zu erhalten.</string>
     <string name="auth_reset_send">Link senden</string>
+
+    <!-- Deep QA Localized Pinouts, Categories & Circuit Advisor -->
+    <string name="action_clear">Leeren</string>
+    <string name="bench_export_error">Datei konnte nicht exportiert werden. Bitte erneut versuchen.</string>
+    <string name="bench_cat_capacitors">Kondensatoren</string>
+    <string name="bench_cat_resistors">Widerstände</string>
+    <string name="bench_cat_pcb_trace">Leiterbahn</string>
+    <string name="bench_cat_battery">Akku</string>
+    <string name="bench_cat_timer_555">555-Timer</string>
+    <string name="bench_cat_filter">Filter</string>
+    <string name="pinout_pkg_to220_front">TO-220 (Vorderansicht)</string>
+    <string name="pinout_pkg_esp32_dual_row">30/38-Pin Zweireihig</string>
+    <string name="pinout_pkg_arduino_logic">ATmega328P (5-V-Logik)</string>
+    <string name="pinout_ne555_ratings">Vcc: 4,5–16 V | Iout: ±200 mA | Schwelle: 2/3 Vcc</string>
+    <string name="pinout_lm317_ratings">Imax: 1,5 A | Vref: 1,25 V | Dropout: ~2,0 V</string>
+    <string name="pinout_78xx_ratings">Imax: 1,0–1,5 A | Dropout: ~2,0 V | Fahne: GND</string>
+    <string name="pinout_mosfet_ratings">Gate Pull-Down: 10 kΩ | Gate-Serie: 22–100 Ω | Fahne: Drain</string>
+    <string name="pinout_esp32_ratings">Logik: NUR 3,3 V | I2C: 21/22 | SPI: 18/19/23/5</string>
+    <string name="pinout_arduino_ratings">Logik: 5,0 V | Imax/Pin: 20 mA sicher (40 mA max.)</string>
+    <string name="advisor_res_title">E-Reihe-Ersatz für %1$s</string>
+    <string name="advisor_res_summary">Abgeglichen mit E12-, E24-, E96-Tabellen und 2-Widerstands-Parallelschaltungen.</string>
+    <string name="advisor_res_rec_e96">E96 (1%%) Einzelwert: %1$s (Fehler %2$s)</string>
+    <string name="advisor_res_rec_e24">E24 (5%%) Einzelwert: %1$s (Fehler %2$s)</string>
+    <string name="advisor_res_rec_e12">E12 (10%%) Einzelwert: %1$s (Fehler %2$s)</string>
+    <string name="advisor_res_rec_parallel">2× E24 Parallel-Kombi: %1$s || %2$s = %3$s (Fehler %4$s)</string>
+    <string name="advisor_res_caution_1">Beim Parallelschalten zweier gleicher Widerstände verdoppelt sich die Belastbarkeit.</string>
+    <string name="advisor_res_caution_2" formatted="false">Für Präzisionsteiler oder OPV-Verstärkung E96-1%-Metallschicht (≤ 50 ppm/°C) wählen.</string>
+    <string name="advisor_therm_title">Thermisches Derating: %1$s Verlustleistung</string>
+    <string name="advisor_therm_summary">Bei %1$s durch %2$s ist eine 2× Sicherheitsreserve nötig (mind. %3$s).</string>
+    <string name="advisor_therm_rec_pkg">Empfohlene Bauform: %1$s</string>
+    <string name="advisor_therm_rec_power">Tatsächliche Verlustleistung: %1$s</string>
+    <string name="advisor_therm_rec_vdrop">Spannungsabfall am Bauteil: %1$s</string>
+    <string name="advisor_therm_caution_quarter">Leistung überschreitet 1/4-W-Axialwert — Widerstand 3 mm über PCB montieren.</string>
+    <string name="advisor_therm_caution_smd">0603/0805-SMD bei dieser Last meiden; 1206/2512 oder zwei Widerstände parallel nutzen.</string>
+    <string name="advisor_therm_caution_ambient">Über 70 °C Umgebungstemperatur linear auf 0 W bei 155 °C deraten.</string>
+    <string name="advisor_timer_title">555-Timer &amp; RC-Filter-Abgleich</string>
+    <string name="advisor_timer_summary">Praxisnahe Bauteilauswahl für %1$s (Zielwert: %2$s).</string>
+    <string name="advisor_timer_rec_1">Beim 555 R1 &gt;= 1 kΩ wählen, um Überstrom an Pin 7 (Entladung) zu vermeiden.</string>
+    <string name="advisor_timer_rec_2">R1 + R2 &lt;= 1 MΩ halten, damit Kondensator-Leckströme den Takt nicht verzerren.</string>
+    <string name="advisor_timer_rec_3" formatted="false">Für &lt; 50% Tastverhältnis am NE555 eine Schottky-Diode (1N5819) parallel zu R2 schalten.</string>
+    <string name="advisor_timer_rec_4">Für Timing und Filter C0G/NP0-Keramik oder Folienkondensatoren statt Y5V/Z5U nutzen.</string>
+    <string name="advisor_timer_caution_1">NE555 Pin 5 (CTRL) stets mit 10 nF und Pin 8 (VCC) mit 100 nF + 10 µF abblocken.</string>
+    <string name="advisor_timer_caution_2">Passive RC-Filter mit Impedanzwandler puffern, falls die Folgelast &lt; 10× R beträgt.</string>
+    <string name="advisor_pcb_title">PCB-Kupfer- &amp; Stromschienen-Empfehlung (%1$s)</string>
+    <string name="advisor_pcb_summary">IPC-2221 1 oz Kupfer bei 10 °C Erwärmung empfiehlt ≥ %1$s mil (%2$s mm) Außenbreite.</string>
+    <string name="advisor_pcb_rec_1">Außenlage 1 oz: %1$s mil (%2$s mm).</string>
+    <string name="advisor_pcb_rec_2">Innenlagen (1 oz) benötigen wegen geringerer Kühlung ~2× Breite.</string>
+    <string name="advisor_pcb_rec_3">Bei &gt; 1 A Lagenwechsel mehrere 0,3-mm-Vias parallel setzen.</string>
+    <string name="advisor_pcb_caution_1">Hochstrom-Rückleiter über einer durchgehenden Massefläche führen.</string>
+    <string name="advisor_pcb_caution_2" formatted="false">Li-Ion-/NiMH-Kapazität um 15% für Abschaltspannung und Reglerverluste mindern.</string>
 </resources>

@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ohmbench.R
@@ -125,6 +126,7 @@ private fun SmdChipHeaderCard(uiState: SmdUiState, onCodeChange: (String) -> Uni
                     text = stringResource(R.string.smd_invalid_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.testTag("smd_invalid_hint"),
                 )
             }
 
@@ -133,6 +135,7 @@ private fun SmdChipHeaderCard(uiState: SmdUiState, onCodeChange: (String) -> Uni
                     text = it.asString(),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.testTag("smd_saved_banner"),
                 )
             }
         }
@@ -149,7 +152,7 @@ private fun SmdDecodedSummaryBlock(decoded: SmdDecodeResult, onSaveToBench: () -
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = EngineeringFormat.formatResistance(decoded.ohms),
-                style = MonoReadoutStyle,
+                style = MonoReadoutStyle.copy(textDirection = TextDirection.Ltr),
                 color = MaterialTheme.colorScheme.secondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -228,7 +231,7 @@ private fun Eia96MultiplierReferenceCard() {
             Text(
                 text = stringResource(R.string.smd_eia96_ref_title),
                 style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
