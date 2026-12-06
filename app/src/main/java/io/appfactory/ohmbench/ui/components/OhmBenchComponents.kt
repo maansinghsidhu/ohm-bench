@@ -59,7 +59,7 @@ fun MetricPill(label: String, value: String, modifier: Modifier = Modifier) {
                 text = label,
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(modifier = Modifier.height(2.dp))
@@ -67,7 +67,7 @@ fun MetricPill(label: String, value: String, modifier: Modifier = Modifier) {
                 text = value,
                 style = MonoMetricStyle.copy(textDirection = TextDirection.Ltr),
                 color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

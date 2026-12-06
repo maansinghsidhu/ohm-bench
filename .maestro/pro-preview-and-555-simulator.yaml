@@ -44,16 +44,27 @@ appId: io.appfactory.ohmbench
     visibilityPercentage: 100
 - tapOn:
     id: "pcb_save_button"
+- scrollUntilVisible:
+    element:
+      id: "calc_saved_banner"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - assertVisible:
     id: "calc_saved_banner"
 - scrollUntilVisible:
     element:
       id: "battery_save_button"
-    direction: DOWN
-    centerElement: true
+    direction: UP
     visibilityPercentage: 100
 - tapOn:
     id: "battery_save_button"
+- scrollUntilVisible:
+    element:
+      id: "calc_saved_banner"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - assertVisible:
     id: "calc_saved_banner"
 - takeScreenshot: "btn_24_calc_pro_battery"
@@ -88,9 +99,24 @@ appId: io.appfactory.ohmbench
     visibilityPercentage: 100
 - tapOn:
     id: "timer_save_button"
+- scrollUntilVisible:
+    element:
+      id: "lab_saved_banner"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - assertVisible:
     id: "lab_saved_banner"
 - takeScreenshot: "btn_28_lab_555_monostable"
+- scrollUntilVisible:
+    element:
+      id: "filter_topo_rc_high_pass"
+    direction: UP
+    visibilityPercentage: 100
+- tapOn:
+    id: "filter_topo_rc_high_pass"
+- assertVisible:
+    id: "filter_bode_canvas"
 - scrollUntilVisible:
     element:
       id: "filter_save_button"
@@ -98,11 +124,13 @@ appId: io.appfactory.ohmbench
     centerElement: true
     visibilityPercentage: 100
 - tapOn:
-    id: "filter_topo_rc_high_pass"
-- assertVisible:
-    id: "filter_bode_canvas"
-- tapOn:
     id: "filter_save_button"
+- scrollUntilVisible:
+    element:
+      id: "lab_saved_banner"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - assertVisible:
     id: "lab_saved_banner"
 - takeScreenshot: "btn_29_lab_filter_bode"
