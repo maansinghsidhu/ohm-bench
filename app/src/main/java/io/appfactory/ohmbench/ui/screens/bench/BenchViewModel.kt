@@ -271,7 +271,7 @@ class BenchViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                exportMessage.value = UiText.Dynamic(EXPORT_ERROR_MESSAGE)
+                exportMessage.value = UiText.Resource(R.string.bench_export_error)
             }
         }
     }
@@ -297,7 +297,7 @@ class BenchViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                exportMessage.value = UiText.Dynamic(EXPORT_ERROR_MESSAGE)
+                exportMessage.value = UiText.Resource(R.string.bench_export_error)
             }
         }
     }
@@ -322,7 +322,7 @@ class BenchViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                statusMessage.value = UiText.Dynamic(EXPORT_ERROR_MESSAGE)
+                statusMessage.value = UiText.Resource(R.string.bench_export_error)
             }
         }
     }
@@ -553,7 +553,6 @@ class BenchViewModel(
         const val KEY_BOM_VALUE = "bench_bom_value"
         const val KEY_BOM_PACKAGE = "bench_bom_package"
         const val KEY_BOM_QUANTITY = "bench_bom_quantity"
-        const val EXPORT_ERROR_MESSAGE = "Unable to export file right now. Please try again."
 
         fun restoreBomDraft(handle: SavedStateHandle): BomDraft = BomDraft(
             projectName = handle.get<String>(KEY_BOM_PROJECT) ?: "555 Blinker",

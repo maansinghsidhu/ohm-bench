@@ -6,19 +6,54 @@ appId: io.appfactory.ohmbench
     text: "OhmBench"
 - assertVisible:
     text: "10 kΩ ±5%"
-- takeScreenshot: "01-resistor-4band-launch"
+- takeScreenshot: "maestro-artifacts/buttons/01_resistor_launch"
+- tapOn:
+    id: "dismiss_onboarding_button"
+- assertNotVisible:
+    id: "onboarding_tip_banner"
+- takeScreenshot: "maestro-artifacts/buttons/02_resistor_tip_dismissed"
 - tapOn:
     id: "band_count_5"
 - assertVisible:
     text: "B5:.*"
+- takeScreenshot: "maestro-artifacts/buttons/03_resistor_5band"
 - tapOn:
     id: "band_slot_0"
 - tapOn:
     id: "color_swatch_red"
 - assertVisible:
     text: "20 kΩ ±1%"
+- takeScreenshot: "maestro-artifacts/buttons/04_resistor_band_color"
+- tapOn:
+    id: "band_count_6"
+- assertVisible:
+    text: "B6:.*"
+- assertVisible:
+    text: ".*ppm/°C.*"
+- takeScreenshot: "maestro-artifacts/buttons/05_resistor_6band"
+- tapOn:
+    id: "band_count_4"
+- tapOn:
+    id: "resistor_body_canvas"
+- scrollUntilVisible:
+    element:
+      id: "reverse_ohms_input"
+    direction: DOWN
+- tapOn:
+    id: "reverse_ohms_input"
+- inputText: "4.7k"
+- hideKeyboard
+- tapOn:
+    id: "reverse_apply_button"
+- assertVisible:
+    text: "4.7 kΩ ±5%"
+- takeScreenshot: "maestro-artifacts/buttons/06_resistor_reverse_lookup"
+- scrollUntilVisible:
+    element:
+      id: "resistor_save_button"
+    direction: UP
 - tapOn:
     id: "resistor_save_button"
 - assertVisible:
-    text: "Saved 20 kΩ to Bench"
-- takeScreenshot: "02-resistor-5band-decoded"
+    id: "resistor_saved_banner"
+- takeScreenshot: "maestro-artifacts/buttons/07_resistor_saved"

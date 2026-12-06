@@ -125,6 +125,7 @@ private fun SmdChipHeaderCard(uiState: SmdUiState, onCodeChange: (String) -> Uni
                     text = stringResource(R.string.smd_invalid_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.testTag("smd_invalid_hint"),
                 )
             }
 
@@ -133,6 +134,7 @@ private fun SmdChipHeaderCard(uiState: SmdUiState, onCodeChange: (String) -> Uni
                     text = it.asString(),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.testTag("smd_saved_banner"),
                 )
             }
         }
@@ -228,7 +230,7 @@ private fun Eia96MultiplierReferenceCard() {
             Text(
                 text = stringResource(R.string.smd_eia96_ref_title),
                 style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(

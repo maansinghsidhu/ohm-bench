@@ -378,7 +378,7 @@ private fun OhmBenchTopBar(isProUnlocked: Boolean, onOpenSubscription: () -> Uni
                 if (isProUnlocked) {
                     ProBadgeChip(
                         isProUnlocked = true,
-                        modifier = Modifier.clickable(onClick = onOpenSubscription),
+                        modifier = Modifier.testTag("top_bar_pro_badge").clickable(onClick = onOpenSubscription),
                     )
                 }
             }

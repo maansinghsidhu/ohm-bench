@@ -102,14 +102,14 @@ private fun BomNotebookProCard(uiState: BenchUiState, viewModel: BenchViewModel)
                     onValueChange = { viewModel.updateBomDraft(draft.copy(projectName = it)) },
                     label = { Text(stringResource(R.string.bench_bom_label_project), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1.4f),
+                    modifier = Modifier.weight(1.4f).testTag("bom_project_input"),
                 )
                 OutlinedTextField(
                     value = draft.refDes,
                     onValueChange = { viewModel.updateBomDraft(draft.copy(refDes = it)) },
                     label = { Text(stringResource(R.string.bench_bom_label_refdes), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(0.8f),
+                    modifier = Modifier.weight(0.8f).testTag("bom_refdes_input"),
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -118,21 +118,21 @@ private fun BomNotebookProCard(uiState: BenchUiState, viewModel: BenchViewModel)
                     onValueChange = { viewModel.updateBomDraft(draft.copy(value = it)) },
                     label = { Text(stringResource(R.string.bench_bom_label_value), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(1.2f),
+                    modifier = Modifier.weight(1.2f).testTag("bom_value_input"),
                 )
                 OutlinedTextField(
                     value = draft.packageType,
                     onValueChange = { viewModel.updateBomDraft(draft.copy(packageType = it)) },
                     label = { Text(stringResource(R.string.bench_bom_label_pkg), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(0.8f),
+                    modifier = Modifier.weight(0.8f).testTag("bom_pkg_input"),
                 )
                 OutlinedTextField(
                     value = draft.quantity,
                     onValueChange = { viewModel.updateBomDraft(draft.copy(quantity = it)) },
                     label = { Text(stringResource(R.string.bench_bom_label_qty), maxLines = 1) },
                     singleLine = true,
-                    modifier = Modifier.weight(0.6f),
+                    modifier = Modifier.weight(0.6f).testTag("bom_qty_input"),
                 )
             }
             BomActionButtonsRow(
@@ -145,6 +145,7 @@ private fun BomNotebookProCard(uiState: BenchUiState, viewModel: BenchViewModel)
                     msg.asString(),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.testTag("bom_export_message"),
                 )
             }
             BomItemsListSection(items = uiState.bomItems, onDelete = viewModel::deleteBomItem)
@@ -202,11 +203,11 @@ private fun BomItemsListSection(
         return
     }
     HorizontalDivider()
-    items.forEach { item ->
+    items.forEachIndexed { idx, item ->
         val summaryLine =
             "${item.referenceDesignator} • ${item.componentValue} (${item.packageType}) ×${item.quantity}"
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("bom_item_row_$idx"),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -224,7 +225,10 @@ private fun BomItemsListSection(
                     maxLines = 1,
                 )
             }
-            IconButton(onClick = { onDelete(item.id) }) {
+            IconButton(
+                onClick = { onDelete(item.id) },
+                modifier = Modifier.testTag("bom_delete_button_$idx"),
+            ) {
                 Icon(Icons.Outlined.DeleteOutline, contentDescription = stringResource(R.string.bench_bom_cd_delete))
             }
         }
@@ -249,15 +253,16 @@ private fun SavedCalculationsCard(uiState: BenchUiState, onDelete: (Long) -> Uni
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                uiState.calculations.forEach { calc ->
+                uiState.calculations.forEachIndexed { idx, calc ->
+                    val localizedCat = localizedCategoryLabel(calc.category)
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("calc_item_row_$idx"),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "[${calc.category}] ${calc.title}",
+                                text = "[$localizedCat] ${calc.title}",
                                 style = MonoMetricStyle,
                                 color = MaterialTheme.colorScheme.secondary,
                                 maxLines = 1,
@@ -271,7 +276,10 @@ private fun SavedCalculationsCard(uiState: BenchUiState, onDelete: (Long) -> Uni
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
-                        IconButton(onClick = { onDelete(calc.id) }) {
+                        IconButton(
+                            onClick = { onDelete(calc.id) },
+                            modifier = Modifier.testTag("calc_delete_button_$idx"),
+                        ) {
                             Icon(
                                 Icons.Outlined.DeleteOutline,
                                 contentDescription = stringResource(R.string.bench_saved_calcs_cd_delete),
@@ -282,4 +290,24 @@ private fun SavedCalculationsCard(uiState: BenchUiState, onDelete: (Long) -> Uni
             }
         }
     }
+}
+
+@Composable
+private fun localizedCategoryLabel(raw: String): String {
+    val resId =
+        when (raw) {
+            "Resistor" -> R.string.nav_resistor
+            "SMD" -> R.string.nav_smd
+            "Ohm's Law" -> R.string.calc_tool_ohms_law
+            "LED" -> R.string.calc_tool_led
+            "Divider" -> R.string.calc_tool_divider
+            "Capacitors" -> R.string.bench_cat_capacitors
+            "Resistors" -> R.string.bench_cat_resistors
+            "PCB Trace" -> R.string.bench_cat_pcb_trace
+            "Battery" -> R.string.bench_cat_battery
+            "555 Timer" -> R.string.bench_cat_timer_555
+            "Filter" -> R.string.bench_cat_filter
+            else -> null
+        }
+    return resId?.let { stringResource(it) } ?: raw
 }

@@ -5,7 +5,6 @@ import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
-import io.appfactory.ohmbench.domain.engine.CircuitAdvisorEngine
 import io.appfactory.ohmbench.domain.model.AdvisorRequest
 import io.appfactory.ohmbench.domain.model.AdvisorResponse
 import io.appfactory.ohmbench.domain.model.AdvisorSource
@@ -24,7 +23,8 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
 
     override suspend fun getAdvice(request: AdvisorRequest): AdvisorResponse {
         val fallback =
-            CircuitAdvisorEngine.analyze(
+            LocalizedCircuitAdvisor.analyze(
+                context = context,
                 request = request,
                 source = AdvisorSource.LOCAL_PREVIEW,
             )

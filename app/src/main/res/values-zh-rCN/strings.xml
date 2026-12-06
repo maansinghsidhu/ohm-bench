@@ -479,4 +479,54 @@
     <string name="auth_reset_title">重置密码</string>
     <string name="auth_reset_desc">输入您的账户邮箱地址以接收密码重置链接。</string>
     <string name="auth_reset_send">发送重置链接</string>
+
+    <!-- Deep QA Localized Pinouts, Categories & Circuit Advisor -->
+    <string name="action_clear">清空</string>
+    <string name="bench_export_error">暂时无法导出文件，请重试。</string>
+    <string name="bench_cat_capacitors">电容器</string>
+    <string name="bench_cat_resistors">电阻器</string>
+    <string name="bench_cat_pcb_trace">PCB 走线</string>
+    <string name="bench_cat_battery">电池续航</string>
+    <string name="bench_cat_timer_555">555 定时器</string>
+    <string name="bench_cat_filter">滤波器</string>
+    <string name="pinout_pkg_to220_front">TO-220（正视图）</string>
+    <string name="pinout_pkg_esp32_dual_row">30/38 引脚双排</string>
+    <string name="pinout_pkg_arduino_logic">ATmega328P（5 V 电平）</string>
+    <string name="pinout_ne555_ratings">Vcc: 4.5–16 V | Iout: ±200 mA | 阈值: 2/3 Vcc</string>
+    <string name="pinout_lm317_ratings">Imax: 1.5 A | Vref: 1.25 V | 压差: ~2.0 V</string>
+    <string name="pinout_78xx_ratings">Imax: 1.0–1.5 A | 压差: ~2.0 V | 散热片: GND</string>
+    <string name="pinout_mosfet_ratings">栅极下拉: 10 kΩ | 栅极串联: 22–100 Ω | 散热片: 漏极</string>
+    <string name="pinout_esp32_ratings">电平: 仅限 3.3 V | I2C: 21/22 | SPI: 18/19/23/5</string>
+    <string name="pinout_arduino_ratings">电平: 5.0 V | 引脚电流: 安全 20 mA（极限 40 mA）</string>
+    <string name="advisor_res_title">%1$s 的 E 系列替代方案</string>
+    <string name="advisor_res_summary">已匹配 E12、E24、E96 标准阻值表及双电阻并联组合。</string>
+    <string name="advisor_res_rec_e96">E96 (1%%) 单颗阻值：%1$s（误差 %2$s）</string>
+    <string name="advisor_res_rec_e24">E24 (5%%) 单颗阻值：%1$s（误差 %2$s）</string>
+    <string name="advisor_res_rec_e12">E12 (10%%) 单颗阻值：%1$s（误差 %2$s）</string>
+    <string name="advisor_res_rec_parallel">2× E24 并联组合：%1$s || %2$s = %3$s（误差 %4$s）</string>
+    <string name="advisor_res_caution_1">将两颗阻值相同的电阻并联时，总额定功率能力翻倍。</string>
+    <string name="advisor_res_caution_2" formatted="false">精密分压或运放增益电路建议选用 E96 1% 金属膜电阻（≤ 50 ppm/°C）。</string>
+    <string name="advisor_therm_title">热降额分析：%1$s 功耗</string>
+    <string name="advisor_therm_summary">%1$s 流经 %2$s 时，请保留 2× 安全余量（最低额定功率 %3$s）。</string>
+    <string name="advisor_therm_rec_pkg">推荐封装与额定功率：%1$s</string>
+    <string name="advisor_therm_rec_power">实际耗散功率：%1$s</string>
+    <string name="advisor_therm_rec_vdrop">元件两端压降：%1$s</string>
+    <string name="advisor_therm_caution_quarter">功耗超过标准 1/4 W 插件电阻额定值——请将电阻垫高距 PCB 3 mm 以利散热。</string>
+    <string name="advisor_therm_caution_smd">此负载下请避免使用 0603/0805 贴片封装；改用 1206/2512 或两颗并联。</string>
+    <string name="advisor_therm_caution_ambient">环境温度超过 70 °C 时，碳膜/厚膜电阻需线性降额至 155 °C 时 0 W。</string>
+    <string name="advisor_timer_title">555 定时器与 RC 滤波器调校指南</string>
+    <string name="advisor_timer_summary">针对 %1$s（目标值：%2$s）的实用选型建议。</string>
+    <string name="advisor_timer_rec_1">保持 555 的 R1 &gt;= 1 kΩ，防止低电平输出时 7 脚放电电流过大。</string>
+    <string name="advisor_timer_rec_2">保持 R1 + R2 &lt;= 1 MΩ，以免电容漏电导致频率偏移或停振。</string>
+    <string name="advisor_timer_rec_3" formatted="false">若 NE555 需要 &lt; 50% 占空比，请在 R2 两端并联肖特基二极管 (1N5819)，阴极接 6 脚。</string>
+    <string name="advisor_timer_rec_4">定时与滤波电路请优先采用 C0G/NP0 陶瓷或薄膜电容，避免使用 Y5V/Z5U。</string>
+    <string name="advisor_timer_caution_1">务必在 NE555 的 5 脚 (CTRL) 接 10 nF 到地，8 脚 (VCC) 接 100 nF + 10 µF 去耦。</string>
+    <string name="advisor_timer_caution_2">若后级负载阻抗低于 10× R，请使用单位增益运放缓冲无源 RC 滤波器。</string>
+    <string name="advisor_pcb_title">PCB 铜箔与电源走线指南（%1$s）</string>
+    <string name="advisor_pcb_summary">IPC-2221 1 oz 铜厚在 10 °C 温升下建议外层线宽 ≥ %1$s mil（%2$s mm）。</string>
+    <string name="advisor_pcb_rec_1">外层 1 oz 走线：%1$s mil（%2$s mm）。</string>
+    <string name="advisor_pcb_rec_2">内层 1 oz 走线因对流散热较弱，需约 2× 线宽。</string>
+    <string name="advisor_pcb_rec_3">层间电流超过 1 A 时，请并联多个 0.3 mm 过孔。</string>
+    <string name="advisor_pcb_caution_1">大电流回流路径应经过完整地平面，以降低回路电感。</string>
+    <string name="advisor_pcb_caution_2" formatted="false">考虑截止电压与稳压器损耗，请将 Li-Ion / NiMH 电池容量按 15% 折减估算。</string>
 </resources>

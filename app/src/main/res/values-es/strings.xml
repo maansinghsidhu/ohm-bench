@@ -479,4 +479,54 @@
     <string name="auth_reset_title">Restablecer contraseña</string>
     <string name="auth_reset_desc">Introduce el correo de tu cuenta para recibir un enlace de restablecimiento.</string>
     <string name="auth_reset_send">Enviar enlace</string>
+
+    <!-- Deep QA Localized Pinouts, Categories & Circuit Advisor -->
+    <string name="action_clear">Limpiar</string>
+    <string name="bench_export_error">No se puede exportar el archivo ahora. Inténtalo de nuevo.</string>
+    <string name="bench_cat_capacitors">Condensadores</string>
+    <string name="bench_cat_resistors">Resistencias</string>
+    <string name="bench_cat_pcb_trace">Pista PCB</string>
+    <string name="bench_cat_battery">Batería</string>
+    <string name="bench_cat_timer_555">Temporizador 555</string>
+    <string name="bench_cat_filter">Filtro</string>
+    <string name="pinout_pkg_to220_front">TO-220 (Vista frontal)</string>
+    <string name="pinout_pkg_esp32_dual_row">Doble fila 30/38 pines</string>
+    <string name="pinout_pkg_arduino_logic">ATmega328P (Lógica 5 V)</string>
+    <string name="pinout_ne555_ratings">Vcc: 4.5–16 V | Iout: ±200 mA | Umbral: 2/3 Vcc</string>
+    <string name="pinout_lm317_ratings">Imax: 1.5 A | Vref: 1.25 V | Caída: ~2.0 V</string>
+    <string name="pinout_78xx_ratings">Imax: 1.0–1.5 A | Caída: ~2.0 V | Aleta: GND</string>
+    <string name="pinout_mosfet_ratings">Pull-Down Puerta: 10 kΩ | Serie Puerta: 22–100 Ω | Aleta: Drenador</string>
+    <string name="pinout_esp32_ratings">Lógica: SOLO 3.3 V | I2C: 21/22 | SPI: 18/19/23/5</string>
+    <string name="pinout_arduino_ratings">Lógica: 5.0 V | Imax/pin: 20 mA seguro (40 mA máx)</string>
+    <string name="advisor_res_title">Sustitución serie E para %1$s</string>
+    <string name="advisor_res_summary">Comparado con tablas E12, E24, E96 y combinaciones paralelas de 2 resistencias.</string>
+    <string name="advisor_res_rec_e96">E96 (1%%) pieza única: %1$s (error %2$s)</string>
+    <string name="advisor_res_rec_e24">E24 (5%%) pieza única: %1$s (error %2$s)</string>
+    <string name="advisor_res_rec_e12">E12 (10%%) pieza única: %1$s (error %2$s)</string>
+    <string name="advisor_res_rec_parallel">Combo paralelo 2× E24: %1$s || %2$s = %3$s (error %4$s)</string>
+    <string name="advisor_res_caution_1">Al poner en paralelo dos resistencias iguales, la potencia disipable total se duplica.</string>
+    <string name="advisor_res_caution_2" formatted="false">Para divisores de precisión o ganancia de op-amp, usa película metálica E96 1% (≤ 50 ppm/°C).</string>
+    <string name="advisor_therm_title">Reducción térmica: %1$s de disipación</string>
+    <string name="advisor_therm_summary">Con %1$s en %2$s, aplica un margen de seguridad 2× (mínimo %3$s).</string>
+    <string name="advisor_therm_rec_pkg">Encapsulado recomendado: %1$s</string>
+    <string name="advisor_therm_rec_power">Potencia real disipada: %1$s</string>
+    <string name="advisor_therm_rec_vdrop">Caída de tensión en la pieza: %1$s</string>
+    <string name="advisor_therm_caution_quarter">La disipación supera 1/4 W axial — eleva la resistencia 3 mm sobre el PCB para ventilar.</string>
+    <string name="advisor_therm_caution_smd">Evita SMD 0603/0805 con esta carga; usa 1206/2512 o dos resistencias en paralelo.</string>
+    <string name="advisor_therm_caution_ambient">Por encima de 70 °C ambiente, reduce linealmente la potencia hasta 0 W a 155 °C.</string>
+    <string name="advisor_timer_title">Ajuste de temporizador 555 y filtro RC</string>
+    <string name="advisor_timer_summary">Guía práctica de selección de componentes para %1$s (objetivo: %2$s).</string>
+    <string name="advisor_timer_rec_1">Mantén R1 &gt;= 1 kΩ en el 555 para evitar corriente excesiva en el pin 7.</string>
+    <string name="advisor_timer_rec_2">Mantén R1 + R2 &lt;= 1 MΩ para que las fugas del condensador no detengan la oscilación.</string>
+    <string name="advisor_timer_rec_3" formatted="false">Para ciclo útil &lt; 50% en NE555, añade un diodo Schottky (1N5819) en paralelo con R2.</string>
+    <string name="advisor_timer_rec_4">Usa condensadores cerámicos C0G/NP0 o de película en lugar de Y5V/Z5U.</string>
+    <string name="advisor_timer_caution_1">Desacopla siempre el pin 5 (CTRL) con 10 nF y el pin 8 (VCC) con 100 nF + 10 µF.</string>
+    <string name="advisor_timer_caution_2">Usa un seguidor de tensión con op-amp si la carga siguiente tiene impedancia &lt; 10× R.</string>
+    <string name="advisor_pcb_title">Guía de cobre PCB y riel de potencia (%1$s)</string>
+    <string name="advisor_pcb_summary">IPC-2221 cobre 1 oz a 10 °C de subida recomienda ancho externo ≥ %1$s mil (%2$s mm).</string>
+    <string name="advisor_pcb_rec_1">Pista externa 1 oz: %1$s mil (%2$s mm).</string>
+    <string name="advisor_pcb_rec_2">Las capas internas 1 oz requieren ~2× de ancho por menor convección.</string>
+    <string name="advisor_pcb_rec_3">Coloca múltiples vías de 0.3 mm en paralelo cuando superes 1 A entre capas.</string>
+    <string name="advisor_pcb_caution_1">Mantén los retornos de alta corriente sobre un plano de tierra continuo.</string>
+    <string name="advisor_pcb_caution_2" formatted="false">Reduce un 15% la capacidad Li-Ion/NiMH por tensión de corte y pérdidas del regulador.</string>
 </resources>

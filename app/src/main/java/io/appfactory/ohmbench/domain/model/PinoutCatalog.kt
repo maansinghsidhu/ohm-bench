@@ -127,6 +127,25 @@ object PinoutCatalog {
             "arduino_uno" to R.string.pinout_arduino_summary,
         )
 
+    private val packageTypeResMap: Map<String, Int> =
+        mapOf(
+            "lm317" to R.string.pinout_pkg_to220_front,
+            "78xx" to R.string.pinout_pkg_to220_front,
+            "mosfet_to220" to R.string.pinout_pkg_to220_front,
+            "esp32" to R.string.pinout_pkg_esp32_dual_row,
+            "arduino_uno" to R.string.pinout_pkg_arduino_logic,
+        )
+
+    private val keyRatingsResMap: Map<String, Int> =
+        mapOf(
+            "ne555" to R.string.pinout_ne555_ratings,
+            "lm317" to R.string.pinout_lm317_ratings,
+            "78xx" to R.string.pinout_78xx_ratings,
+            "mosfet_to220" to R.string.pinout_mosfet_ratings,
+            "esp32" to R.string.pinout_esp32_ratings,
+            "arduino_uno" to R.string.pinout_arduino_ratings,
+        )
+
     private val pinRoleResMap: Map<Pair<String, String>, Int> =
         mapOf(
             ("ne555" to "1") to R.string.pinout_ne555_p1,
@@ -164,6 +183,12 @@ object PinoutCatalog {
 
     @StringRes
     fun summaryRes(cardId: String): Int? = summaryResMap[cardId]
+
+    @StringRes
+    fun packageTypeRes(cardId: String): Int? = packageTypeResMap[cardId]
+
+    @StringRes
+    fun keyRatingsRes(cardId: String): Int? = keyRatingsResMap[cardId]
 
     @StringRes
     fun pinRoleRes(cardId: String, pinNumber: String): Int? = pinRoleResMap[cardId to pinNumber]

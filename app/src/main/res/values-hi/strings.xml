@@ -479,4 +479,54 @@
     <string name="auth_reset_title">पासवर्ड रीसेट करें</string>
     <string name="auth_reset_desc">पासवर्ड रीसेट लिंक प्राप्त करने के लिए अपने खाते का ईमेल पता दर्ज करें।</string>
     <string name="auth_reset_send">रीसेट लिंक भेजें</string>
+
+    <!-- Deep QA Localized Pinouts, Categories & Circuit Advisor -->
+    <string name="action_clear">साफ़ करें</string>
+    <string name="bench_export_error">अभी फ़ाइल निर्यात नहीं हो सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="bench_cat_capacitors">कैपेसिटर</string>
+    <string name="bench_cat_resistors">रेसिस्टर्स</string>
+    <string name="bench_cat_pcb_trace">PCB ट्रेस</string>
+    <string name="bench_cat_battery">बैटरी</string>
+    <string name="bench_cat_timer_555">555 टाइमर</string>
+    <string name="bench_cat_filter">फ़िल्टर</string>
+    <string name="pinout_pkg_to220_front">TO-220 (सामने का दृश्य)</string>
+    <string name="pinout_pkg_esp32_dual_row">30/38-पिन डुअल रो</string>
+    <string name="pinout_pkg_arduino_logic">ATmega328P (5 V लॉजिक)</string>
+    <string name="pinout_ne555_ratings">Vcc: 4.5–16 V | Iout: ±200 mA | थ्रेशोल्ड: 2/3 Vcc</string>
+    <string name="pinout_lm317_ratings">Imax: 1.5 A | Vref: 1.25 V | ड्रॉपआउट: ~2.0 V</string>
+    <string name="pinout_78xx_ratings">Imax: 1.0–1.5 A | ड्रॉपआउट: ~2.0 V | टैब: GND</string>
+    <string name="pinout_mosfet_ratings">गेट पुल-डाउन: 10 kΩ | गेट सीरीज़: 22–100 Ω | टैब: ड्रेन</string>
+    <string name="pinout_esp32_ratings">लॉजिक: केवल 3.3 V | I2C: 21/22 | SPI: 18/19/23/5</string>
+    <string name="pinout_arduino_ratings">लॉजिक: 5.0 V | Imax/पिन: 20 mA सुरक्षित (40 mA अधिकतम)</string>
+    <string name="advisor_res_title">%1$s के लिए E-सीरीज़ विकल्प</string>
+    <string name="advisor_res_summary">E12, E24, E96 तालिकाओं और 2-रेसिस्टर समानांतर संयोजन से मिलान किया गया।</string>
+    <string name="advisor_res_rec_e96">E96 (1%%) एकल भाग: %1$s (त्रुटि %2$s)</string>
+    <string name="advisor_res_rec_e24">E24 (5%%) एकल भाग: %1$s (त्रुटि %2$s)</string>
+    <string name="advisor_res_rec_e12">E12 (10%%) एकल भाग: %1$s (त्रुटि %2$s)</string>
+    <string name="advisor_res_rec_parallel">2× E24 समानांतर संयोजन: %1$s || %2$s = %3$s (त्रुटि %4$s)</string>
+    <string name="advisor_res_caution_1">दो समान रेसिस्टर समानांतर में लगाने पर कुल पावर क्षमता दोगुनी हो जाती है।</string>
+    <string name="advisor_res_caution_2" formatted="false">सटीक वोल्टेज डिवाइडर या ऑप-एम्प गेन के लिए E96 1% मेटल-फ़िल्म (≤ 50 ppm/°C) चुनें।</string>
+    <string name="advisor_therm_title">थर्मल डीरेटिंग: %1$s अपव्यय</string>
+    <string name="advisor_therm_summary">%2$s में %1$s पर 2× सुरक्षा मार्जिन (न्यूनतम %3$s रेटिंग) लागू करें।</string>
+    <string name="advisor_therm_rec_pkg">अनुशंसित पैकेज: %1$s</string>
+    <string name="advisor_therm_rec_power">वास्तविक शक्ति अपव्यय: %1$s</string>
+    <string name="advisor_therm_rec_vdrop">भाग पर वोल्टेज ड्रॉप: %1$s</string>
+    <string name="advisor_therm_caution_quarter">अपव्यय मानक 1/4 W एक्सियल रेटिंग से अधिक है — हवा के लिए PCB से 3 mm ऊपर उठाएं।</string>
+    <string name="advisor_therm_caution_smd">इस लोड पर 0603/0805 SMD से बचें; 1206/2512 या दो समानांतर रेसिस्टर उपयोग करें।</string>
+    <string name="advisor_therm_caution_ambient">70 °C से अधिक तापमान पर कार्बन/थिक-फ़िल्म रेसिस्टर को 155 °C पर 0 W तक रैखिक रूप से डीरेट करें।</string>
+    <string name="advisor_timer_title">555 टाइमर और RC फ़िल्टर ट्यूनिंग</string>
+    <string name="advisor_timer_summary">%1$s (लक्ष्य: %2$s) के लिए व्यावहारिक घटक-चयन दिशानिर्देश।</string>
+    <string name="advisor_timer_rec_1">पिन 7 डिस्चार्ज ओवरकरंट से बचने के लिए 555 में R1 &gt;= 1 kΩ रखें।</string>
+    <string name="advisor_timer_rec_2">कैपेसिटर लीकेज से आवृत्ति त्रुटि रोकने हेतु R1 + R2 &lt;= 1 MΩ रखें।</string>
+    <string name="advisor_timer_rec_3" formatted="false">NE555 पर &lt; 50% ड्यूटी के लिए R2 के आर-पार शॉटकी डायोड (1N5819) जोड़ें।</string>
+    <string name="advisor_timer_rec_4">टाइमिंग और फ़िल्टर के लिए Y5V/Z5U के बजाय C0G/NP0 सिरेमिक या फ़िल्म कैपेसिटर उपयोग करें।</string>
+    <string name="advisor_timer_caution_1">NE555 पिन 5 (CTRL) को 10 nF से और पिन 8 (VCC) को 100 nF + 10 µF से डिकपल करें।</string>
+    <string name="advisor_timer_caution_2">यदि लोड इम्पीडेंस &lt; 10× R है, तो पैसिव RC फ़िल्टर को यूनिटी-गेन ऑप-एम्प से बफ़र करें।</string>
+    <string name="advisor_pcb_title">PCB कॉपर और पावर रेल मार्गदर्शन (%1$s)</string>
+    <string name="advisor_pcb_summary">IPC-2221 1 oz कॉपर 10 °C वृद्धि पर ≥ %1$s mil (%2$s mm) बाहरी ट्रेस चौड़ाई सुझाता है।</string>
+    <string name="advisor_pcb_rec_1">बाहरी 1 oz ट्रेस: %1$s mil (%2$s mm)।</string>
+    <string name="advisor_pcb_rec_2">कम कन्वेक्टिव कूलिंग के कारण आंतरिक 1 oz लेयर को ~2× चौड़ाई चाहिए।</string>
+    <string name="advisor_pcb_rec_3">लेयर के बीच &gt; 1 A करंट के लिए कई 0.3 mm विया समानांतर में जोड़ें।</string>
+    <string name="advisor_pcb_caution_1">लूप इंडक्टेंस कम करने के लिए हाई-करंट रिटर्न पथ को अखंड ग्राउंड प्लेन के ऊपर रखें।</string>
+    <string name="advisor_pcb_caution_2" formatted="false">वास्तविक कटऑफ वोल्टेज और रेगुलेटर लॉस के लिए Li-Ion/NiMH क्षमता को 15% कम आंकें।</string>
 </resources>

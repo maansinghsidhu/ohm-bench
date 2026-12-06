@@ -306,7 +306,7 @@
     <string name="bench_account_summary_foss" formatted="false">Çevrimdışı yerel depolama (100% FOSS)</string>
     <string name="bench_account_summary_play_offline">Çevrimdışı yerel mod • İsteğe bağlı bulut senkronizasyonu</string>
     <string name="bench_btn_settings">Ayarlar</string>
-    <string name="bench_btn_pro_plan">Pro Plan</string>
+    <string name="bench_btn_pro_plan">Pro Planı</string>
     <string name="bench_btn_plans">Planlar</string>
     <string name="bench_status_pro_activated_live">OhmBench Pro (%1$s) etkinleştirildi.</string>
     <string name="bench_status_pro_activated_preview">OhmBench Pro (%1$s) önizlemesi açıldı. Play Store faturalandırması yakında açılıyor.</string>
@@ -479,4 +479,54 @@
     <string name="auth_reset_title">Parolayı Sıfırla</string>
     <string name="auth_reset_desc">Parola sıfırlama bağlantısı almak için hesap e-posta adresinizi girin.</string>
     <string name="auth_reset_send">Sıfırlama Bağlantısı Gönder</string>
+
+    <!-- Deep QA Localized Pinouts, Categories & Circuit Advisor -->
+    <string name="action_clear">Temizle</string>
+    <string name="bench_export_error">Şu anda dosya dışa aktarılamıyor. Lütfen tekrar deneyin.</string>
+    <string name="bench_cat_capacitors">Kondansatörler</string>
+    <string name="bench_cat_resistors">Dirençler</string>
+    <string name="bench_cat_pcb_trace">PCB Yolu</string>
+    <string name="bench_cat_battery">Pil</string>
+    <string name="bench_cat_timer_555">555 Zamanlayıcı</string>
+    <string name="bench_cat_filter">Filtre</string>
+    <string name="pinout_pkg_to220_front">TO-220 (Ön Görünüm)</string>
+    <string name="pinout_pkg_esp32_dual_row">30/38-Pin Çift Sıra</string>
+    <string name="pinout_pkg_arduino_logic">ATmega328P (5 V Lojik)</string>
+    <string name="pinout_ne555_ratings">Vcc: 4,5–16 V | Iout: ±200 mA | Eşik: 2/3 Vcc</string>
+    <string name="pinout_lm317_ratings">Imax: 1,5 A | Vref: 1,25 V | Düşüm: ~2,0 V</string>
+    <string name="pinout_78xx_ratings">Imax: 1,0–1,5 A | Düşüm: ~2,0 V | Kulak: GND</string>
+    <string name="pinout_mosfet_ratings">Gate Pull-Down: 10 kΩ | Gate Seri: 22–100 Ω | Kulak: Drain</string>
+    <string name="pinout_esp32_ratings">Lojik: YALNIZCA 3,3 V | I2C: 21/22 | SPI: 18/19/23/5</string>
+    <string name="pinout_arduino_ratings">Lojik: 5,0 V | Imax/pin: 20 mA güvenli (40 mA maks)</string>
+    <string name="advisor_res_title">%1$s için E-Serisi İkame</string>
+    <string name="advisor_res_summary">E12, E24, E96 tabloları ve 2 dirençli paralel kombinasyonlarla eşleştirildi.</string>
+    <string name="advisor_res_rec_e96">E96 (1%%) tek parça: %1$s (hata %2$s)</string>
+    <string name="advisor_res_rec_e24">E24 (5%%) tek parça: %1$s (hata %2$s)</string>
+    <string name="advisor_res_rec_e12">E12 (10%%) tek parça: %1$s (hata %2$s)</string>
+    <string name="advisor_res_rec_parallel">2× E24 Paralel kombinasyon: %1$s || %2$s = %3$s (hata %4$s)</string>
+    <string name="advisor_res_caution_1">İki eşit direnci paralel bağlamak toplam güç dağılım kapasitesini iki katına çıkarır.</string>
+    <string name="advisor_res_caution_2" formatted="false">Hassas gerilim bölücüler veya op-amp kazancı için E96 %1 metal film (≤ 50 ppm/°C) seçin.</string>
+    <string name="advisor_therm_title">Termal Düşüm: %1$s Güç Kaybı</string>
+    <string name="advisor_therm_summary">%2$s üzerinden %1$s akarken 2× güvenlik payı (en az %3$s) uygulayın.</string>
+    <string name="advisor_therm_rec_pkg">Önerilen kılıf: %1$s</string>
+    <string name="advisor_therm_rec_power">Gerçek harcanan güç: %1$s</string>
+    <string name="advisor_therm_rec_vdrop">Parça üzerindeki gerilim düşümü: %1$s</string>
+    <string name="advisor_therm_caution_quarter">Güç 1/4 W eksenel sınırı aşıyor — hava akışı için direnci PCB\'den 3 mm yükseltin.</string>
+    <string name="advisor_therm_caution_smd">Bu yükte 0603/0805 SMD kılıftan kaçının; 1206/2512 veya iki paralel direnç kullanın.</string>
+    <string name="advisor_therm_caution_ambient">70 °C ortam sıcaklığı üzerinde direnç gücünü 155 °C\'de 0 W\'a doğrusal olarak düşürün.</string>
+    <string name="advisor_timer_title">555 Zamanlayıcı ve RC Filtre Ayarı</string>
+    <string name="advisor_timer_summary">%1$s için pratik bileşen seçimi yönergeleri (hedef: %2$s).</string>
+    <string name="advisor_timer_rec_1">Pin 7 deşarj aşırı akımını önlemek için 555 R1 &gt;= 1 kΩ tutun.</string>
+    <string name="advisor_timer_rec_2">Kondansatör kaçağının frekansı bozmaması için R1 + R2 &lt;= 1 MΩ tutun.</string>
+    <string name="advisor_timer_rec_3" formatted="false">NE555\'te &lt; %50 görev döngüsü için R2 üzerine Schottky diyot (1N5819) ekleyin.</string>
+    <string name="advisor_timer_rec_4">Zamanlama ve filtreler için Y5V/Z5U yerine C0G/NP0 seramik veya film kondansatör kullanın.</string>
+    <string name="advisor_timer_caution_1">NE555 Pin 5\'i (CTRL) 10 nF ile ve Pin 8\'i (VCC) 100 nF + 10 µF ile dekuple edin.</string>
+    <string name="advisor_timer_caution_2">Sonraki yük empedansı &lt; 10× R ise pasif RC filtreleri birim kazançlı op-amp ile tamponlayın.</string>
+    <string name="advisor_pcb_title">PCB Bakır ve Güç Hattı Rehberi (%1$s)</string>
+    <string name="advisor_pcb_summary">IPC-2221 1 oz bakır 10 °C artışta ≥ %1$s mil (%2$s mm) dış yol genişliği önerir.</string>
+    <string name="advisor_pcb_rec_1">Dış katman 1 oz yol: %1$s mil (%2$s mm).</string>
+    <string name="advisor_pcb_rec_2">İç 1 oz katman, düşük konveksiyon soğutması nedeniyle ~2× genişlik gerektirir.</string>
+    <string name="advisor_pcb_rec_3">Katmanlar arasında &gt; 1 A geçişte birden fazla 0,3 mm via paralel bağlayın.</string>
+    <string name="advisor_pcb_caution_1">Döngü endüktansını azaltmak için yüksek akım dönüş yollarını kesintisiz toprak düzleminde tutun.</string>
+    <string name="advisor_pcb_caution_2" formatted="false">Gerçek kesme gerilimi ve regülatör kayıpları için Li-Ion / NiMH kapasitesini %15 azaltın.</string>
 </resources>

@@ -479,4 +479,54 @@
     <string name="auth_reset_title">Réinitialiser le mot de passe</string>
     <string name="auth_reset_desc">Entrez l\'adresse e-mail de votre compte pour recevoir un lien de réinitialisation.</string>
     <string name="auth_reset_send">Envoyer le lien</string>
+
+    <!-- Deep QA Localized Pinouts, Categories & Circuit Advisor -->
+    <string name="action_clear">Effacer</string>
+    <string name="bench_export_error">Impossible d\'exporter le fichier pour le moment. Veuillez réessayer.</string>
+    <string name="bench_cat_capacitors">Condensateurs</string>
+    <string name="bench_cat_resistors">Résistances</string>
+    <string name="bench_cat_pcb_trace">Piste PCB</string>
+    <string name="bench_cat_battery">Batterie</string>
+    <string name="bench_cat_timer_555">Timer 555</string>
+    <string name="bench_cat_filter">Filtre</string>
+    <string name="pinout_pkg_to220_front">TO-220 (Vue de face)</string>
+    <string name="pinout_pkg_esp32_dual_row">Double rangée 30/38 br.</string>
+    <string name="pinout_pkg_arduino_logic">ATmega328P (Logique 5 V)</string>
+    <string name="pinout_ne555_ratings">Vcc: 4,5–16 V | Iout: ±200 mA | Seuil: 2/3 Vcc</string>
+    <string name="pinout_lm317_ratings">Imax: 1,5 A | Vref: 1,25 V | Chute: ~2,0 V</string>
+    <string name="pinout_78xx_ratings">Imax: 1,0–1,5 A | Chute: ~2,0 V | Semelle: GND</string>
+    <string name="pinout_mosfet_ratings">Pull-Down Grille: 10 kΩ | Série Grille: 22–100 Ω | Semelle: Drain</string>
+    <string name="pinout_esp32_ratings">Logique: 3,3 V UNIQUEMENT | I2C: 21/22 | SPI: 18/19/23/5</string>
+    <string name="pinout_arduino_ratings">Logique: 5,0 V | Imax/broche: 20 mA sûr (40 mA max)</string>
+    <string name="advisor_res_title">Substitution série E pour %1$s</string>
+    <string name="advisor_res_summary">Comparé aux tables E12, E24, E96 et aux paires de 2 résistances en parallèle.</string>
+    <string name="advisor_res_rec_e96">E96 (1%%) composant seul : %1$s (erreur %2$s)</string>
+    <string name="advisor_res_rec_e24">E24 (5%%) composant seul : %1$s (erreur %2$s)</string>
+    <string name="advisor_res_rec_e12">E12 (10%%) composant seul : %1$s (erreur %2$s)</string>
+    <string name="advisor_res_rec_parallel">Paire parallèle 2× E24 : %1$s || %2$s = %3$s (erreur %4$s)</string>
+    <string name="advisor_res_caution_1">En plaçant deux résistances égales en parallèle, la dissipation totale double.</string>
+    <string name="advisor_res_caution_2" formatted="false">Pour les diviseurs de précision ou AOP, préférez film métallique E96 1% (≤ 50 ppm/°C).</string>
+    <string name="advisor_therm_title">Dérating thermique : %1$s dissipés</string>
+    <string name="advisor_therm_summary">À %1$s dans %2$s, appliquez une marge 2× (puissance min. %3$s).</string>
+    <string name="advisor_therm_rec_pkg">Boîtier recommandé : %1$s</string>
+    <string name="advisor_therm_rec_power">Puissance réelle dissipée : %1$s</string>
+    <string name="advisor_therm_rec_vdrop">Chute de tension aux bornes : %1$s</string>
+    <string name="advisor_therm_caution_quarter">La dissipation dépasse 1/4 W axial — surélevez la résistance de 3 mm du PCB.</string>
+    <string name="advisor_therm_caution_smd">Évitez les CMS 0603/0805 pour cette charge ; utilisez 1206/2512 ou deux en parallèle.</string>
+    <string name="advisor_therm_caution_ambient">Au-delà de 70 °C ambiant, réduisez la puissance linéairement jusqu\'à 0 W à 155 °C.</string>
+    <string name="advisor_timer_title">Réglage Timer 555 et filtre RC</string>
+    <string name="advisor_timer_summary">Recommandations pratiques de choix de composants pour %1$s (cible : %2$s).</string>
+    <string name="advisor_timer_rec_1">Gardez R1 &gt;= 1 kΩ sur le 555 pour limiter le courant de décharge sur la broche 7.</string>
+    <string name="advisor_timer_rec_2">Gardez R1 + R2 &lt;= 1 MΩ afin que le courant de fuite ne fausse pas la fréquence.</string>
+    <string name="advisor_timer_rec_3" formatted="false">Pour un rapport cyclique &lt; 50% sur NE555, ajoutez une diode Schottky (1N5819) sur R2.</string>
+    <string name="advisor_timer_rec_4">Utilisez des condensateurs C0G/NP0 ou film plastique plutôt que Y5V/Z5U.</string>
+    <string name="advisor_timer_caution_1">Découplez toujours la broche 5 (CTRL) avec 10 nF et la broche 8 (VCC) avec 100 nF + 10 µF.</string>
+    <string name="advisor_timer_caution_2">Tamponnez les filtres RC passifs par un AOP suiveur si la charge aval est &lt; 10× R.</string>
+    <string name="advisor_pcb_title">Guide cuivre PCB et rail d\'alimentation (%1$s)</string>
+    <string name="advisor_pcb_summary">IPC-2221 cuivre 1 oz à +10 °C recommande une piste externe ≥ %1$s mil (%2$s mm).</string>
+    <string name="advisor_pcb_rec_1">Piste externe 1 oz : %1$s mil (%2$s mm).</string>
+    <string name="advisor_pcb_rec_2">Les couches internes 1 oz exigent ~2× de largeur faute de convection.</string>
+    <string name="advisor_pcb_rec_3">Placez plusieurs vias de 0,3 mm en parallèle au-delà de 1 A entre couches.</string>
+    <string name="advisor_pcb_caution_1">Gardez les retours de fort courant au-dessus d\'un plan de masse continu.</string>
+    <string name="advisor_pcb_caution_2" formatted="false">Réduisez de 15% la capacité Li-Ion/NiMH pour la coupure réelle et les pertes.</string>
 </resources>

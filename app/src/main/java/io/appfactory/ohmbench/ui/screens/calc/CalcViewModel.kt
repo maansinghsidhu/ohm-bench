@@ -122,6 +122,10 @@ class CalcViewModel(
         }
     }
 
+    fun clearOhmsInputs() {
+        updateOhmsInputs("", "", "", "")
+    }
+
     fun updateSeriesParallel(rawValues: String, capacitorMode: Boolean) {
         savedStateHandle[KEY_SP_VALUES] = rawValues
         savedStateHandle[KEY_SP_CAP_MODE] = capacitorMode

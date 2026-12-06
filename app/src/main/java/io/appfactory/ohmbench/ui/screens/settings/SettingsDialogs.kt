@@ -72,7 +72,7 @@ fun LogoutConfirmDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("cancel_logout_button")) {
                 Text(stringResource(R.string.action_cancel))
             }
         },
@@ -106,7 +106,7 @@ fun ClearBenchDataDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("cancel_clear_cache_button")) {
                 Text(stringResource(R.string.action_cancel))
             }
         },
@@ -206,7 +206,7 @@ private fun DeleteStepOneDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("delete_step1_cancel_button")) {
                 Text(stringResource(R.string.action_cancel))
             }
         },
@@ -390,11 +390,13 @@ fun LanguagePickerDialog(onDismiss: () -> Unit) {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 for ((tag, label) in options) {
                     val selected = currentTag.equals(tag, ignoreCase = true)
+                    val safeTag = if (tag.isEmpty()) "system" else tag.lowercase()
                     Row(
                         modifier =
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
+                            .testTag("lang_option_$safeTag")
                             .selectable(
                                 selected = selected,
                                 role = Role.RadioButton,
@@ -415,7 +417,10 @@ fun LanguagePickerDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("language_dialog_cancel_button"),
+            ) {
                 Text(stringResource(R.string.action_cancel))
             }
         },

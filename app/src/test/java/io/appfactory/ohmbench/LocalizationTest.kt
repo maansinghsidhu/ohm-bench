@@ -3,7 +3,11 @@ package io.appfactory.ohmbench
 import android.content.Context
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
+import io.appfactory.ohmbench.domain.model.AdvisorRequest
+import io.appfactory.ohmbench.domain.model.AdvisorSource
+import io.appfactory.ohmbench.domain.model.AdvisorTopic
 import io.appfactory.ohmbench.platform.AppLocaleManager
+import io.appfactory.ohmbench.platform.LocalizedCircuitAdvisor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -62,6 +66,38 @@ class LocalizationTest {
             assertFalse("Blank settings_title for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
             assertNotEquals("Untranslated settings_title for ${locale.languageTag}", enSettings, settingsTitle)
+        }
+    }
+
+    @Test
+    fun localizedCircuitAdvisor_resolvesAllTopicsInEveryLocaleWithoutEnglishFallback() {
+        val enRes =
+            LocalizedCircuitAdvisor.analyze(
+                AppLocaleManager.createLocalizedContext(appContext, "en"),
+                AdvisorRequest(AdvisorTopic.RESISTOR_SUBSTITUTION, "Divider", "4.7k"),
+                AdvisorSource.OFFLINE_HEURISTIC,
+            )
+        for (locale in AppLocaleManager.supportedLocales.filter { it.languageTag != "en" }) {
+            val localized = AppLocaleManager.createLocalizedContext(appContext, locale.languageTag)
+            for (topic in AdvisorTopic.entries) {
+                val resp =
+                    LocalizedCircuitAdvisor.analyze(
+                        localized,
+                        AdvisorRequest(topic, "Bench rail", "4.7k", supplyVoltageV = 5.0, currentMa = 500.0),
+                        AdvisorSource.OFFLINE_HEURISTIC,
+                    )
+                assertTrue(resp.title.isNotBlank())
+                assertTrue(resp.summary.isNotBlank())
+                assertTrue(resp.recommendations.isNotEmpty())
+                assertTrue(resp.cautions.isNotEmpty())
+            }
+            val resResp =
+                LocalizedCircuitAdvisor.analyze(
+                    localized,
+                    AdvisorRequest(AdvisorTopic.RESISTOR_SUBSTITUTION, "Divider", "4.7k"),
+                    AdvisorSource.OFFLINE_HEURISTIC,
+                )
+            assertNotEquals("Untranslated advisor summary for ${locale.languageTag}", enRes.summary, resResp.summary)
         }
     }
 }

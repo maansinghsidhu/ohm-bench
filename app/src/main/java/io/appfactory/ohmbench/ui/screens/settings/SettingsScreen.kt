@@ -541,6 +541,7 @@ private fun AppPreferencesSection(uiState: BenchUiState, viewModel: BenchViewMod
                     FilterChip(
                         selected = prefs.defaultBandCount == count,
                         onClick = { viewModel.setDefaultBandCount(count) },
+                        modifier = Modifier.testTag("default_band_${count.count}"),
                         label = { Text(stringResource(count.labelRes), maxLines = 1) },
                     )
                 }
@@ -548,6 +549,7 @@ private fun AppPreferencesSection(uiState: BenchUiState, viewModel: BenchViewMod
                     FilterChip(
                         selected = prefs.defaultESeries == series,
                         onClick = { viewModel.setDefaultESeries(series) },
+                        modifier = Modifier.testTag("default_eseries_${series.name.lowercase()}"),
                         label = { Text(series.name, maxLines = 1) },
                     )
                 }
@@ -816,7 +818,7 @@ private fun SettingsActionRow(
     ) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,

@@ -485,4 +485,54 @@
     <string name="auth_reset_title">Reset Password</string>
     <string name="auth_reset_desc">Enter your account email address to receive a password reset link.</string>
     <string name="auth_reset_send">Send Reset Link</string>
+
+    <!-- Deep QA Localized Pinouts, Categories & Circuit Advisor -->
+    <string name="action_clear">Clear</string>
+    <string name="bench_export_error">Unable to export file right now. Please try again.</string>
+    <string name="bench_cat_capacitors">Capacitors</string>
+    <string name="bench_cat_resistors">Resistors</string>
+    <string name="bench_cat_pcb_trace">PCB Trace</string>
+    <string name="bench_cat_battery">Battery</string>
+    <string name="bench_cat_timer_555">555 Timer</string>
+    <string name="bench_cat_filter">Filter</string>
+    <string name="pinout_pkg_to220_front">TO-220 (Front View)</string>
+    <string name="pinout_pkg_esp32_dual_row">30/38-Pin Dual Row</string>
+    <string name="pinout_pkg_arduino_logic">ATmega328P (5 V Logic)</string>
+    <string name="pinout_ne555_ratings">Vcc: 4.5–16 V | Iout: ±200 mA | Threshold: 2/3 Vcc</string>
+    <string name="pinout_lm317_ratings">Imax: 1.5 A | Vref: 1.25 V | Dropout: ~2.0 V</string>
+    <string name="pinout_78xx_ratings">Imax: 1.0–1.5 A | Dropout: ~2.0 V | Tab: GND</string>
+    <string name="pinout_mosfet_ratings">Gate Pull-Down: 10 kΩ | Gate Series: 22–100 Ω | Tab: Drain</string>
+    <string name="pinout_esp32_ratings">Logic: 3.3 V ONLY | I2C: 21/22 | SPI: 18/19/23/5</string>
+    <string name="pinout_arduino_ratings">Logic: 5.0 V | Imax/pin: 20 mA safe (40 mA abs)</string>
+    <string name="advisor_res_title">E-Series Substitution for %1$s</string>
+    <string name="advisor_res_summary">Matched against E12, E24, E96 tables and 2-resistor parallel bench combinations.</string>
+    <string name="advisor_res_rec_e96">E96 (1%%) single part: %1$s (error %2$s)</string>
+    <string name="advisor_res_rec_e24">E24 (5%%) single part: %1$s (error %2$s)</string>
+    <string name="advisor_res_rec_e12">E12 (10%%) single part: %1$s (error %2$s)</string>
+    <string name="advisor_res_rec_parallel">2× E24 Parallel combo: %1$s || %2$s = %3$s (error %4$s)</string>
+    <string name="advisor_res_caution_1">When paralleling two equal resistors, total power dissipation capability doubles.</string>
+    <string name="advisor_res_caution_2" formatted="false">For precision voltage dividers or op-amp gain, prefer E96 1% metal-film (≤ 50 ppm/°C).</string>
+    <string name="advisor_therm_title">Thermal Derating: %1$s Dissipation</string>
+    <string name="advisor_therm_summary">At %1$s through %2$s, apply a 2× safety margin (%3$s minimum rating).</string>
+    <string name="advisor_therm_rec_pkg">Recommended package: %1$s</string>
+    <string name="advisor_therm_rec_power">Actual power dissipated: %1$s</string>
+    <string name="advisor_therm_rec_vdrop">Voltage drop across part: %1$s</string>
+    <string name="advisor_therm_caution_quarter">Dissipation exceeds standard 1/4 W axial rating — elevate resistor 3 mm off PCB for airflow.</string>
+    <string name="advisor_therm_caution_smd">Avoid 0603/0805 SMD packages at this load; use 1206/2512 or parallel two resistors.</string>
+    <string name="advisor_therm_caution_ambient">Above 70 °C ambient, derate carbon/thick-film resistors linearly down to 0 W at 155 °C.</string>
+    <string name="advisor_timer_title">555 Timer &amp; RC Filter Bench Tuning</string>
+    <string name="advisor_timer_summary">Practical component-selection guidelines for %1$s (target: %2$s).</string>
+    <string name="advisor_timer_rec_1">Keep 555 R1 &gt;= 1 kΩ to prevent excessive Pin 7 discharge current on low output.</string>
+    <string name="advisor_timer_rec_2">Keep R1 + R2 &lt;= 1 MΩ so capacitor leakage does not skew frequency or stall oscillation.</string>
+    <string name="advisor_timer_rec_3" formatted="false">For &lt; 50% duty on NE555, add a Schottky diode (1N5819) across R2 (cathode to Pin 6).</string>
+    <string name="advisor_timer_rec_4">Use C0G/NP0 ceramic or film capacitors for timing and filters instead of Y5V/Z5U.</string>
+    <string name="advisor_timer_caution_1">Always decouple NE555 Pin 5 (CTRL) to GND with 10 nF and Pin 8 (VCC) with 100 nF + 10 µF.</string>
+    <string name="advisor_timer_caution_2">Buffer passive RC filters with a unity-gain op-amp if the downstream load impedance is &lt; 10× R.</string>
+    <string name="advisor_pcb_title">PCB Copper &amp; Power Rail Guidance (%1$s)</string>
+    <string name="advisor_pcb_summary">IPC-2221 1 oz copper at 10 °C rise recommends ≥ %1$s mil (%2$s mm) external trace width.</string>
+    <string name="advisor_pcb_rec_1">External 1 oz trace: %1$s mil (%2$s mm).</string>
+    <string name="advisor_pcb_rec_2">Internal 1 oz layer needs ~2× width due to lower convective cooling.</string>
+    <string name="advisor_pcb_rec_3">Stitch multiple 0.3 mm vias in parallel whenever transitioning &gt; 1 A between layers.</string>
+    <string name="advisor_pcb_caution_1">Keep high-current return paths over an unbroken ground plane to minimize loop inductance.</string>
+    <string name="advisor_pcb_caution_2" formatted="false">Derate Li-Ion / NiMH battery capacity by 15% for real-world cutoff voltage and regulator losses.</string>
 </resources>

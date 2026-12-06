@@ -239,8 +239,9 @@ private fun ResistorReadoutCard(
                     text = msg.asString(),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("resistor_saved_banner"),
                 )
             }
         }
@@ -310,7 +311,7 @@ private fun BandColorPaletteCard(
             Text(
                 text = stringResource(R.string.resistor_band_palette_title, selectedBandIndex + 1, roleLabel),
                 style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             FlowRow(
@@ -370,7 +371,7 @@ private fun ReverseLookupCard(
             Text(
                 text = stringResource(R.string.resistor_reverse_title),
                 style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Row(
@@ -409,6 +410,7 @@ private fun ReverseLookupCard(
                     text = it.asString(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.testTag("resistor_reverse_error"),
                 )
             }
         }
@@ -425,7 +427,7 @@ private fun StandardSeriesCard(result: ResistorDecodeResult) {
             Text(
                 text = stringResource(R.string.resistor_standard_series_title),
                 style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Row(

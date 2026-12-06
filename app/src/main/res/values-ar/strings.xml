@@ -479,4 +479,54 @@
     <string name="auth_reset_title">إعادة تعيين كلمة المرور</string>
     <string name="auth_reset_desc">أدخل عنوان البريد الإلكتروني لحسابك لتلقي رابط إعادة تعيين كلمة المرور.</string>
     <string name="auth_reset_send">إرسال رابط التعيين</string>
+
+    <!-- Deep QA Localized Pinouts, Categories & Circuit Advisor -->
+    <string name="action_clear">مسح</string>
+    <string name="bench_export_error">تعذر تصدير الملف الآن. يرجى المحاولة مرة أخرى.</string>
+    <string name="bench_cat_capacitors">المكثفات</string>
+    <string name="bench_cat_resistors">المقاومات</string>
+    <string name="bench_cat_pcb_trace">مسار PCB</string>
+    <string name="bench_cat_battery">البطارية</string>
+    <string name="bench_cat_timer_555">مؤقت 555</string>
+    <string name="bench_cat_filter">المرشح</string>
+    <string name="pinout_pkg_to220_front">TO-220 (منظر أمامي)</string>
+    <string name="pinout_pkg_esp32_dual_row">صف مزدوج 30/38 طرفًا</string>
+    <string name="pinout_pkg_arduino_logic">ATmega328P (منطق 5 فولت)</string>
+    <string name="pinout_ne555_ratings">Vcc: 4.5–16 فولت | Iout: ±200 مللي أمبير | العتبة: 2/3 Vcc</string>
+    <string name="pinout_lm317_ratings">Imax: 1.5 أمبير | Vref: 1.25 فولت | الهبوط: ~2.0 فولت</string>
+    <string name="pinout_78xx_ratings">Imax: 1.0–1.5 أمبير | الهبوط: ~2.0 فولت | اللسان: GND</string>
+    <string name="pinout_mosfet_ratings">سحب البوابة للأسفل: 10 kΩ | توالي البوابة: 22–100 Ω | اللسان: المصرف</string>
+    <string name="pinout_esp32_ratings">المنطق: 3.3 فولت فقط | I2C: 21/22 | SPI: 18/19/23/5</string>
+    <string name="pinout_arduino_ratings">المنطق: 5.0 فولت | أقصى تيار/طرف: 20 مللي أمبير آمن (40 مللي أمبير أقصى)</string>
+    <string name="advisor_res_title">بديل سلسلة E لقيمة %1$s</string>
+    <string name="advisor_res_summary">تمت المطابقة مع جداول E12 وE24 وE96 وتركيبات التوازي من مقاومتين.</string>
+    <string name="advisor_res_rec_e96">E96 (1%%) قطعة واحدة: %1$s (الخطأ %2$s)</string>
+    <string name="advisor_res_rec_e24">E24 (5%%) قطعة واحدة: %1$s (الخطأ %2$s)</string>
+    <string name="advisor_res_rec_e12">E12 (10%%) قطعة واحدة: %1$s (الخطأ %2$s)</string>
+    <string name="advisor_res_rec_parallel">توصيل توازي 2× E24: %1$s || %2$s = %3$s (الخطأ %4$s)</string>
+    <string name="advisor_res_caution_1">عند توصيل مقاومتين متساويتين على التوازي، تتضاعف قدرة تبديد الطاقة الإجمالية.</string>
+    <string name="advisor_res_caution_2" formatted="false">لمقسمات الجهد الدقيقة ومكبرات العمليات، يُفضل مقاومات الغشاء المعدني E96 بدقة 1% (≤ 50 ppm/°C).</string>
+    <string name="advisor_therm_title">خفض القدرة الحراري: تبديد %1$s</string>
+    <string name="advisor_therm_summary">عند مرور %1$s عبر %2$s، طبق هامش أمان 2× (حد أدنى %3$s).</string>
+    <string name="advisor_therm_rec_pkg">الغلاف الموصى به: %1$s</string>
+    <string name="advisor_therm_rec_power">القدرة الفعلية المبددة: %1$s</string>
+    <string name="advisor_therm_rec_vdrop">هبوط الجهد عبر القطعة: %1$s</string>
+    <string name="advisor_therm_caution_quarter">التبديد يتجاوز قدرة 1/4 واط القياسية — ارفع المقاومة 3 مم عن اللوحة للتهوية.</string>
+    <string name="advisor_therm_caution_smd">تجنب أغلفة 0603/0805 SMD عند هذا الحمل؛ استخدم 1206/2512 أو مقاومتين على التوازي.</string>
+    <string name="advisor_therm_caution_ambient">فوق حرارة محيط 70 °C، خفّض قدرة المقاومات خطيًا حتى 0 واط عند 155 °C.</string>
+    <string name="advisor_timer_title">ضبط مؤقت 555 ومرشح RC</string>
+    <string name="advisor_timer_summary">إرشادات عملية لاختيار المكونات لـ %1$s (الهدف: %2$s).</string>
+    <string name="advisor_timer_rec_1">حافظ على R1 &gt;= 1 kΩ في 555 لتجنب تيار تفريغ زائد على الطرف 7.</string>
+    <string name="advisor_timer_rec_2">حافظ على R1 + R2 &lt;= 1 MΩ حتى لا يسبب تسرب المكثف انحراف التردد.</string>
+    <string name="advisor_timer_rec_3" formatted="false">لدورة عمل &lt; 50% في NE555، أضف دايود شوتكي (1N5819) عبر R2 (الكاثود للطرف 6).</string>
+    <string name="advisor_timer_rec_4">استخدم مكثفات سيراميك C0G/NP0 أو فيلم للتوقيت والمرشحات بدلاً من Y5V/Z5U.</string>
+    <string name="advisor_timer_caution_1">افصل دائمًا الطرف 5 (CTRL) إلى الأرضي بـ 10 nF والطرف 8 (VCC) بـ 100 nF + 10 µF.</string>
+    <string name="advisor_timer_caution_2">اعزل مرشحات RC السلبية بمكبر عمليات بوحدة كسب إذا كانت ممانعة الحمل &lt; 10× R.</string>
+    <string name="advisor_pcb_title">إرشادات نحاس PCB وخطوط الطاقة (%1$s)</string>
+    <string name="advisor_pcb_summary">يوصي معيار IPC-2221 لنحاس 1 أونصة عند ارتفاع 10 °C بعرض مسار خارجي ≥ %1$s ميل (%2$s مم).</string>
+    <string name="advisor_pcb_rec_1">المسار الخارجي 1 أونصة: %1$s ميل (%2$s مم).</string>
+    <string name="advisor_pcb_rec_2">الطبقة الداخلية 1 أونصة تحتاج ~2× العرض بسبب ضعف التبريد بالحمل الحراري.</string>
+    <string name="advisor_pcb_rec_3">استخدم عدة ثقوب (vias) بقطر 0.3 مم على التوازي عند نقل &gt; 1 أمبير بين الطبقات.</string>
+    <string name="advisor_pcb_caution_1">حافظ على مسارات رجوع التيار العالي فوق مستوى أرضي متصل لتقليل حث الحلقة.</string>
+    <string name="advisor_pcb_caution_2" formatted="false">اخفض سعة بطارية Li-Ion / NiMH بنسبة 15% لحساب جهد القطع الفعلي وفقدان المنظم.</string>
 </resources>

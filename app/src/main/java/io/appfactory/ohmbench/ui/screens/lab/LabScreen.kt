@@ -105,7 +105,12 @@ fun LabScreen(
         }
 
         uiState.savedBanner?.let {
-            Text(it.asString(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            Text(
+                text = it.asString(),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("lab_saved_banner"),
+            )
         }
         Spacer(modifier = Modifier.height(12.dp))
     }
@@ -114,15 +119,23 @@ fun LabScreen(
 @Composable
 private fun PinoutsSection(query: String, onQueryChange: (String) -> Unit) {
     val q = query.trim().lowercase()
+    val resolvedCards =
+        PinoutCatalog.allCards.map { card ->
+            val title = PinoutCatalog.titleRes(card.id)?.let { stringResource(it) } ?: card.title
+            val pkg = PinoutCatalog.packageTypeRes(card.id)?.let { stringResource(it) } ?: card.packageType
+            val summary = PinoutCatalog.summaryRes(card.id)?.let { stringResource(it) } ?: card.summary
+            val ratings = PinoutCatalog.keyRatingsRes(card.id)?.let { stringResource(it) } ?: card.keyRatings
+            val roles = card.pins.map { pin ->
+                PinoutCatalog.pinRoleRes(card.id, pin.pinNumber)?.let { stringResource(it) } ?: pin.role
+            }
+            ResolvedPinoutCard(card, title, pkg, summary, ratings, roles)
+        }
     val filtered =
         if (q.isEmpty()) {
-            PinoutCatalog.allCards
+            resolvedCards
         } else {
-            PinoutCatalog.allCards.filter { card ->
-                card.title.lowercase().contains(q) ||
-                    card.packageType.lowercase().contains(q) ||
-                    card.summary.lowercase().contains(q) ||
-                    card.pins.any { it.name.lowercase().contains(q) || it.role.lowercase().contains(q) }
+            resolvedCards.filter { item ->
+                item.matchesQuery(q)
             }
         }
 
@@ -142,7 +155,7 @@ private fun PinoutsSection(query: String, onQueryChange: (String) -> Unit) {
     )
 
     if (filtered.isEmpty()) {
-        SilkscreenCard {
+        SilkscreenCard(modifier = Modifier.testTag("pinout_empty_card")) {
             Text(
                 text = stringResource(R.string.pinout_empty_match, query),
                 style = MaterialTheme.typography.bodyMedium,
@@ -150,17 +163,42 @@ private fun PinoutsSection(query: String, onQueryChange: (String) -> Unit) {
             )
         }
     } else {
-        filtered.forEach { card ->
-            PinoutDetailCard(card)
+        filtered.forEach { item ->
+            PinoutDetailCard(item)
         }
     }
 }
 
+private data class ResolvedPinoutCard(
+    val card: PinoutCard,
+    val localizedTitle: String,
+    val localizedPackage: String,
+    val localizedSummary: String,
+    val localizedRatings: String,
+    val localizedRoles: List<String>,
+) {
+    fun matchesQuery(q: String): Boolean {
+        val baseMatch =
+            card.title.lowercase().contains(q) ||
+                card.packageType.lowercase().contains(q) ||
+                card.summary.lowercase().contains(q) ||
+                card.keyRatings.lowercase().contains(q)
+        val localMatch =
+            localizedTitle.lowercase().contains(q) ||
+                localizedPackage.lowercase().contains(q) ||
+                localizedSummary.lowercase().contains(q) ||
+                localizedRatings.lowercase().contains(q)
+        val pinMatch =
+            card.pins.any { it.name.lowercase().contains(q) || it.role.lowercase().contains(q) } ||
+                localizedRoles.any { it.lowercase().contains(q) }
+        return baseMatch || localMatch || pinMatch
+    }
+}
+
 @Composable
-private fun PinoutDetailCard(card: PinoutCard) {
-    val localizedTitle = PinoutCatalog.titleRes(card.id)?.let { stringResource(it) } ?: card.title
-    val localizedSummary = PinoutCatalog.summaryRes(card.id)?.let { stringResource(it) } ?: card.summary
-    SilkscreenCard {
+private fun PinoutDetailCard(item: ResolvedPinoutCard) {
+    val card = item.card
+    SilkscreenCard(modifier = Modifier.testTag("pinout_card_${card.id}")) {
         Column(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -171,33 +209,32 @@ private fun PinoutDetailCard(card: PinoutCard) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = localizedTitle,
+                    text = item.localizedTitle,
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = card.packageType,
+                    text = item.localizedPackage,
                     style = MonoCaptionStyle,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
                 )
             }
             Text(
-                text = localizedSummary,
+                text = item.localizedSummary,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = card.keyRatings,
+                text = item.localizedRatings,
                 style = MonoCaptionStyle,
                 color = MaterialTheme.colorScheme.secondary,
             )
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-            card.pins.forEach { pin ->
-                val localizedRole =
-                    PinoutCatalog.pinRoleRes(card.id, pin.pinNumber)?.let { stringResource(it) } ?: pin.role
+            card.pins.forEachIndexed { idx, pin ->
+                val localizedRole = item.localizedRoles.getOrElse(idx) { pin.role }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
