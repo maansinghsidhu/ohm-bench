@@ -308,5 +308,4 @@ private val categoryLabelResMap: Map<String, Int> =
     )
 
 @Composable
-private fun localizedCategoryLabel(raw: String): String =
-    categoryLabelResMap[raw]?.let { stringResource(it) } ?: raw
+private fun localizedCategoryLabel(raw: String): String = categoryLabelResMap[raw]?.let { stringResource(it) } ?: raw
