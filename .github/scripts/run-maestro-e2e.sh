@@ -18,6 +18,45 @@ APK=$(find app/build/outputs/apk/foss/debug -name "*.apk" | head -n 1)
 echo "Installing $APK..."
 adb install -r "$APK"
 
+dismiss_system_anr() {
+  adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+  for _attempt in 1 2 3; do
+    adb shell rm -f /sdcard/anr_check.xml >/dev/null 2>&1 || true
+    if ! adb shell uiautomator dump /sdcard/anr_check.xml >/dev/null 2>&1; then
+      sleep 1
+      continue
+    fi
+    WAIT_COORDS=$(adb exec-out cat /sdcard/anr_check.xml 2>/dev/null | python3 -c '
+import sys, re, xml.etree.ElementTree as ET
+raw = sys.stdin.read()
+start = raw.find("<hierarchy")
+if start == -1:
+    sys.exit(0)
+root = ET.fromstring(raw[start:])
+texts = [n.attrib.get("text", "") for n in root.iter("node")]
+if not any("isn\x27t responding" in t for t in texts):
+    sys.exit(0)
+for n in root.iter("node"):
+    if n.attrib.get("resource-id") == "android:id/aerr_wait" or n.attrib.get("text") == "Wait":
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
+        if m:
+            x1, y1, x2, y2 = map(int, m.groups())
+            print(f"{(x1 + x2) // 2} {(y1 + y2) // 2}")
+            break
+' || true)
+    if [ -n "$WAIT_COORDS" ]; then
+      echo "Dismissing System ANR dialog via Wait ($WAIT_COORDS)..."
+      adb shell input tap $WAIT_COORDS
+      sleep 2
+    else
+      break
+    fi
+  done
+}
+
+adb shell settings put secure anr_show_background 0 >/dev/null 2>&1 || true
+dismiss_system_anr
+
 # Clear logcat buffer before E2E run for strict 0-crash assertion
 adb logcat -c
 
@@ -57,6 +96,7 @@ for LOCALE in "${LOCALES[@]}"; do
   adb shell am force-stop "$APP_ID"
   adb shell am start -W -n "$APP_ID/.MainActivity" >/dev/null
   sleep 2
+  dismiss_system_anr
   adb exec-out screencap -p > "maestro-artifacts/i18n/${LOCALE}_01_home.png"
 
   # Locate top_bar_settings_button via UIAutomator XML (works in both LTR and RTL)
