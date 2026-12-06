@@ -292,22 +292,21 @@ private fun SavedCalculationsCard(uiState: BenchUiState, onDelete: (Long) -> Uni
     }
 }
 
+private val categoryLabelResMap: Map<String, Int> =
+    mapOf(
+        "Resistor" to R.string.nav_resistor,
+        "SMD" to R.string.nav_smd,
+        "Ohm's Law" to R.string.calc_tool_ohms_law,
+        "LED" to R.string.calc_tool_led,
+        "Divider" to R.string.calc_tool_divider,
+        "Capacitors" to R.string.bench_cat_capacitors,
+        "Resistors" to R.string.bench_cat_resistors,
+        "PCB Trace" to R.string.bench_cat_pcb_trace,
+        "Battery" to R.string.bench_cat_battery,
+        "555 Timer" to R.string.bench_cat_timer_555,
+        "Filter" to R.string.bench_cat_filter,
+    )
+
 @Composable
-private fun localizedCategoryLabel(raw: String): String {
-    val resId =
-        when (raw) {
-            "Resistor" -> R.string.nav_resistor
-            "SMD" -> R.string.nav_smd
-            "Ohm's Law" -> R.string.calc_tool_ohms_law
-            "LED" -> R.string.calc_tool_led
-            "Divider" -> R.string.calc_tool_divider
-            "Capacitors" -> R.string.bench_cat_capacitors
-            "Resistors" -> R.string.bench_cat_resistors
-            "PCB Trace" -> R.string.bench_cat_pcb_trace
-            "Battery" -> R.string.bench_cat_battery
-            "555 Timer" -> R.string.bench_cat_timer_555
-            "Filter" -> R.string.bench_cat_filter
-            else -> null
-        }
-    return resId?.let { stringResource(it) } ?: raw
-}
+private fun localizedCategoryLabel(raw: String): String =
+    categoryLabelResMap[raw]?.let { stringResource(it) } ?: raw

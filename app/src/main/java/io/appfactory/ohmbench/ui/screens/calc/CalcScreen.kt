@@ -144,7 +144,7 @@ private fun OhmsLawSection(uiState: CalcUiState, viewModel: CalcViewModel) {
             OhmsResultBlock(
                 result = uiState.ohmsResult,
                 onSave = viewModel::saveActiveCalculation,
-                onClear = viewModel::clearOhmsInputs,
+                onClear = { viewModel.updateOhmsInputs("", "", "", "") },
             )
         }
     }
