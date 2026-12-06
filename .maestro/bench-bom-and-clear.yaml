@@ -12,20 +12,36 @@ appId: io.appfactory.ohmbench
     id: "bench_settings_card"
 - assertVisible:
     id: "pro_gate_card"
-- assertVisible:
-    id: "calc_item_row_0"
-- takeScreenshot: "maestro-artifacts/buttons/39_bench_free_saved"
+- scrollUntilVisible:
+    element:
+      id: "calc_item_row_0"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+- takeScreenshot: "btn_39_bench_free_saved"
+- scrollUntilVisible:
+    element:
+      id: "pro_gate_unlock_button"
+    direction: UP
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "pro_gate_unlock_button"
 - assertVisible:
     id: "pro_bom_card"
+- scrollUntilVisible:
+    element:
+      id: "bom_add_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "bom_add_button"
 - assertVisible:
     id: "bom_export_message"
 - assertVisible:
     id: "bom_item_row_0"
-- takeScreenshot: "maestro-artifacts/buttons/40_bench_bom_added"
+- takeScreenshot: "btn_40_bench_bom_added"
 - tapOn:
     id: "bom_delete_button_0"
 - assertNotVisible:
@@ -38,15 +54,19 @@ appId: io.appfactory.ohmbench
     element:
       id: "calc_delete_button_0"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "calc_delete_button_0"
 - assertNotVisible:
     id: "calc_item_row_0"
-- takeScreenshot: "maestro-artifacts/buttons/41_bench_calc_deleted"
+- takeScreenshot: "btn_41_bench_calc_deleted"
 - scrollUntilVisible:
     element:
       id: "bench_open_settings_button"
     direction: UP
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "bench_open_settings_button"
 - assertVisible:
@@ -55,15 +75,17 @@ appId: io.appfactory.ohmbench
     element:
       id: "settings_clear_cache_button"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "settings_clear_cache_button"
 - assertVisible:
     id: "confirm_clear_cache_button"
-- takeScreenshot: "maestro-artifacts/buttons/42_settings_clear_dialog"
+- takeScreenshot: "btn_42_settings_clear_dialog"
 - tapOn:
     id: "confirm_clear_cache_button"
 - tapOn:
     id: "settings_back_button"
 - assertNotVisible:
     id: "bom_item_row_0"
-- takeScreenshot: "maestro-artifacts/buttons/43_bench_cleared"
+- takeScreenshot: "btn_43_bench_cleared"

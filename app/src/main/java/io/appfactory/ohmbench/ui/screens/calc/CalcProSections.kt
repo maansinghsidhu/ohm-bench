@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ohmbench.R
@@ -101,7 +102,7 @@ private fun VoltageDividerMatchesList(
                 text =
                 "R1: ${EngineeringFormat.formatResistance(match.r1Ohms)}  |  " +
                     "R2: ${EngineeringFormat.formatResistance(match.r2Ohms)}",
-                style = MonoMetricStyle,
+                style = MonoMetricStyle.copy(textDirection = TextDirection.Ltr),
                 color = MaterialTheme.colorScheme.secondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

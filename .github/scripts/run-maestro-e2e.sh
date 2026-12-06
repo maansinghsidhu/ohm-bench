@@ -36,7 +36,12 @@ else
   MAESTRO_EXIT=1
 fi
 
-# Collect any stray root PNGs written by Maestro into maestro-artifacts/buttons
+# Collect all button screenshots written by Maestro into maestro-artifacts/buttons (stripping btn_ prefix)
+while IFS= read -r -d '' png; do
+  base=$(basename "$png")
+  clean="${base#btn_}"
+  mv "$png" "maestro-artifacts/buttons/$clean"
+done < <(find . "$HOME/.maestro" -name "btn_*.png" -print0 2>/dev/null || true)
 find . -maxdepth 1 -name "*.png" -exec mv {} maestro-artifacts/buttons/ \; 2>/dev/null || true
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
 adb shell pkill -2 screenrecord || true
@@ -88,18 +93,13 @@ done
 adb shell cmd locale set-app-locales "$APP_ID" --locales "" || true
 
 # Generate contact sheets while keeping all individual full-res PNGs
-python3 - <<'PY'
+python3 -m venv /tmp/pil-venv
+/tmp/pil-venv/bin/pip install --quiet pillow
+/tmp/pil-venv/bin/python - <<'PY'
 import glob
 import math
 import os
-import subprocess
-import sys
-
-try:
-    from PIL import Image, ImageDraw
-except ImportError:
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "pillow"])
-    from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw
 
 def make_contact_sheet(pattern: str, out_path: str, cols: int = 4) -> None:
     paths = sorted(glob.glob(pattern))

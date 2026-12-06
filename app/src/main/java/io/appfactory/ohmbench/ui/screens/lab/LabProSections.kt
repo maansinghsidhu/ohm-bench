@@ -1,12 +1,12 @@
 package io.appfactory.ohmbench.ui.screens.lab
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.BookmarkAdd
@@ -44,6 +44,7 @@ fun SimulatorProSection(uiState: LabUiState, viewModel: LabViewModel) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) {
     SilkscreenCard(modifier = Modifier.testTag("pro_555_card")) {
@@ -58,9 +59,10 @@ private fun Timer555SimulatorCard(uiState: LabUiState, viewModel: LabViewModel) 
                 ProBadgeChip(isProUnlocked = true)
                 Text(stringResource(R.string.timer_555_title), style = MaterialTheme.typography.titleMedium)
             }
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Timer555Mode.entries.forEach { mode ->
                     FilterChip(
@@ -154,6 +156,7 @@ private fun Timer555MetricsBlock(res: io.appfactory.ohmbench.domain.model.Timer5
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FilterBodeSimulatorCard(uiState: LabUiState, viewModel: LabViewModel) {
     SilkscreenCard(modifier = Modifier.testTag("pro_filter_card")) {
@@ -162,9 +165,10 @@ private fun FilterBodeSimulatorCard(uiState: LabUiState, viewModel: LabViewModel
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(stringResource(R.string.filter_bode_title), style = MaterialTheme.typography.titleMedium)
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 FilterTopology.entries.forEach { topo ->
                     FilterChip(
@@ -326,11 +330,13 @@ fun AiAdvisorProSection(uiState: LabUiState, isCloudConfigured: Boolean, viewMod
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AdvisorTopicChipsRow(uiState: LabUiState, viewModel: LabViewModel) {
-    Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         AdvisorTopic.entries.forEach { topic ->
             FilterChip(

@@ -7,6 +7,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -495,6 +497,7 @@ private fun SubscriptionSection(tier: AppTier, onOpenSubscription: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AppPreferencesSection(uiState: BenchUiState, viewModel: BenchViewModel) {
     val prefs = uiState.userPrefs
@@ -505,9 +508,10 @@ private fun AppPreferencesSection(uiState: BenchUiState, viewModel: BenchViewMod
         ) {
             Text(stringResource(R.string.settings_prefs_title), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.settings_prefs_theme), style = MaterialTheme.typography.titleSmall)
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 ThemeMode.entries.forEach { mode ->
                     FilterChip(
@@ -533,9 +537,10 @@ private fun AppPreferencesSection(uiState: BenchUiState, viewModel: BenchViewMod
                 onCheckedChange = viewModel::setHapticsEnabled,
             )
             Text(stringResource(R.string.settings_prefs_defaults), style = MaterialTheme.typography.titleSmall)
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 BandCount.entries.forEach { count ->
                     FilterChip(

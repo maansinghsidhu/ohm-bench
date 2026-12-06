@@ -4,36 +4,46 @@ appId: io.appfactory.ohmbench
     clearState: true
 - tapOn:
     id: "nav_calc"
-- scrollUntilVisible:
-    element:
-      id: "calc_tool_divider"
-    direction: RIGHT
 - tapOn:
     id: "calc_tool_divider"
 - assertVisible:
     id: "pro_gate_card"
-- takeScreenshot: "maestro-artifacts/buttons/20_calc_pro_gate"
+- takeScreenshot: "btn_20_calc_pro_gate"
 - tapOn:
     id: "pro_gate_unlock_button"
 - assertVisible:
     id: "pro_divider_card"
-- takeScreenshot: "maestro-artifacts/buttons/21_calc_pro_divider"
+- takeScreenshot: "btn_21_calc_pro_divider"
 - tapOn:
     id: "div_series_e96"
+- scrollUntilVisible:
+    element:
+      id: "div_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "div_save_button"
 - assertVisible:
     id: "calc_saved_banner"
-- takeScreenshot: "maestro-artifacts/buttons/22_calc_pro_divider_e96"
+- takeScreenshot: "btn_22_calc_pro_divider_e96"
 - scrollUntilVisible:
     element:
       id: "calc_tool_pcb_battery"
-    direction: RIGHT
+    direction: UP
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "calc_tool_pcb_battery"
 - assertVisible:
     id: "pro_pcb_card"
-- takeScreenshot: "maestro-artifacts/buttons/23_calc_pro_pcb"
+- takeScreenshot: "btn_23_calc_pro_pcb"
+- scrollUntilVisible:
+    element:
+      id: "pcb_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "pcb_save_button"
 - assertVisible:
@@ -42,43 +52,53 @@ appId: io.appfactory.ohmbench
     element:
       id: "battery_save_button"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "battery_save_button"
 - assertVisible:
     id: "calc_saved_banner"
-- takeScreenshot: "maestro-artifacts/buttons/24_calc_pro_battery"
+- takeScreenshot: "btn_24_calc_pro_battery"
 - tapOn:
     id: "nav_lab"
 - assertVisible:
     id: "pinout_search_input"
-- takeScreenshot: "maestro-artifacts/buttons/25_lab_pinouts"
+- takeScreenshot: "btn_25_lab_pinouts"
 - tapOn:
     id: "pinout_search_input"
 - inputText: "ESP32"
 - hideKeyboard
 - assertVisible:
     id: "pinout_card_esp32"
-- takeScreenshot: "maestro-artifacts/buttons/26_lab_pinouts_filtered"
+- takeScreenshot: "btn_26_lab_pinouts_filtered"
 - tapOn:
     id: "lab_tab_simulator"
 - assertVisible:
     id: "timer_555_oscilloscope_canvas"
 - assertVisible:
     text: "555 Timer Oscilloscope"
-- takeScreenshot: "maestro-artifacts/buttons/27_lab_555_astable"
+- takeScreenshot: "btn_27_lab_555_astable"
 - tapOn:
     id: "timer_mode_monostable"
 - assertVisible:
     id: "timer_555_oscilloscope_canvas"
+- scrollUntilVisible:
+    element:
+      id: "timer_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "timer_save_button"
 - assertVisible:
     id: "lab_saved_banner"
-- takeScreenshot: "maestro-artifacts/buttons/28_lab_555_monostable"
+- takeScreenshot: "btn_28_lab_555_monostable"
 - scrollUntilVisible:
     element:
       id: "filter_save_button"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "filter_topo_rc_high_pass"
 - assertVisible:
@@ -87,11 +107,13 @@ appId: io.appfactory.ohmbench
     id: "filter_save_button"
 - assertVisible:
     id: "lab_saved_banner"
-- takeScreenshot: "maestro-artifacts/buttons/29_lab_filter_bode"
+- takeScreenshot: "btn_29_lab_filter_bode"
 - scrollUntilVisible:
     element:
       id: "lab_tab_ai_advisor"
     direction: UP
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "lab_tab_ai_advisor"
 - assertVisible:
@@ -102,4 +124,4 @@ appId: io.appfactory.ohmbench
     id: "ai_advisor_run_button"
 - assertVisible:
     id: "ai_advisor_response"
-- takeScreenshot: "maestro-artifacts/buttons/30_lab_ai_advisor"
+- takeScreenshot: "btn_30_lab_ai_advisor"

@@ -6,31 +6,31 @@ appId: io.appfactory.ohmbench
     text: "OhmBench"
 - assertVisible:
     text: "10 kΩ ±5%"
-- takeScreenshot: "maestro-artifacts/buttons/01_resistor_launch"
+- takeScreenshot: "btn_01_resistor_launch"
 - tapOn:
     id: "dismiss_onboarding_button"
 - assertNotVisible:
     id: "onboarding_tip_banner"
-- takeScreenshot: "maestro-artifacts/buttons/02_resistor_tip_dismissed"
+- takeScreenshot: "btn_02_resistor_tip_dismissed"
 - tapOn:
     id: "band_count_5"
 - assertVisible:
     text: "B5:.*"
-- takeScreenshot: "maestro-artifacts/buttons/03_resistor_5band"
+- takeScreenshot: "btn_03_resistor_5band"
 - tapOn:
     id: "band_slot_0"
 - tapOn:
     id: "color_swatch_red"
 - assertVisible:
     text: "20 kΩ ±1%"
-- takeScreenshot: "maestro-artifacts/buttons/04_resistor_band_color"
+- takeScreenshot: "btn_04_resistor_band_color"
 - tapOn:
     id: "band_count_6"
 - assertVisible:
     text: "B6:.*"
 - assertVisible:
     text: ".*ppm/°C.*"
-- takeScreenshot: "maestro-artifacts/buttons/05_resistor_6band"
+- takeScreenshot: "btn_05_resistor_6band"
 - tapOn:
     id: "band_count_4"
 - tapOn:
@@ -39,6 +39,8 @@ appId: io.appfactory.ohmbench
     element:
       id: "reverse_ohms_input"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "reverse_ohms_input"
 - inputText: "4.7k"
@@ -47,13 +49,15 @@ appId: io.appfactory.ohmbench
     id: "reverse_apply_button"
 - assertVisible:
     text: "4.7 kΩ ±5%"
-- takeScreenshot: "maestro-artifacts/buttons/06_resistor_reverse_lookup"
+- takeScreenshot: "btn_06_resistor_reverse_lookup"
 - scrollUntilVisible:
     element:
       id: "resistor_save_button"
     direction: UP
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "resistor_save_button"
 - assertVisible:
     id: "resistor_saved_banner"
-- takeScreenshot: "maestro-artifacts/buttons/07_resistor_saved"
+- takeScreenshot: "btn_07_resistor_saved"

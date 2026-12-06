@@ -6,29 +6,29 @@ appId: io.appfactory.ohmbench
     id: "nav_smd"
 - assertVisible:
     text: "4.7 kΩ"
-- takeScreenshot: "maestro-artifacts/buttons/08_smd_default"
+- takeScreenshot: "btn_08_smd_default"
 - tapOn:
     id: "smd_sample_01C"
 - assertVisible:
     text: "10 kΩ"
 - assertVisible:
     text: "EIA-96.*"
-- takeScreenshot: "maestro-artifacts/buttons/09_smd_eia96"
+- takeScreenshot: "btn_09_smd_eia96"
 - tapOn:
     id: "smd_sample_4R7"
 - assertVisible:
     text: "4.7 Ω"
-- takeScreenshot: "maestro-artifacts/buttons/10_smd_r_notation"
+- takeScreenshot: "btn_10_smd_r_notation"
 - tapOn:
     id: "smd_sample_1002"
 - assertVisible:
     text: "10 kΩ"
-- takeScreenshot: "maestro-artifacts/buttons/11_smd_4digit"
+- takeScreenshot: "btn_11_smd_4digit"
 - tapOn:
     id: "smd_sample_000"
 - assertVisible:
     text: "0 Ω"
-- takeScreenshot: "maestro-artifacts/buttons/12_smd_zero_ohm"
+- takeScreenshot: "btn_12_smd_zero_ohm"
 - tapOn:
     id: "smd_code_input"
 - eraseText: 10
@@ -40,14 +40,20 @@ appId: io.appfactory.ohmbench
     id: "smd_save_button"
 - assertVisible:
     id: "smd_saved_banner"
-- takeScreenshot: "maestro-artifacts/buttons/13_smd_saved"
+- takeScreenshot: "btn_13_smd_saved"
 - tapOn:
     id: "nav_calc"
 - assertVisible:
     text: "Ohm's Law & Power Solver.*"
 - assertVisible:
     text: "250 Ω"
-- takeScreenshot: "maestro-artifacts/buttons/14_calc_ohms_default"
+- takeScreenshot: "btn_14_calc_ohms_default"
+- scrollUntilVisible:
+    element:
+      id: "ohms_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "ohms_save_button"
 - assertVisible:
@@ -56,7 +62,7 @@ appId: io.appfactory.ohmbench
     id: "ohms_clear_button"
 - assertVisible:
     id: "ohms_hint_enter_two"
-- takeScreenshot: "maestro-artifacts/buttons/15_calc_ohms_cleared"
+- takeScreenshot: "btn_15_calc_ohms_cleared"
 - tapOn:
     id: "ohms_voltage_input"
 - inputText: "12"
@@ -65,11 +71,23 @@ appId: io.appfactory.ohmbench
     id: "ohms_resistance_input"
 - inputText: "1k"
 - hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "ohms_solved_resistance"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - assertVisible:
     text: "1 kΩ"
 - assertVisible:
     text: "12 mA"
-- takeScreenshot: "maestro-artifacts/buttons/16_calc_ohms_solved"
+- takeScreenshot: "btn_16_calc_ohms_solved"
+- scrollUntilVisible:
+    element:
+      id: "calc_tool_series_parallel"
+    direction: UP
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "calc_tool_series_parallel"
 - assertVisible:
@@ -78,24 +96,36 @@ appId: io.appfactory.ohmbench
     id: "sp_capacitor_switch"
 - assertVisible:
     text: "Capacitors.*"
-- takeScreenshot: "maestro-artifacts/buttons/17_calc_sp_cap_mode"
+- takeScreenshot: "btn_17_calc_sp_cap_mode"
 - tapOn:
     id: "sp_save_button"
 - assertVisible:
     id: "calc_saved_banner"
+- scrollUntilVisible:
+    element:
+      id: "calc_tool_led"
+    direction: UP
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "calc_tool_led"
 - assertVisible:
     text: "LED Current-Limiting Resistor"
 - assertVisible:
     text: "150 Ω"
-- takeScreenshot: "maestro-artifacts/buttons/18_calc_led_default"
+- takeScreenshot: "btn_18_calc_led_default"
 - tapOn:
     id: "led_preset_white"
+- scrollUntilVisible:
+    element:
+      id: "led_save_button"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - assertVisible:
     text: "91 Ω"
 - tapOn:
     id: "led_save_button"
 - assertVisible:
     id: "calc_saved_banner"
-- takeScreenshot: "maestro-artifacts/buttons/19_calc_led_white"
+- takeScreenshot: "btn_19_calc_led_white"

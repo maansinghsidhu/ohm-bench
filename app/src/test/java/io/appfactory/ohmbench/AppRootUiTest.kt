@@ -141,4 +141,19 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("ohms_solved_resistance").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("1 kΩ").performScrollTo().assertIsDisplayed()
     }
+
+    @Test
+    fun settings_clearBenchDataDialogOpensAndClearsData() {
+        composeRule.setContent {
+            OhmBenchTheme {
+                AppRoot()
+            }
+        }
+
+        composeRule.onNodeWithTag("resistor_save_button").performClick()
+        composeRule.onNodeWithTag("top_bar_settings_button").performClick()
+        composeRule.onNodeWithTag("settings_clear_cache_button").performScrollTo().performClick()
+        composeRule.onNodeWithTag("confirm_clear_cache_button").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("confirm_clear_cache_button").assertDoesNotExist()
+    }
 }

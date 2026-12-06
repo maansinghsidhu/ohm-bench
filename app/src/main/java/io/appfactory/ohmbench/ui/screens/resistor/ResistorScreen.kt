@@ -44,6 +44,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.ohmbench.R
@@ -189,7 +190,7 @@ private fun ResistorReadoutCard(
                     AnimatedContent(targetState = "$formatted $tolText", label = "resistor_value_roll") { reading ->
                         Text(
                             text = reading,
-                            style = MonoReadoutStyle,
+                            style = MonoReadoutStyle.copy(textDirection = TextDirection.Ltr),
                             color = MaterialTheme.colorScheme.secondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -202,7 +203,7 @@ private fun ResistorReadoutCard(
                     val ppmSuffix = result.tempCoPpm?.let { stringResource(R.string.resistor_ppm_suffix, it) }.orEmpty()
                     Text(
                         text = "$rangeText$ppmSuffix",
-                        style = MonoCaptionStyle,
+                        style = MonoCaptionStyle.copy(textDirection = TextDirection.Ltr),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

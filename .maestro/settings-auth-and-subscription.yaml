@@ -12,17 +12,25 @@ appId: io.appfactory.ohmbench
     id: "settings_account_card"
 - assertVisible:
     text: "100% Offline FOSS Edition"
-- takeScreenshot: "maestro-artifacts/buttons/31_settings_top"
+- takeScreenshot: "btn_31_settings_top"
 - scrollUntilVisible:
     element:
       id: "theme_mode_light"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "theme_mode_light"
-- takeScreenshot: "maestro-artifacts/buttons/32_settings_light_theme"
+- takeScreenshot: "btn_32_settings_light_theme"
 - tapOn:
     id: "theme_mode_dark"
-- takeScreenshot: "maestro-artifacts/buttons/33_settings_dark_theme"
+- takeScreenshot: "btn_33_settings_dark_theme"
+- scrollUntilVisible:
+    element:
+      id: "default_eseries_e96"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "dynamic_color_switch"
 - tapOn:
@@ -37,33 +45,39 @@ appId: io.appfactory.ohmbench
     element:
       id: "settings_language_card"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "settings_language_card"
 - assertVisible:
     id: "language_dialog_cancel_button"
-- takeScreenshot: "maestro-artifacts/buttons/34_settings_language_dialog"
+- takeScreenshot: "btn_34_settings_language_dialog"
 - tapOn:
     id: "language_dialog_cancel_button"
 - scrollUntilVisible:
     element:
       id: "settings_open_subscription_button"
     direction: UP
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "settings_open_subscription_button"
 - assertVisible:
     id: "subscription_screen"
-- takeScreenshot: "maestro-artifacts/buttons/35_subscription_free"
+- takeScreenshot: "btn_35_subscription_free"
 - scrollUntilVisible:
     element:
       id: "plan_card_yearly"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "plan_card_yearly"
 - tapOn:
     id: "subscription_upgrade_button"
 - assertVisible:
     text: "OhmBench Pro Unlocked"
-- takeScreenshot: "maestro-artifacts/buttons/36_subscription_pro_unlocked"
+- takeScreenshot: "btn_36_subscription_pro_unlocked"
 - tapOn:
     id: "subscription_restore_button"
 - tapOn:
@@ -74,17 +88,21 @@ appId: io.appfactory.ohmbench
     element:
       id: "settings_privacy_button"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "settings_privacy_button"
 - assertVisible:
     id: "legal_dialog_title"
-- takeScreenshot: "maestro-artifacts/buttons/37_settings_privacy_dialog"
+- takeScreenshot: "btn_37_settings_privacy_dialog"
 - tapOn:
     id: "legal_dialog_close_button"
 - scrollUntilVisible:
     element:
       id: "settings_licenses_button"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "settings_licenses_button"
 - assertVisible:
@@ -95,15 +113,19 @@ appId: io.appfactory.ohmbench
     element:
       id: "settings_developer_toggle"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn:
     id: "settings_developer_toggle"
 - scrollUntilVisible:
     element:
       id: "pro_preview_switch"
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - assertVisible:
     id: "pro_preview_switch"
-- takeScreenshot: "maestro-artifacts/buttons/38_settings_developer_expanded"
+- takeScreenshot: "btn_38_settings_developer_expanded"
 - tapOn:
     id: "pro_preview_switch"
 - tapOn:
