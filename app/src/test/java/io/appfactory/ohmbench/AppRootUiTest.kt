@@ -132,13 +132,13 @@ class AppRootUiTest {
         }
 
         composeRule.onNodeWithTag("nav_calc").performClick()
-        composeRule.onNodeWithTag("ohms_solved_resistance").assertIsDisplayed()
+        composeRule.onNodeWithTag("ohms_solved_resistance").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("ohms_clear_button").performScrollTo().performClick()
-        composeRule.onNodeWithTag("ohms_hint_enter_two").assertIsDisplayed()
+        composeRule.onNodeWithTag("ohms_hint_enter_two").performScrollTo().assertIsDisplayed()
 
-        composeRule.onNodeWithTag("ohms_voltage_input").performTextInput("12")
-        composeRule.onNodeWithTag("ohms_resistance_input").performTextInput("1k")
-        composeRule.onNodeWithTag("ohms_solved_resistance").assertIsDisplayed()
-        composeRule.onNodeWithText("1 kΩ").assertIsDisplayed()
+        composeRule.onNodeWithTag("ohms_voltage_input").performScrollTo().performTextInput("12")
+        composeRule.onNodeWithTag("ohms_resistance_input").performScrollTo().performTextInput("1k")
+        composeRule.onNodeWithTag("ohms_solved_resistance").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("1 kΩ").performScrollTo().assertIsDisplayed()
     }
 }
