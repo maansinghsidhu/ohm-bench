@@ -86,8 +86,6 @@ appId: io.appfactory.ohmbench
     element:
       id: "calc_tool_series_parallel"
     direction: UP
-    centerElement: true
-    visibilityPercentage: 100
 - tapOn:
     id: "calc_tool_series_parallel"
 - assertVisible:
@@ -101,14 +99,8 @@ appId: io.appfactory.ohmbench
     id: "sp_save_button"
 - assertVisible:
     id: "calc_saved_banner"
-- scrollUntilVisible:
-    element:
-      id: "calc_tool_led"
-    direction: UP
-    centerElement: true
-    visibilityPercentage: 100
 - tapOn:
-    id: "calc_tool_led"
+    id: "calc_tool_led_resistor"
 - assertVisible:
     text: "LED Current-Limiting Resistor"
 - assertVisible:

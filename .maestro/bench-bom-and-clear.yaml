@@ -23,8 +23,6 @@ appId: io.appfactory.ohmbench
     element:
       id: "pro_gate_unlock_button"
     direction: UP
-    centerElement: true
-    visibilityPercentage: 100
 - tapOn:
     id: "pro_gate_unlock_button"
 - assertVisible:
@@ -65,8 +63,6 @@ appId: io.appfactory.ohmbench
     element:
       id: "bench_open_settings_button"
     direction: UP
-    centerElement: true
-    visibilityPercentage: 100
 - tapOn:
     id: "bench_open_settings_button"
 - assertVisible:

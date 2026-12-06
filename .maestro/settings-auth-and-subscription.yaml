@@ -58,8 +58,6 @@ appId: io.appfactory.ohmbench
     element:
       id: "settings_open_subscription_button"
     direction: UP
-    centerElement: true
-    visibilityPercentage: 100
 - tapOn:
     id: "settings_open_subscription_button"
 - assertVisible:

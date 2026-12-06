@@ -5,7 +5,7 @@ appId: io.appfactory.ohmbench
 - tapOn:
     id: "nav_calc"
 - tapOn:
-    id: "calc_tool_divider"
+    id: "calc_tool_voltage_divider"
 - assertVisible:
     id: "pro_gate_card"
 - takeScreenshot: "btn_20_calc_pro_gate"
@@ -31,8 +31,6 @@ appId: io.appfactory.ohmbench
     element:
       id: "calc_tool_pcb_battery"
     direction: UP
-    centerElement: true
-    visibilityPercentage: 100
 - tapOn:
     id: "calc_tool_pcb_battery"
 - assertVisible:
@@ -112,8 +110,6 @@ appId: io.appfactory.ohmbench
     element:
       id: "lab_tab_ai_advisor"
     direction: UP
-    centerElement: true
-    visibilityPercentage: 100
 - tapOn:
     id: "lab_tab_ai_advisor"
 - assertVisible:

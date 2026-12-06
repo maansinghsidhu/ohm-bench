@@ -47,15 +47,13 @@ appId: io.appfactory.ohmbench
 - hideKeyboard
 - tapOn:
     id: "reverse_apply_button"
+- scrollUntilVisible:
+    element:
+      id: "resistor_value_readout"
+    direction: UP
 - assertVisible:
     text: "4.7 kΩ ±5%"
 - takeScreenshot: "btn_06_resistor_reverse_lookup"
-- scrollUntilVisible:
-    element:
-      id: "resistor_save_button"
-    direction: UP
-    centerElement: true
-    visibilityPercentage: 100
 - tapOn:
     id: "resistor_save_button"
 - assertVisible:
