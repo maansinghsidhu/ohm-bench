@@ -179,4 +179,10 @@ class BackupCodecTest {
         assertEquals(1, decoded.bomItems.first().quantity)
         assertEquals("", decoded.bomItems.first().notes)
     }
+
+    @Test
+    fun decodeOrNull_rejectsOversizedJsonPayload() {
+        val oversized = "{" + "\"x\":\"" + "a".repeat(520_000) + "\"}"
+        assertEquals(null, BackupCodec.decodeOrNull(oversized))
+    }
 }

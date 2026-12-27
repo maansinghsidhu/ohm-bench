@@ -116,8 +116,10 @@ private suspend fun mergeSnapshotInTransaction(
             .map { Triple(it.projectName, it.referenceDesignator, it.createdAtEpochMs) }
             .toHashSet()
 
-    val restoredCalcs = mergeCalculations(savedCalculationDao, existingCalcs, snapshot.calculations)
-    val restoredBoms = mergeBomItems(bomItemDao, existingBoms, snapshot.bomItems)
+    val restoredCalcs =
+        mergeCalculations(savedCalculationDao, existingCalcs, snapshot.calculations.take(BackupCodec.MAX_BACKUP_ITEMS))
+    val restoredBoms =
+        mergeBomItems(bomItemDao, existingBoms, snapshot.bomItems.take(BackupCodec.MAX_BACKUP_ITEMS))
     return restoredCalcs + restoredBoms
 }
 

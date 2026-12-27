@@ -4,6 +4,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import io.appfactory.ohmbench.data.local.ThemeMode
 import io.appfactory.ohmbench.data.local.UserPrefsRepository
 import io.appfactory.ohmbench.platform.AppTier
+import io.appfactory.ohmbench.platform.BillingPlanOption
 import io.appfactory.ohmbench.platform.EntitlementSource
 import io.appfactory.ohmbench.platform.LocalPreviewEntitlementRepository
 import kotlinx.coroutines.CoroutineScope
@@ -51,6 +52,11 @@ class EntitlementAndPrefsTest {
             reloaded.refreshEntitlements()
             assertEquals(AppTier.FREE, reloaded.tier.value)
             assertEquals(EntitlementSource.DEFAULT_FREE, reloaded.source.value)
+
+            val upgraded = reloaded.purchaseOrPreviewUpgrade(BillingPlanOption.LIFETIME)
+            assertTrue(upgraded.isSuccess)
+            assertEquals(BillingPlanOption.LIFETIME, reloaded.selectedPlan.value)
+            assertEquals(AppTier.PRO, reloaded.tier.value)
         } finally {
             testScope.cancel()
             tempDir.deleteRecursively()

@@ -9,10 +9,10 @@ import io.appfactory.ohmbench.platform.AiAdvisorRepository
 import io.appfactory.ohmbench.platform.CloudSyncRepository
 import io.appfactory.ohmbench.platform.EntitlementRepository
 import io.appfactory.ohmbench.platform.InAppReviewHelper
-import io.appfactory.ohmbench.platform.LocalPreviewEntitlementRepository
 import io.appfactory.ohmbench.platform.PlatformAccountAuthRepository
 import io.appfactory.ohmbench.platform.PlatformAiAdvisorRepository
 import io.appfactory.ohmbench.platform.PlatformCloudSyncRepository
+import io.appfactory.ohmbench.platform.PlatformFactory
 import io.appfactory.ohmbench.platform.PlatformInAppReviewHelper
 
 class AppContainer(context: Context) {
@@ -27,7 +27,7 @@ class AppContainer(context: Context) {
         )
     }
     val userPrefsRepository: UserPrefsRepository by lazy { UserPrefsRepository(appContext) }
-    val entitlementRepository: EntitlementRepository by lazy { LocalPreviewEntitlementRepository(appContext) }
+    val entitlementRepository: EntitlementRepository by lazy { PlatformFactory.createEntitlementRepository(appContext) }
     val accountAuthRepository: AccountAuthRepository by lazy { PlatformAccountAuthRepository(appContext) }
     val cloudSyncRepository: CloudSyncRepository by lazy {
         PlatformCloudSyncRepository(

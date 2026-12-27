@@ -529,4 +529,11 @@
     <string name="advisor_pcb_rec_3">層間で 1 A 超を通す場合は 0.3 mm ビアを複数並列配置してください。</string>
     <string name="advisor_pcb_caution_1">ループインダクタンスを抑えるため、大電流のリターン経路は途切れないGNDプレーン上に配置してください。</string>
     <string name="advisor_pcb_caution_2" formatted="false">実使用時の終止電圧とレギュレータ損失を見込み、Li-Ion / NiMH 容量は 15% 割り引いて見積もってください。</string>
+    <string name="cta_start_intro_7d">7日間 %1$s で開始</string>
+    <string name="plan_intro_then_cycle">7日間 %1$s、その後 %2$s</string>
+    <string name="sub_disclosure_renewal">最初の7日間は %1$s、その後 %2$s。Google Play で解約しない限り自動更新されます。</string>
+    <string name="sub_disclosure_renewal_standard">料金は %1$s です。Google Play で解約しない限り自動更新されます。</string>
+    <string name="sub_pending_notice">Google Play の購入を確認中です。完了すると Pro が自動的に有効になります。</string>
+    <string name="cycle_short_monthly">/月</string>
+    <string name="cycle_short_yearly">/年</string>
 </resources>

@@ -529,4 +529,11 @@
     <string name="advisor_pcb_rec_3">Use múltiplas vias de 0,3 mm em paralelo ao transicionar &gt; 1 A entre camadas.</string>
     <string name="advisor_pcb_caution_1">Mantenha os retornos de alta corrente sobre um plano de terra contínuo.</string>
     <string name="advisor_pcb_caution_2" formatted="false">Reduza em 15% a capacidade Li-Ion/NiMH para corte real e perdas do regulador.</string>
+    <string name="cta_start_intro_7d">Comece 7 dias por %1$s</string>
+    <string name="plan_intro_then_cycle">7 dias por %1$s, depois %2$s</string>
+    <string name="sub_disclosure_renewal">Introdução de 7 dias por %1$s, depois %2$s. Renovação automática até cancelar no Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Cobrado a %1$s. Renovação automática até cancelar no Google Play.</string>
+    <string name="sub_pending_notice">Sua compra no Google Play está aguardando confirmação. O Pro será desbloqueado automaticamente ao concluir.</string>
+    <string name="cycle_short_monthly">/mês</string>
+    <string name="cycle_short_yearly">/ano</string>
 </resources>

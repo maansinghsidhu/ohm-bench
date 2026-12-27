@@ -529,4 +529,11 @@
     <string name="advisor_pcb_rec_3">层间电流超过 1 A 时，请并联多个 0.3 mm 过孔。</string>
     <string name="advisor_pcb_caution_1">大电流回流路径应经过完整地平面，以降低回路电感。</string>
     <string name="advisor_pcb_caution_2" formatted="false">考虑截止电压与稳压器损耗，请将 Li-Ion / NiMH 电池容量按 15% 折减估算。</string>
+    <string name="cta_start_intro_7d">%1$s 开启 7 天体验</string>
+    <string name="plan_intro_then_cycle">前 7 天 %1$s，之后 %2$s</string>
+    <string name="sub_disclosure_renewal">前 7 天优惠价 %1$s，之后按 %2$s 自动续订，可随时在 Google Play 取消。</string>
+    <string name="sub_disclosure_renewal_standard">按 %1$s 计费，自动续订，可随时在 Google Play 取消。</string>
+    <string name="sub_pending_notice">您的 Google Play 购买正在等待确认，完成后将自动解锁 Pro。</string>
+    <string name="cycle_short_monthly">/月</string>
+    <string name="cycle_short_yearly">/年</string>
 </resources>

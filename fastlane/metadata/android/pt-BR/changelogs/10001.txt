@@ -1,0 +1,7 @@
+Lançamento inicial v1.0.0 do OhmBench:
+- Decodificadores de código de cores e SMD
+- Calculadoras de lei de Ohm, divisor de tensão e LED
+- Ferramentas avançadas de timer 555 e trilha PCB
+- Gerenciador BOM e arquivo de cálculos salvos
+- Widgets Glance e bloco de Configurações Rápidas
+- 100% offline e sem anúncios

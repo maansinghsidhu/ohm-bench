@@ -36,6 +36,9 @@ data class OhmBenchBackupSnapshot(
 )
 
 object BackupCodec {
+    private const val MAX_BACKUP_JSON_CHARS = 512_000
+    const val MAX_BACKUP_ITEMS = 2_000
+
     private val json =
         Json {
             ignoreUnknownKeys = true
@@ -50,7 +53,7 @@ object BackupCodec {
         schemaVersion = 1,
         exportedAtEpochMs = exportedAtEpochMs,
         calculations =
-        calculations.map {
+        calculations.take(MAX_BACKUP_ITEMS).map {
             BackupCalculationDto(
                 category = it.category,
                 title = it.title,
@@ -60,7 +63,7 @@ object BackupCodec {
             )
         },
         bomItems =
-        bomItems.map {
+        bomItems.take(MAX_BACKUP_ITEMS).map {
             BackupBomItemDto(
                 projectName = it.projectName,
                 referenceDesignator = it.referenceDesignator,
@@ -78,9 +81,17 @@ object BackupCodec {
     fun decode(rawJson: String): OhmBenchBackupSnapshot = json.decodeFromString(rawJson)
 
     fun decodeOrNull(rawJson: String): OhmBenchBackupSnapshot? {
-        if (rawJson.isBlank()) return null
+        if (rawJson.isBlank() || rawJson.length > MAX_BACKUP_JSON_CHARS) return null
         return try {
-            decode(rawJson)
+            val parsed = decode(rawJson)
+            if (parsed.calculations.size > MAX_BACKUP_ITEMS || parsed.bomItems.size > MAX_BACKUP_ITEMS) {
+                parsed.copy(
+                    calculations = parsed.calculations.take(MAX_BACKUP_ITEMS),
+                    bomItems = parsed.bomItems.take(MAX_BACKUP_ITEMS),
+                )
+            } else {
+                parsed
+            }
         } catch (_: SerializationException) {
             null
         } catch (_: IllegalArgumentException) {

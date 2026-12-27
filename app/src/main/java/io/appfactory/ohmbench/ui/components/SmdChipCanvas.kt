@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -77,10 +78,11 @@ fun SmdChipCanvas(codeText: String, isValid: Boolean, modifier: Modifier = Modif
             color = Color(0xFFF3F4F6),
             fontFamily = IbmPlexMonoFamily,
             fontWeight = FontWeight.Medium,
-            fontSize = 26.sp,
-            letterSpacing = 4.sp,
+            fontSize = 24.sp,
+            letterSpacing = 2.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 44.dp),
         )
     }
 }

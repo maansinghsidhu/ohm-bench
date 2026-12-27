@@ -1,0 +1,7 @@
+Rilis awal v1.0.0 OhmBench:
+- Dekoder kode warna resistor & SMD
+- Kalkulator hukum Ohm, pembagi tegangan & LED
+- Alat timer 555 & lebar jalur PCB lanjutan
+- Pengelola BOM & arsip perhitungan tersimpan
+- Widget Glance & Tile Pengaturan Cepat
+- 100% offline dan bebas iklan

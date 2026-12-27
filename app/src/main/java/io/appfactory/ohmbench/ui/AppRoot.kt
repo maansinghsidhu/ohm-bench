@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -46,9 +47,12 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
@@ -154,6 +158,18 @@ fun AppRoot(
         )
     val scope = rememberCoroutineScope()
     val benchState by vms.bench.uiState.collectAsStateWithLifecycle()
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    DisposableEffect(lifecycleOwner, vms.bench) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    vms.bench.refreshEntitlements()
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     var currentRoute by rememberSaveable {
         mutableStateOf(if (initialRoute == MainActivity.ROUTE_LED) MainActivity.ROUTE_CALC else initialRoute)
@@ -303,7 +319,11 @@ private fun AppRootContent(
         OverlayScreen.SUBSCRIPTION ->
             SubscriptionScreen(
                 currentTier = benchState.tier,
+                selectedPlan = benchState.selectedBillingPlan,
+                billingCatalog = benchState.billingCatalog,
+                isBillingLive = benchState.isBillingLive,
                 statusMessage = benchState.statusMessage,
+                onSelectPlan = vms.bench::selectBillingPlan,
                 onActivatePlan = vms.bench::activateProPlan,
                 onRestorePurchases = vms.bench::restorePurchases,
                 onOpenPrivacy = { onOpenLegal(LegalDocumentType.PRIVACY_POLICY) },
@@ -375,6 +395,7 @@ private fun OhmBenchTopBar(isProUnlocked: Boolean, onOpenSubscription: () -> Uni
                     style = MaterialTheme.typography.titleLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 if (isProUnlocked) {
                     ProBadgeChip(

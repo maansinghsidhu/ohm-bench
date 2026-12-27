@@ -2,6 +2,7 @@
 
 package io.appfactory.ohmbench.ui.screens.bench
 
+import android.app.Activity
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -21,6 +22,8 @@ import io.appfactory.ohmbench.platform.AccountState
 import io.appfactory.ohmbench.platform.AppTier
 import io.appfactory.ohmbench.platform.AuthCapabilities
 import io.appfactory.ohmbench.platform.AuthProvider
+import io.appfactory.ohmbench.platform.BillingCatalogState
+import io.appfactory.ohmbench.platform.BillingPlanOption
 import io.appfactory.ohmbench.platform.CloudSyncRepository
 import io.appfactory.ohmbench.platform.CloudSyncState
 import io.appfactory.ohmbench.platform.DeleteAccountResult
@@ -71,6 +74,8 @@ data class BenchUiState(
     val bomItems: List<BomItemEntity> = emptyList(),
     val tier: AppTier = AppTier.FREE,
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
+    val selectedBillingPlan: BillingPlanOption = BillingPlanOption.YEARLY,
+    val billingCatalog: BillingCatalogState = BillingCatalogState(),
     val isBillingLive: Boolean = false,
     val userPrefs: UserPrefs = UserPrefs(),
     val prefsLoaded: Boolean = false,
@@ -98,15 +103,24 @@ class BenchViewModel(
     private val authStatus = MutableStateFlow(AuthUiStatus())
     private val deleteState = MutableStateFlow(DeleteAccountUiState())
 
+    private val entitlementFlow =
+        combine(
+            entitlementRepository.tier,
+            entitlementRepository.source,
+            entitlementRepository.selectedPlan,
+            entitlementRepository.billingCatalog,
+        ) { tier, source, selectedPlan, catalog ->
+            EntitlementData(tier, source, selectedPlan, catalog)
+        }
+
     private val coreDataFlow =
         combine(
             benchRepository.calculations,
             benchRepository.bomItems,
-            entitlementRepository.tier,
-            entitlementRepository.source,
+            entitlementFlow,
             userPrefsRepository.prefs,
-        ) { calcs, boms, tier, source, prefs ->
-            CoreBenchData(calcs, boms, tier, source, prefs)
+        ) { calcs, boms, entitlement, prefs ->
+            CoreBenchData(calcs, boms, entitlement, prefs)
         }
 
     private val accountFlow =
@@ -130,8 +144,10 @@ class BenchViewModel(
             BenchUiState(
                 calculations = core.calculations,
                 bomItems = core.bomItems,
-                tier = core.tier,
-                entitlementSource = core.source,
+                tier = core.entitlement.tier,
+                entitlementSource = core.entitlement.source,
+                selectedBillingPlan = core.entitlement.selectedPlan,
+                billingCatalog = core.entitlement.billingCatalog,
                 isBillingLive = entitlementRepository.isBillingLive,
                 userPrefs = core.prefs,
                 prefsLoaded = true,
@@ -161,28 +177,59 @@ class BenchViewModel(
         }
     }
 
-    fun activateProPlan(planLabel: String) {
+    fun selectBillingPlan(plan: BillingPlanOption) {
         viewModelScope.launch {
-            entitlementRepository.setPreviewTier(AppTier.PRO)
-            statusMessage.value =
-                if (entitlementRepository.isBillingLive) {
-                    UiText.Resource(R.string.bench_status_pro_activated_live, planLabel)
-                } else {
-                    UiText.Resource(R.string.bench_status_pro_activated_preview, planLabel)
-                }
+            entitlementRepository.selectPlan(plan)
+        }
+    }
+
+    fun refreshEntitlements() {
+        viewModelScope.launch {
+            entitlementRepository.refreshEntitlements()
+        }
+    }
+
+    fun activateProPlan(plan: BillingPlanOption, activity: Activity?, planLabel: String) {
+        viewModelScope.launch {
+            val result = entitlementRepository.purchaseOrPreviewUpgrade(plan, activity)
+            result.fold(
+                onSuccess = { newTier ->
+                    if (newTier == AppTier.PRO) {
+                        statusMessage.value =
+                            if (entitlementRepository.isBillingLive) {
+                                UiText.Resource(R.string.bench_status_pro_activated_live, planLabel)
+                            } else {
+                                UiText.Resource(R.string.bench_status_pro_activated_preview, planLabel)
+                            }
+                    }
+                },
+                onFailure = { err ->
+                    val message = err.message
+                    if (!message.isNullOrBlank()) {
+                        statusMessage.value = UiText.Dynamic(message)
+                    }
+                },
+            )
         }
     }
 
     fun restorePurchases() {
         viewModelScope.launch {
-            entitlementRepository.refreshEntitlements()
-            val tier = entitlementRepository.tier.value
+            val result = entitlementRepository.restorePurchases()
             statusMessage.value =
-                if (tier == AppTier.PRO) {
-                    UiText.Resource(R.string.bench_status_restore_success)
-                } else {
-                    UiText.Resource(R.string.bench_status_restore_none)
-                }
+                result.fold(
+                    onSuccess = { tier ->
+                        if (tier == AppTier.PRO) {
+                            UiText.Resource(R.string.bench_status_restore_success)
+                        } else {
+                            UiText.Resource(R.string.bench_status_restore_none)
+                        }
+                    },
+                    onFailure = { err ->
+                        err.message?.let { UiText.Dynamic(it) }
+                            ?: UiText.Resource(R.string.bench_status_restore_none)
+                    },
+                )
         }
     }
 
@@ -532,11 +579,17 @@ class BenchViewModel(
         )
     }
 
+    private data class EntitlementData(
+        val tier: AppTier,
+        val source: EntitlementSource,
+        val selectedPlan: BillingPlanOption,
+        val billingCatalog: BillingCatalogState,
+    )
+
     private data class CoreBenchData(
         val calculations: List<SavedCalculationEntity>,
         val bomItems: List<BomItemEntity>,
-        val tier: AppTier,
-        val source: EntitlementSource,
+        val entitlement: EntitlementData,
         val prefs: UserPrefs,
     )
 

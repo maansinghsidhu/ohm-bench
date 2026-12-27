@@ -1,0 +1,7 @@
+Version initiale v1.0.0 d'OhmBench :
+- Décodeurs code couleur et CMS
+- Calculateurs loi d'Ohm, diviseur de tension et LED
+- Outils avancés timer 555 et largeur de piste PCB
+- Gestionnaire BOM et archive des calculs
+- Widgets Glance et tuile Paramètres rapides
+- 100 % hors ligne et sans publicité

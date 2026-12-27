@@ -529,4 +529,11 @@
     <string name="advisor_pcb_rec_3">층간 1 A 이상을 전달할 때는 0.3 mm 비아를 여러 개 병렬 배치하세요.</string>
     <string name="advisor_pcb_caution_1">루프 인덕턴스를 줄이려면 대전류 리턴 경로를 끊김 없는 접지 플레인 위에 배치하세요.</string>
     <string name="advisor_pcb_caution_2" formatted="false">실제 차단 전압과 레귤레이터 손실을 고려해 Li-Ion / NiMH 용량을 15% 보수적으로 산정하세요.</string>
+    <string name="cta_start_intro_7d">7일 %1$s로 시작</string>
+    <string name="plan_intro_then_cycle">7일 %1$s, 이후 %2$s</string>
+    <string name="sub_disclosure_renewal">7일 체험 %1$s, 이후 %2$s. Google Play에서 취소하지 않으면 자동 갱신됩니다.</string>
+    <string name="sub_disclosure_renewal_standard">%1$s로 결제됩니다. Google Play에서 취소하지 않으면 자동 갱신됩니다.</string>
+    <string name="sub_pending_notice">Google Play 결제가 확인 대기 중입니다. 완료되면 Pro가 자동으로 활성화됩니다.</string>
+    <string name="cycle_short_monthly">/월</string>
+    <string name="cycle_short_yearly">/년</string>
 </resources>

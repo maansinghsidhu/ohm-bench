@@ -529,4 +529,11 @@
     <string name="advisor_pcb_rec_3">Placez plusieurs vias de 0,3 mm en parallèle au-delà de 1 A entre couches.</string>
     <string name="advisor_pcb_caution_1">Gardez les retours de fort courant au-dessus d\'un plan de masse continu.</string>
     <string name="advisor_pcb_caution_2" formatted="false">Réduisez de 15% la capacité Li-Ion/NiMH pour la coupure réelle et les pertes.</string>
+    <string name="cta_start_intro_7d">Essayer 7 jours pour %1$s</string>
+    <string name="plan_intro_then_cycle">7 jours à %1$s, puis %2$s</string>
+    <string name="sub_disclosure_renewal">Offre de 7 jours à %1$s, puis %2$s. Renouvellement automatique sauf résiliation dans Google Play.</string>
+    <string name="sub_disclosure_renewal_standard">Facturé %1$s. Renouvellement automatique sauf résiliation dans Google Play.</string>
+    <string name="sub_pending_notice">Votre achat Google Play est en attente de confirmation. Pro se débloque automatiquement dès validation.</string>
+    <string name="cycle_short_monthly">/mois</string>
+    <string name="cycle_short_yearly">/an</string>
 </resources>
