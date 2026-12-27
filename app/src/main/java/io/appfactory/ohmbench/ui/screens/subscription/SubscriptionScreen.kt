@@ -337,11 +337,7 @@ private fun PricingOptionRow(
 }
 
 @Composable
-private fun PricingOptionLabelColumn(
-    option: BillingPlanOption,
-    subtitleText: String,
-    modifier: Modifier = Modifier,
-) {
+private fun PricingOptionLabelColumn(option: BillingPlanOption, subtitleText: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
